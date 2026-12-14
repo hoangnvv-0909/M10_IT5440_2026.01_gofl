@@ -1,0 +1,13 @@
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.18; newrank=true;
+  node [shape=box, style="rounded,filled", fillcolor="#F2F2F2", color="#555555", fontname="DejaVu Sans", fontsize=10];
+  edge [color="#555555", fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_asis { label="AS-IS (cần xác nhận với đội LMS)"; fontname="DejaVu Sans"; fontsize=11; color="#999999"; style=dashed;
+    a1 [label="Log / alert\nbáo panic"]; a2 [label="Dev đọc stack,\ntìm tệp"]; a3 [label="Tái hiện\nbằng tay"]; a4 [label="Sửa"]; a5 [label="Review"]; a6 [label="Deploy"];
+    a1->a2->a3->a4->a5->a6; }
+  subgraph cluster_tobe { label="TO-BE với gofl"; fontname="DejaVu Sans"; fontsize=11; color="#1F5FA8";
+    t1 [label="gofl crash -log\nhằng ngày"]; t2 [label="Báo cáo nhóm crash\nxếp theo số sự kiện"]; t3 [label="Dev chọn nhóm\n(ngưỡng: ≥ 3 sự kiện?)", fillcolor="#FFF4D6"];
+    t4 [label="Extension sinh prompt\nE1 + lệnh tái hiện"]; t5 [label="Agent ghi\ngofl-localize.json,\nrồi sửa"]; t6 [label="Kiểm chứng tự động:\nhết crash, test pass,\nkhông sửa test"];
+    t7 [label="Dev review trên editor\n(cam / xanh / diff)", fillcolor="#FFF4D6"]; t8 [label="Merge"];
+    t1->t2->t3->t4->t5->t6->t7->t8; t6->t5 [label="không đạt", style=dashed]; }
+}

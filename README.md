@@ -13,7 +13,10 @@
 - `plan_efficency/gofl-run/` — runbook và báo cáo cho bài E. Mã nguồn trước đây ở `src/` đã được hợp nhất vào `plan_crash/crash_repro` (12/2026).
 - `extension/` — extension VS Code: sinh prompt cho Agent từ crash log/perf và tô màu trên file (cam: gofl chỉ ra, xanh dương: Agent nói lỗi, xanh lá/đỏ: Agent thêm/xoá). Xem `extension/README.md`.
 - `references/` — các bài báo tham khảo.
-- `papers/` — tài liệu báo cáo hằng tuần (`Week1.pdf`, `Week2.pdf`).
+- `papers/` — tài liệu báo cáo hằng tuần (`Week1.pdf`, `Week2.pdf`); chỗ cần sửa: `docs/sua_slide.md`.
+- `bao_cao/` — báo cáo tiểu luận (.docx, bản nháp có chỗ tô vàng để nhóm điền) và script dựng nó.
+- `paper/` — bản thảo arXiv (LaTeX, bản nháp).
+- `docs/` — `refs.bib` (đã đối chiếu Crossref), `related_work.md`, `khao_sat_cong_ty_Z.md` (phỏng vấn, phiếu Likert, giao thức pilot, mẫu biên bản), `sua_slide.md`.
 
 ## Bắt đầu nhanh
 
@@ -32,8 +35,9 @@ python scripts/tables.py     # tái lập các bảng số từ results/, không
 | `gofl crash` không LLM, Acc@k lớp 1 (13 ca) và lớp 2 (9 lỗi cài sẵn W1–W9) | Đã đo, `results/*_nollm.txt` |
 | E0/E1 (agent, 9 ca × 2 chế độ × 3 lần) | Đã chạy, `results/agent_realworld/`; phân tích cặp theo ca: `scripts/tables.py` |
 | B1 (bài C có LLM, 4 cấu hình × 5 lần) | **Chưa chạy** |
-| `gofl perf` trên WP1–WP8 | **Chưa đo** |
-| Ví dụ tại công ty Z | Thăm dò: 3 ví dụ, mỗi chế độ 1 lần, chưa có dữ liệu thô trong repo |
+| `gofl perf` trên WP1–WP8 | Đã đo 4/8 ca (WP1, WP2, WP7, WP8), 3 lần mỗi ca: hotspot func Acc@5 = 1/4, **không đạt** ngưỡng 50% (experimental); hàm cần sửa nằm trên đường gọi 4/4. WP3–WP6 chưa đo (cần tải `modernc.org/sqlite`). `results/perf_realworld/NOTE.md` |
+| Ví dụ tại công ty Z | Thăm dò: 3 ví dụ, mỗi chế độ 1 lần, chưa có dữ liệu thô trong repo. Bộ khảo sát và giao thức pilot: `docs/khao_sat_cong_ty_Z.md` |
+| Đọc tay 54 bản vá (2 người, κ) | **Chưa làm**; mẫu `results/patch_review.csv`, script `scripts/kappa.py` |
 
 Cài extension và cách cấu hình `gofl.path`: xem `extension/README.md`.
 

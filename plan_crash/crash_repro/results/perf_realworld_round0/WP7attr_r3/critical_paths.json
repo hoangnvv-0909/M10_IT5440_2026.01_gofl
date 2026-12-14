@@ -1,0 +1,85 @@
+[
+  {
+    "target": "goflrealworld/internal/utils.StripTags",
+    "target_rank": 1,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkStripTags.func1) -\u003e internal/utils/html.go(utils.StripTags)",
+    "score": 0.00177409,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "utils.BenchmarkStripTags.func1",
+        "file": "internal/utils/perf_test.go",
+        "line": 73
+      },
+      {
+        "name": "utils.StripTags",
+        "file": "internal/utils/html.go",
+        "line": 18
+      }
+    ]
+  },
+  {
+    "target": "gcWriteBarrier",
+    "target_rank": 2,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkStripTags.func1) -\u003e internal/utils/html.go(utils.StripTags) -\u003e /tmp/go126/src/runtime/string.go(runtime.intstring) -\u003e /tmp/go126/src/runtime/string.go(runtime.rawstring) -\u003e /tmp/go126/src/runtime/malloc.go(runtime.mallocgc) -\u003e /tmp/go126/src/runtime/malloc.go(runtime.deductAssistCredit) -\u003e /tmp/go126/src/runtime/mgcmark.go(runtime.gcAssistAlloc) -\u003e /tmp/go126/src/runtime/asm_amd64.s(runtime.systemstack) -\u003e /tmp/go126/src/runtime/mgcmark.go(runtime.gcAssistAlloc.func2) -\u003e /tmp/go126/src/runtime/mgcmark.go(runtime.gcAssistAlloc1) -\u003e /tmp/go126/src/runtime/asm_amd64.s(gcWriteBarrier)",
+    "score": 0.003544377,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "utils.BenchmarkStripTags.func1",
+        "file": "internal/utils/perf_test.go",
+        "line": 73
+      },
+      {
+        "name": "utils.StripTags",
+        "file": "internal/utils/html.go",
+        "line": 18
+      },
+      {
+        "name": "runtime.intstring",
+        "file": "/tmp/go126/src/runtime/string.go",
+        "line": 311
+      },
+      {
+        "name": "runtime.rawstring",
+        "file": "/tmp/go126/src/runtime/string.go",
+        "line": 325
+      },
+      {
+        "name": "runtime.mallocgc",
+        "file": "/tmp/go126/src/runtime/malloc.go",
+        "line": 1113
+      },
+      {
+        "name": "runtime.deductAssistCredit",
+        "file": "/tmp/go126/src/runtime/malloc.go",
+        "line": 1861
+      },
+      {
+        "name": "runtime.gcAssistAlloc",
+        "file": "/tmp/go126/src/runtime/mgcmark.go",
+        "line": 638
+      },
+      {
+        "name": "runtime.systemstack",
+        "file": "/tmp/go126/src/runtime/asm_amd64.s",
+        "line": 562
+      },
+      {
+        "name": "runtime.gcAssistAlloc.func2",
+        "file": "/tmp/go126/src/runtime/mgcmark.go",
+        "line": 639
+      },
+      {
+        "name": "runtime.gcAssistAlloc1",
+        "file": "/tmp/go126/src/runtime/mgcmark.go",
+        "line": 745
+      },
+      {
+        "name": "gcWriteBarrier",
+        "file": "/tmp/go126/src/runtime/asm_amd64.s",
+        "line": 1813
+      }
+    ]
+  }
+]

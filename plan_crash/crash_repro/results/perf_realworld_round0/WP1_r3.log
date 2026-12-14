@@ -1,0 +1,10 @@
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkNormalizeTags in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   77895 iterations, 14.11µs per op, 231 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   82 iterations, 15.69ms per op, 126 samples
+gofl: warning: the raw and per-operation top-5 differ: only in perop: memeqbody
+status: ok (bench mode, 4.1s)
+wrote 2 hotspots to /home/claude/work/perf/WP1_r3/hotspots.json and /home/claude/work/perf/WP1_r3/diagnostics.json

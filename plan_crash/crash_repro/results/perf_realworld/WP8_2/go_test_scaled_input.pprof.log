@@ -1,0 +1,8 @@
+$ go test ./internal/utils -run ^$ -bench ^BenchmarkHashPassword$ -benchtime 3x -cpuprofile /tmp/cr/results/perf_realworld/WP8_2/scaled_input.pprof -o /tmp/cr/results/perf_realworld/WP8_2/utils.test
+goos: linux
+goarch: amd64
+pkg: goflrealworld/internal/utils
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkHashPassword-2   	       3	 926699366 ns/op
+PASS
+ok  	goflrealworld/internal/utils	3.712s

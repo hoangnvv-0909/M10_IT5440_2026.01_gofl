@@ -1,0 +1,136 @@
+% Draft for arXiv (cs.SE). Plain article class so it builds anywhere; switch to IEEEtran or
+% acmart before submission if a venue needs it. Items in \todo{} need the group's data.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\setcitestyle{numbers,square}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\tool}{\textsf{gofl}}
+
+\title{Does Crash Mining Still Help When the Agent Sees Everything?\\
+\large Reproducing Crash-Report and Differential-Profiling Fault Localization for Go}
+\author{Group M10, IT5440 (2026.01)\thanks{\todo{author names and affiliations}}}
+\date{December 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two recent techniques localize faults from runtime evidence: mining groups of crash reports and ranking suspicious files before asking an LLM to repair the bug~\cite{medeiros2026crash}, and differential profiling that compares a workload at two input sizes to find where time grows~\cite{yang2026effiholmes}. Both were evaluated on Java or Python, and both assume the LLM sees only part of the code. We reproduce them for Go in an open-source tool, \tool{}, and ask what their signals add when a coding agent can read the whole repository. On nine crash bugs seeded into a multi-layer Go web application, \tool{}'s ranking reaches file@3 of 78\% (7/9; 95\% Wilson CI 45--94\%) against 67\% for the first user frame, a difference of one case (exact McNemar $p=1.00$) that a top-3 list explains without grouping. In a controlled experiment (9 cases $\times$ 2 prompts $\times$ 3 runs, one model), adding the ranking's top three files to the agent's prompt left the repair rate unchanged (27/27 in both arms) and changed cost by $-0.0009$ USD per run (95\% bootstrap CI $[-0.0057, +0.0032]$), well within run-to-run variation. For performance bugs, the fix function was among the top five differential hotspots in one of four runnable cases (1/4, below a pre-registered 50\% threshold), because hotspots mostly fall in the standard library, a dependency or the runtime; it lay on a reported call path in all four. We release the tool, the benchmark and every raw run.
+\end{abstract}
+
+\section{Introduction}
+Company Z, our industrial partner, is rewriting a reading-and-learning platform (mobile API, admin site, media server, scheduled workers) in Go. Two kinds of incidents cost its developers time: panics that appear in server logs, and endpoints that slow down as data grows. \todo{baseline figures from the survey: panics per week, distinct groups, median time from report to merged fix}.
+
+Medeiros et al.~\cite{medeiros2026crash} group crash reports, rank files on the stacks in the spirit of CrashLocator~\cite{wu2014crashlocator}, and give the top three files to an LLM, which localized 71\% (27/38) and correctly repaired 52\% (20/38) of crash bugs in two Java enterprise systems. EffiHolmes~\cite{yang2026effiholmes} profiles a workload at two loads, extracts call paths to the functions whose time grows, and lets an LLM choose the fix location, improving file-level Acc@3 by 4.29 points with GPT-5.1 on 140 Python issues. Coding agents such as those benchmarked on SWE-bench~\cite{jimenez2024swebench,xia2024agentless,zhang2024autocoderover} now read the whole repository, which removes the premise that the model sees only three files. We ask:
+
+\begin{description}
+\item[RQ1] How accurately do four-level grouping and IAD$\times$IBF$\times$FF ranking localize Go crash faults compared with reading the first user frame?
+\item[RQ2] When a coding agent can read the whole repository, what do the ranking's top three files change in repair rate, localization and cost?
+\item[RQ3] How accurately does differential profiling on \texttt{pprof} localize the function to fix in Go performance bugs, and which patterns are out of reach?
+\item[RQ4] When \tool{} enters Company Z's incident process, how do time to merged fix, agent cost and developer acceptance change? \todo{pilot}
+\end{description}
+
+\textbf{Contributions.} (C1) \tool{}, one open-source Go binary for crash mining and differential profiling, with a VS Code extension that shows where the tool, the agent and the patch point. (C2) A reproduction of both techniques on Go with a benchmark that has ground truth, a workspace that hides the answers from the agent, and thresholds written before measuring. (C3) Replicated evidence that, for an agent with full repository access, the ranking's top three files change neither the repair rate nor the cost beyond noise. (C4) \todo{lessons from the Company Z pilot}.
+
+\section{Related Work}
+\emph{Crash mining.} CrashLocator~\cite{wu2014crashlocator} ranks functions from crash stacks; ReBucket~\cite{dang2012rebucket} and Campbell et al.~\cite{campbell2016unreasonable} deduplicate crash reports. \emph{LLM and agent repair.} AutoFL~\cite{kang2024autofl} lets an LLM browse code to explain a fault; Agentless~\cite{xia2024agentless} and AutoCodeRover~\cite{zhang2024autocoderover} localize and repair at repository level. \emph{Performance.} Jin et al.~\cite{jin2012perfbugs} and Song and Lu~\cite{song2014statistical} study real performance bugs; Uber's PerfInsights~\cite{uber2025perfinsights} filters hot Go functions from production profiles, dropping open-source and runtime frames, before LLM analysis. \emph{Go bugs.} Tu et al.~\cite{tu2019gobugs} and GoBench~\cite{yuan2021gobench}. \emph{Industry.} Kochhar et al.~\cite{kochhar2016expectations} survey expectations of fault localization; SapFix~\cite{marginean2019sapfix} and Getafix~\cite{bader2019getafix} repair bugs at Meta with human review.
+
+\section{The \tool{} Tool}
+\texttt{gofl crash} reads panics from \texttt{go test -json}, a log or stdin; strips panic machinery frames, addresses and goroutine ids; groups events at four levels with union-find (identical stack; identical after normalization; one stack contained in the other; same crash-point file); and ranks files by $\mathrm{IAD}\times\mathrm{IBF}\times\mathrm{FF}$. \texttt{gofl perf} runs a benchmark at two sizes (or reads two \texttt{pprof} files), computes $\Delta$self and its normalized share for each function, ranks the top $k$ hotspots, and finds call paths from the entry point to each. In benchmark mode it ranks by seconds per operation, because Go runs each size for about one second and raw totals are nearly equal. Table~\ref{tab:dev} lists deliberate deviations.
+
+\begin{table}[t]\centering\small
+\caption{Deliberate deviations from the two papers.}\label{tab:dev}
+\begin{tabular}{p{3.1cm}p{4.2cm}p{4.6cm}}\toprule
+Aspect & Papers & \tool{} \\\midrule
+Order of functions in a file & by frequency~\cite{medeiros2026crash} & share$/(1+\text{distance})$ \\
+What the model sees & 3 files + stack & agent, whole repository \\
+Repair judgment & manual & automatic: crash gone, other tests pass, no test edits, fix in the faulty function \\
+Trace & VizTracer, Python & \texttt{pprof} CPU samples, Go \\
+Hotspot unit & raw seconds & seconds per benchmark op \\
+Filter & tool frames & \texttt{runtime.*}, \texttt{testing.*} \\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Study Design}
+\textbf{Benchmark.} Layer~1 (\texttt{goflsample}) has 13 seeded unit-level crash bugs and is used only during development. Layer~2 (\texttt{goflrealworld}) is the RealWorld (Conduit) API, router $\to$ JWT middleware $\to$ handler $\to$ service $\to$ repository $\to$ SQLite, with 9 seeded crash bugs (W1--W9) and 8 performance bugs (WP1--WP8, two from upstream). Each bug records what makes it hard: fault off the stack, several entry points, a background goroutine, a hotspot in a library. Layer~2 bugs are \emph{seeded into a real application}, not real bugs.
+
+\textbf{Arms.} B0: first user frame. B1: ranking then LLM, four prompt configurations $\times$ five runs, correct at $\geq 3/5$ (paper C). E0: agent gets crash, stack and reproduction command. E1: E0 plus the ranking's top three files, from the same template, so E1$-$E0 isolates the top three.
+
+\textbf{Agent runs.} Claude Code, model \texttt{claude-sonnet-5-5}, fixed; workspace copy with \texttt{BUG:} comments and \texttt{bugs.json} removed; 3 runs per case and arm; 2 USD cap per run.
+
+\textbf{Analysis.} Wilson intervals for proportions; exact McNemar for paired accuracy; per-case means then Wilcoxon signed-rank and a case-level bootstrap (10{,}000 resamples) for cost, turns, time and tokens; the pooled within-case SD across runs as the noise floor; Bonferroni over the five metrics ($p<0.01$). Thresholds (file@3 $\ge$ 60\%, $\ge$ +10 points over B0, function Acc@5 $\ge$ 50\%, pipeline $\ge$ 70\%) were written before measuring; the \texttt{gofl perf} protocol and its primary metric were written before its runs. Analyses defined after seeing data are labelled exploratory.
+
+\section{Results}
+\subsection{RQ1: Crash ranking}
+Table~\ref{tab:rq1} shows layer~2. The ranking meets file@3 $\ge$ 60\% and, numerically, the +10-point margin, but the margin is one case (ranking right and baseline wrong in 1 case, the reverse in 0; exact McNemar $p=1.00$). \emph{Exploratory:} that case is W7, a single stack whose top frame is a generic helper (\texttt{utils.Must}) and whose fault is the caller. With one stack the ranking equals frame order, so the gain comes from returning three files against the baseline's one, not from grouping. A baseline of ``first three user files in frame order'' would also hit W7. On layer~1 the ranking and baseline tie at file@3 (13/13).
+
+\begin{table}[t]\centering\small
+\caption{RQ1, layer 2 (9 seeded crash bugs), no LLM; pipeline 9/9. Brackets: 95\% Wilson CI.}\label{tab:rq1}
+\begin{tabular}{lccccc}\toprule
+ & file@1 & file@3 & func@1 & func@3 & line@1\\\midrule
+\tool{} crash & 6/9 & 7/9 [45--94\%] & 5/9 & 6/9 & 4/9\\
+B0: first user frame & 6/9 & 6/9 [35--88\%] & 5/9 & 5/9 & 4/9\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: Value of the top three files for an agent}
+Both arms repaired every case in every run (27/27 each; Table~\ref{tab:rq2}, Figure~\ref{fig:e0e1}). Mean cost was 0.0972 USD (E0) and 0.0963 USD (E1); the paired difference, $-0.0009$ USD, is about one seventh of the pooled within-case SD across runs (0.0067 USD) and its interval contains zero. E1 was faster in 7 of 9 cases ($-3.1$\,s; Wilcoxon $p=0.02$), which misses the Bonferroni threshold and is wall-clock time including API latency. \emph{Ceiling:} both arms solve everything, so accuracy cannot separate them. \emph{Uneven conditions:} in 5 of 54 runs (four E0, one E1) the agent's shell commands were denied, so it could not run the tests itself; the external check still passed. B1 is \todo{run with an API key: four configurations $\times$ five runs; compare with 71\%/52\%}.
+
+\begin{table}[t]\centering\small
+\caption{RQ2, E0 vs.\ E1 on layer 2 (9 cases $\times$ 3 runs per arm). Paired difference: mean over cases of per-case means.}\label{tab:rq2}
+\begin{tabular}{lccccc}\toprule
+ & E0 & E1 & E1$-$E0 & 95\% bootstrap CI & Wilcoxon $p$\\\midrule
+Repaired runs & 27/27 & 27/27 & 0 & -- & --\\
+func@1 runs & 26/27 & 27/27 & +1 & -- & --\\
+Cost (USD/run) & 0.0972 & 0.0963 & $-0.0009$ & $[-0.0057, +0.0032]$ & 1.00\\
+Turns & 8.19 & 8.00 & $-0.19$ & $[-0.85, +0.37]$ & 0.81\\
+Time (s) & 33.7 & 30.5 & $-3.1$ & $[-5.2, -1.2]$ & 0.02\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{e0e1_paired.png}
+\caption{Cost (a) and wall-clock time (b) of each agent run per case. Small points: single runs; large: mean of three; grey lines join E0 and E1 of a case.}\label{fig:e0e1}
+\end{figure}
+
+\subsection{RQ3: Differential profiling for Go}
+Table~\ref{tab:rq3} gives the four runnable cases; WP3--WP6 need a SQLite driver that our measurement environment could not download and were not run. On the pre-registered metric, function Acc@5 is 1/4 (Wilson 5--70\%), below the 50\% threshold, so \texttt{gofl perf} ships as experimental. The fix function lay on a reported call path in 4/4 cases. An earlier round with the same tool gave 0/4: the two rounds differ only in WP7, which produced a ranking in 1/3 and then 2/3 runs. Hotspots sit where time grows---\texttt{slices.Index}, \texttt{regexp/syntax}, \texttt{blowfish}---while the fix is the project function calling them; this is why EffiHolmes hands paths to an LLM and PerfInsights filters library frames. In WP7 the time is in \texttt{runtime.concatstrings} and GC, which the default filter removes, sometimes leaving no positive delta. \emph{Exploratory (earlier round):} with \texttt{-attribute-runtime}, WP7 ran 3/3 with \texttt{StripTags} ranked first each time; taking the project frame nearest the leaf of the first path as the answer gives 3/4 by default and 4/4 with that flag.
+
+\begin{table}[t]\centering\small
+\caption{RQ3, \texttt{gofl perf} on layer 2, 3 runs per case; a case counts when $\geq 2/3$ runs agree. WP8 uses pprof mode (default bcrypt cost vs.\ the faulty cost).}\label{tab:rq3}
+\begin{tabular}{lp{3.2cm}cp{3.4cm}cc}\toprule
+Case & Pattern & Pipeline & Top hotspot & Hot@5 & On path\\\midrule
+WP1 & quadratic dedup & 3/3 & \texttt{slices.Index} & 0/3 & 3/3\\
+WP2 & regexp compiled per call & 3/3 & \texttt{regexp/syntax} & 0/3 & 3/3\\
+WP7 & \texttt{+=} in a loop & 2/3 & \texttt{StripTags} & 2/3 & 2/3\\
+WP8 & bcrypt cost 14 & 3/3 & \texttt{blowfish.encryptBlock} & 0/3 & 3/3\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ4: Company Z}
+So far there are three exploratory examples, each prompt run once, with no stored prompts, logs or diffs; we draw no conclusion from them, since within one case and arm cost varied by up to 0.03 USD across three runs in the controlled experiment. \todo{pilot protocol in the replication package: 2--3 weeks, every panic group run in E0 and E1 three times, blind review, anonymized raw data, sign-off by the technical lead; report time to merge, review rounds, cost, merge without edits, Likert}.
+
+\section{Threats to Validity}
+\emph{Internal:} bugs seeded by the tool's authors; comments in the application may hint at intent; 5/54 runs had shell access denied; a layer-1 bug had been overwritten by a pilot patch in the repository (now restored and checked by a test). \emph{Construct:} ``fix in the faulty function'' is not semantic correctness; patches are not yet reviewed by hand; a one-file baseline is weaker than a three-file list; RQ3's primary metric scores hotspots while EffiHolmes scores the LLM's final answer. \emph{External:} one model, one web application, 9+4 cases; RealWorld is public and may be in training data; a pure-Go SQLite puts database time in CPU profiles, unlike a networked database. \emph{Reliability:} every table is rebuilt from raw runs by one script.
+
+\section{Conclusion}
+For Go panics, ranking adds little over reading the first few frames on our benchmark; for an agent with whole-repository access, the ranking's top three files did not change repair rate or cost beyond noise; and for performance bugs, differential hotspots mostly point at libraries, so the call path, not the hotspot list, is the useful output. Crash mining may keep its value for triaging many panics and for cheaper models, which we have not measured.
+
+\section*{Data Availability}
+Tool, benchmark, raw agent runs (JSON and diffs), \texttt{gofl perf} outputs and scripts: \todo{repository URL, tag \texttt{v1.0-report}, Zenodo DOI}. The RealWorld application has no license file upstream; \todo{permission or replacement before publishing the benchmark}.
+
+\section*{Author Contributions and Use of AI}
+\todo{CRediT roles per member}. The repair agent in E0/E1 is Claude Code. An AI assistant (Claude) helped write code, merge the two modules, write the analysis scripts and draft this paper; all numbers are recomputed from raw data by the released scripts.
+
+\bibliographystyle{plainnat}
+\bibliography{../docs/refs}
+\end{document}

@@ -101,12 +101,15 @@ def one_run(gofl, app, case, out, go):
         cmd = [gofl, "perf", "-dir", app, "-pkg", pkg, "-bench", bench, "-sizes", sizes, "-out", out]
     else:
         base, scaled = os.path.join(out, "base_input.pprof"), os.path.join(out, "scaled_input.pprof")
+        test_bin = os.path.join(out, "utils.test" + (".exe" if os.name == "nt" else ""))
         for name, prof in (("^BenchmarkHashPasswordDefaultCost$", base), ("^BenchmarkHashPassword$", scaled)):
             rc = run([go, "test", pkg, "-run", "^$", "-bench", name, "-benchtime", "3x", "-cpuprofile", prof,
-                      "-o", os.path.join(out, "utils.test" + (".exe" if os.name == "nt" else ""))],
+                      "-o", test_bin],
                      app, os.path.join(out, "go_test_" + os.path.basename(prof) + ".log"))
             if rc != 0:
                 return rc, time.time()
+        if os.path.exists(test_bin):
+            os.remove(test_bin)  # the profiles are symbolized; the ~10 MB binary is not kept in results/
         cmd = [gofl, "perf", "-dir", app, "-base", base, "-scaled", scaled, "-out", out]
     t0 = time.time()
     rc = run(cmd, app, log)

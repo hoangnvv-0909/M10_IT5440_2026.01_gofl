@@ -1,0 +1,9 @@
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkStripTags in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 1000 (base, benchtime 1s)
+gofl:   9610 iterations, 131.02µs per op, 169 samples
+gofl: running size 50000 (scaled, benchtime 1s)
+gofl:   7 iterations, 179.33ms per op, 186 samples
+status: ok (bench mode, 3.1s)
+wrote 2 hotspots to /home/claude/work/perf/WP7attr_r3/hotspots.json and /home/claude/work/perf/WP7attr_r3/diagnostics.json

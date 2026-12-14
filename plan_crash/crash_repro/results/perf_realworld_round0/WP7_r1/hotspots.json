@@ -1,0 +1,19 @@
+[
+  {
+    "rank": 1,
+    "function": "goflrealworld/internal/utils.StripTags",
+    "file": "internal/utils/html.go",
+    "baseline_self_seconds": 0.01,
+    "scaled_self_seconds": 0.01,
+    "delta_self_seconds": 0,
+    "ndc": 0,
+    "baseline_samples": 1,
+    "scaled_samples": 1,
+    "baseline_occurrences": 1,
+    "scaled_occurrences": 2,
+    "baseline_per_op_seconds": 0.000001565,
+    "scaled_per_op_seconds": 0.001316226,
+    "delta_per_op_seconds": 0.001314661,
+    "ndc_per_op": 1
+  }
+]

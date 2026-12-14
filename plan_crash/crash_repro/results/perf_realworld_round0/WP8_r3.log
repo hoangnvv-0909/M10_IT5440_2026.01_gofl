@@ -1,0 +1,2 @@
+status: ok (pprof mode, 0.0s)
+wrote 2 hotspots to /home/claude/work/perf/WP8_r3/out/hotspots.json and /home/claude/work/perf/WP8_r3/out/diagnostics.json

@@ -243,7 +243,9 @@ func readLocalize(ws string) []finding.Location {
 		if fn == "" {
 			fn = l.Func
 		}
-		out = append(out, finding.Location{File: filepath.ToSlash(l.File), Func: fn, Line: l.Line})
+		// The Agent may write Windows separators whatever the host OS;
+		// filepath.ToSlash changes them only on Windows.
+		out = append(out, finding.Location{File: strings.ReplaceAll(l.File, `\`, "/"), Func: fn, Line: l.Line})
 	}
 	return out
 }

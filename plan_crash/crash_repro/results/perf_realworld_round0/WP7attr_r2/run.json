@@ -1,0 +1,23 @@
+{
+  "tool_version": "0.1.0",
+  "status": "ok",
+  "error_code": null,
+  "mode": "bench",
+  "go_version": "go1.26.3",
+  "os": "linux/amd64",
+  "duration_ms": 5663,
+  "base_pprof": "/home/claude/work/perf/WP7attr_r2/base.pprof",
+  "scaled_pprof": "/home/claude/work/perf/WP7attr_r2/scaled.pprof",
+  "paths_method": "stack",
+  "bench": {
+    "sizes": [
+      "1000",
+      "50000"
+    ],
+    "benchtime": "1s",
+    "base_iterations": 7653,
+    "scaled_iterations": 6,
+    "base_ns_per_op": 140590,
+    "scaled_ns_per_op": 200193922
+  }
+}

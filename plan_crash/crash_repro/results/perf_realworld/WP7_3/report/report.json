@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "names_hashed": false,
+  "run": {
+    "tool_version": "0.1.0",
+    "status": "ok",
+    "error_code": null,
+    "mode": "bench",
+    "go_version": "go1.26.3",
+    "os": "linux/amd64",
+    "duration_ms": 3714,
+    "base_pprof": "/tmp/cr/results/perf_realworld/WP7_3/base.pprof",
+    "scaled_pprof": "/tmp/cr/results/perf_realworld/WP7_3/scaled.pprof",
+    "paths_method": "paper"
+  },
+  "hotspots": [
+    {
+      "rank": 1,
+      "function": "goflrealworld/internal/utils.StripTags",
+      "file": "internal/utils/html.go",
+      "baseline_self_seconds": 0.04,
+      "scaled_self_seconds": 0.02,
+      "delta_self_seconds": -0.02,
+      "ndc": 0,
+      "baseline_samples": 4,
+      "scaled_samples": 2,
+      "baseline_occurrences": 1,
+      "scaled_occurrences": 2,
+      "baseline_per_op_seconds": 0.000003798,
+      "scaled_per_op_seconds": 0.004512481,
+      "delta_per_op_seconds": 0.004508683,
+      "ndc_per_op": 1
+    }
+  ],
+  "critical_paths": [
+    {
+      "target": "goflrealworld/internal/utils.StripTags",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkStripTags.func1) -\u003e internal/utils/html.go(utils.StripTags)",
+      "score": 0.002252443,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkStripTags.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 73
+        },
+        {
+          "name": "utils.StripTags",
+          "file": "internal/utils/html.go",
+          "line": 18
+        }
+      ]
+    }
+  ]
+}

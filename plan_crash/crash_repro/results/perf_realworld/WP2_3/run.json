@@ -1,0 +1,23 @@
+{
+  "tool_version": "0.1.0",
+  "status": "ok",
+  "error_code": null,
+  "mode": "bench",
+  "go_version": "go1.26.3",
+  "os": "linux/amd64",
+  "duration_ms": 5808,
+  "base_pprof": "/tmp/cr/results/perf_realworld/WP2_3/base.pprof",
+  "scaled_pprof": "/tmp/cr/results/perf_realworld/WP2_3/scaled.pprof",
+  "paths_method": "paper",
+  "bench": {
+    "sizes": [
+      "100",
+      "5000"
+    ],
+    "benchtime": "1s",
+    "base_iterations": 169,
+    "scaled_iterations": 4,
+    "base_ns_per_op": 7940706,
+    "scaled_ns_per_op": 353233752
+  }
+}

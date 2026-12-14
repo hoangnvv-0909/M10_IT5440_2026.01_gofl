@@ -1,0 +1,28 @@
+[
+  {
+    "rank": 1,
+    "function": "golang.org/x/crypto/blowfish.encryptBlock",
+    "file": "/tmp/xcrypto/blowfish/block.go",
+    "baseline_self_seconds": 0.22,
+    "scaled_self_seconds": 3.55,
+    "delta_self_seconds": 3.33,
+    "ndc": 0.979412,
+    "baseline_samples": 22,
+    "scaled_samples": 355,
+    "baseline_occurrences": 2,
+    "scaled_occurrences": 2
+  },
+  {
+    "rank": 2,
+    "function": "golang.org/x/crypto/blowfish.ExpandKey",
+    "file": "/tmp/xcrypto/blowfish/block.go",
+    "baseline_self_seconds": 0,
+    "scaled_self_seconds": 0.07,
+    "delta_self_seconds": 0.07,
+    "ndc": 0.020588,
+    "baseline_samples": 0,
+    "scaled_samples": 7,
+    "baseline_occurrences": 2,
+    "scaled_occurrences": 2
+  }
+]

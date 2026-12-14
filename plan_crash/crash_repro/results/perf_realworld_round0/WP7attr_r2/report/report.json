@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "names_hashed": false,
+  "run": {
+    "tool_version": "0.1.0",
+    "status": "ok",
+    "error_code": null,
+    "mode": "bench",
+    "go_version": "go1.26.3",
+    "os": "linux/amd64",
+    "duration_ms": 5663,
+    "base_pprof": "/home/claude/work/perf/WP7attr_r2/base.pprof",
+    "scaled_pprof": "/home/claude/work/perf/WP7attr_r2/scaled.pprof",
+    "paths_method": "stack"
+  },
+  "hotspots": [
+    {
+      "rank": 1,
+      "function": "goflrealworld/internal/utils.StripTags",
+      "file": "internal/utils/html.go",
+      "baseline_self_seconds": 1.48,
+      "scaled_self_seconds": 2.32,
+      "delta_self_seconds": 0.84,
+      "ndc": 0.988235,
+      "baseline_samples": 148,
+      "scaled_samples": 232,
+      "baseline_occurrences": 1,
+      "scaled_occurrences": 2,
+      "baseline_per_op_seconds": 0.00014059,
+      "scaled_per_op_seconds": 0.200193922,
+      "delta_per_op_seconds": 0.200053332,
+      "ndc_per_op": 0.995705
+    },
+    {
+      "rank": 2,
+      "function": "expandAVX512_14",
+      "file": "/tmp/go126/src/internal/runtime/gc/scan/expand_amd64.s",
+      "baseline_self_seconds": 0,
+      "scaled_self_seconds": 0.01,
+      "delta_self_seconds": 0.01,
+      "ndc": 0.011765,
+      "baseline_samples": 0,
+      "scaled_samples": 1,
+      "baseline_occurrences": 0,
+      "scaled_occurrences": 1,
+      "baseline_per_op_seconds": 0,
+      "scaled_per_op_seconds": 0.000862905,
+      "delta_per_op_seconds": 0.000862905,
+      "ndc_per_op": 0.004295
+    }
+  ],
+  "critical_paths": [
+    {
+      "target": "expandAVX512_14",
+      "target_rank": 2,
+      "signature": "/tmp/go126/src/internal/runtime/gc/scan/expand_amd64.s(expandAVX512_14)",
+      "score": 0.000862905,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "expandAVX512_14",
+          "file": "/tmp/go126/src/internal/runtime/gc/scan/expand_amd64.s",
+          "line": 704
+        }
+      ]
+    }
+  ]
+}

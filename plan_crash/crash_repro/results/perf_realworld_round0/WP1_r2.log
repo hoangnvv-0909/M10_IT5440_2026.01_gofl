@@ -1,0 +1,9 @@
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkNormalizeTags in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   61039 iterations, 17.17µs per op, 129 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   64 iterations, 18.57ms per op, 192 samples
+status: ok (bench mode, 3.7s)
+wrote 2 hotspots to /home/claude/work/perf/WP1_r2/hotspots.json and /home/claude/work/perf/WP1_r2/diagnostics.json

@@ -1,0 +1,16 @@
+[
+  {
+    "target": "expandAVX512_14",
+    "target_rank": 2,
+    "signature": "/tmp/go126/src/internal/runtime/gc/scan/expand_amd64.s(expandAVX512_14)",
+    "score": 0.000862905,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "expandAVX512_14",
+        "file": "/tmp/go126/src/internal/runtime/gc/scan/expand_amd64.s",
+        "line": 704
+      }
+    ]
+  }
+]

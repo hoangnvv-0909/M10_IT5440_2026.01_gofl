@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "names_hashed": false,
+  "run": {
+    "tool_version": "0.1.0",
+    "status": "ok",
+    "error_code": null,
+    "mode": "bench",
+    "go_version": "go1.26.3",
+    "os": "linux/amd64",
+    "duration_ms": 3234,
+    "base_pprof": "/home/claude/work/perf/WP1_r1/base.pprof",
+    "scaled_pprof": "/home/claude/work/perf/WP1_r1/scaled.pprof",
+    "paths_method": "paper"
+  },
+  "hotspots": [
+    {
+      "rank": 1,
+      "function": "slices.Index[go.shape.[]string,go.shape.string]",
+      "file": "/tmp/go126/src/slices/slices.go",
+      "baseline_self_seconds": 0.33,
+      "scaled_self_seconds": 0.77,
+      "delta_self_seconds": 0.44,
+      "ndc": 0.8,
+      "baseline_samples": 33,
+      "scaled_samples": 77,
+      "baseline_occurrences": 1,
+      "scaled_occurrences": 2,
+      "baseline_per_op_seconds": 0.000004127,
+      "scaled_per_op_seconds": 0.009479607,
+      "delta_per_op_seconds": 0.00947548,
+      "ndc_per_op": 0.583425
+    },
+    {
+      "rank": 2,
+      "function": "memeqbody",
+      "file": "/tmp/go126/src/internal/bytealg/equal_amd64.s",
+      "baseline_self_seconds": 0.44,
+      "scaled_self_seconds": 0.55,
+      "delta_self_seconds": 0.11,
+      "ndc": 0.2,
+      "baseline_samples": 44,
+      "scaled_samples": 55,
+      "baseline_occurrences": 1,
+      "scaled_occurrences": 1,
+      "baseline_per_op_seconds": 0.000005503,
+      "scaled_per_op_seconds": 0.006771148,
+      "delta_per_op_seconds": 0.006765645,
+      "ndc_per_op": 0.416575
+    }
+  ],
+  "critical_paths": [
+    {
+      "target": "slices.Index[go.shape.[]string,go.shape.string]",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkNormalizeTags.func1) -\u003e internal/utils/tags.go(utils.NormalizeTags) -\u003e /tmp/go126/src/slices/slices.go(slices.Contains[go.shape.[]string,go.shape.string]) -\u003e /tmp/go126/src/slices/slices.go(slices.Index[go.shape.[]string,go.shape.string])",
+      "score": 0.00947498,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkNormalizeTags.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 28
+        },
+        {
+          "name": "utils.NormalizeTags",
+          "file": "internal/utils/tags.go",
+          "line": 30
+        },
+        {
+          "name": "slices.Contains[go.shape.[]string,go.shape.string]",
+          "file": "/tmp/go126/src/slices/slices.go",
+          "line": 118
+        },
+        {
+          "name": "slices.Index[go.shape.[]string,go.shape.string]",
+          "file": "/tmp/go126/src/slices/slices.go",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "target": "memeqbody",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkNormalizeTags.func1) -\u003e internal/utils/tags.go(utils.NormalizeTags) -\u003e /tmp/go126/src/slices/slices.go(slices.Contains[go.shape.[]string,go.shape.string]) -\u003e /tmp/go126/src/slices/slices.go(slices.Index[go.shape.[]string,go.shape.string]) -\u003e /tmp/go126/src/internal/bytealg/equal_amd64.s(memeqbody)",
+      "score": 0.016240625,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkNormalizeTags.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 28
+        },
+        {
+          "name": "utils.NormalizeTags",
+          "file": "internal/utils/tags.go",
+          "line": 30
+        },
+        {
+          "name": "slices.Contains[go.shape.[]string,go.shape.string]",
+          "file": "/tmp/go126/src/slices/slices.go",
+          "line": 118
+        },
+        {
+          "name": "slices.Index[go.shape.[]string,go.shape.string]",
+          "file": "/tmp/go126/src/slices/slices.go",
+          "line": 98
+        },
+        {
+          "name": "memeqbody",
+          "file": "/tmp/go126/src/internal/bytealg/equal_amd64.s",
+          "line": 126
+        }
+      ]
+    }
+  ]
+}

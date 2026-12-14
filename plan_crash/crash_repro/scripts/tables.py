@@ -19,6 +19,9 @@ What it prints (answers the review of 07/12/2026, criteria 3-4):
    Wilcoxon signed-rank p-value, and the run-to-run noise (pooled within-case
    standard deviation) as the reference the difference must beat.
 3. The Opus pilot on layer 1 is listed separately and never pooled.
+4. Runs whose shell tool was denied, and the case IDs behind each McNemar
+   count, so that every gain can be traced to a case.
+5. gofl perf on WP1-WP8 from results/perf_realworld.json, when present.
 
 Every number is computed from the JSON files; the script also checks that its
 per-case Acc@k agree with the totals goflbench stored, and stops if not.
@@ -159,6 +162,7 @@ def acc_table(root, name, result_file, bugs_file, layer_note):
     for k in (1, 3):
         both = only_rank = only_base = neither = 0
         rank_hits = 0
+        disc_rank, disc_base = [], []
         for c in d["Cases"]:
             truth = bugs.get(c["ID"], {}).get("file")
             files = []
@@ -171,13 +175,18 @@ def acc_table(root, name, result_file, bugs_file, layer_note):
             both += r and b
             only_rank += r and not b
             only_base += b and not r
+            if r and not b:
+                disc_rank.append(c["ID"])
+            if b and not r:
+                disc_base.append(c["ID"])
             neither += not r and not b
         stored = d["Ranking"]["File"][str(k)]["Hit"]
         if rank_hits != stored:
             sys.exit(f"{result_file}: file@{k} recomputed {rank_hits}, goflbench stored {stored}: matching rule differs, stop")
         p = mcnemar_exact(only_rank, only_base)
         out.append(f"- file@{k} vs baseline file@1, paired by case: both hit {both}, only ranking {only_rank}, "
-                   f"only baseline {only_base}, neither {neither}; exact McNemar p = {p:.2f}.")
+                   f"only baseline {only_base}, neither {neither}; exact McNemar p = {p:.2f}."
+                   + (f" Discordant cases: ranking only {', '.join(disc_rank) or '-'}; baseline only {', '.join(disc_base) or '-'}." if disc_rank or disc_base else ""))
     out.append("")
     return out
 
@@ -228,6 +237,18 @@ def agent_tables(root):
             cells.append(f"{statistics.fmean(xs):,.{nd}f} ({statistics.stdev(xs):,.{nd}f})")
         out.append(f"| {m} | {pct(fixed, len(rs))} | {cases_fixed}/{len(cases)} | {pct(f1, len(rs))} | " + " | ".join(cells) + " |")
     out.append("")
+    denied = []
+    for r in runs:
+        try:
+            ao = json.loads(r.get("AgentOutput") or "{}")
+        except ValueError:
+            ao = {}
+        if any(d.get("tool_name") in ("Bash", "PowerShell") for d in ao.get("permission_denials") or []):
+            denied.append(r["_file"][:-5])
+    if denied:
+        out.append(f"Runs in which the agent's Bash/PowerShell calls were denied, so it could not run the tests itself "
+                   f"(the external check still ran): {len(denied)}/{len(runs)}: {', '.join(denied)}. "
+                   "Run conditions were not identical across runs: a threat to validity.\n")
     wrong = [r["_file"] for r in runs if not r.get("LocFunc1")]
     if wrong:
         out.append(f"Runs with func@1 wrong: {', '.join(wrong)}.\n")
@@ -293,7 +314,12 @@ def perf_table(root):
                 "Not measured yet. Run `python scripts/perf_realworld.py` (needs Go 1.26 and a built gofl), "
                 "then run this script again.\n"]
     d = load_json(path)
-    return ["### gofl perf on WP1–WP8\n", d.get("markdown", "")]
+    out = ["### gofl perf on WP1–WP8\n", d.get("markdown", "")]
+    note = os.path.join(root, "results", "perf_realworld", "NOTE.md")
+    if os.path.exists(note):
+        out.append("\nConditions of this run (which cases ran, what the machine could not download, the earlier "
+                   "round 0): `results/perf_realworld/NOTE.md`.\n")
+    return out
 
 
 # ---------------------------------------------------------------- main

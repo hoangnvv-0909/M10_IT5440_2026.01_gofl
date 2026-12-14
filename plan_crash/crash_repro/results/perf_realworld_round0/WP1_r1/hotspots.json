@@ -1,0 +1,36 @@
+[
+  {
+    "rank": 1,
+    "function": "slices.Index[go.shape.[]string,go.shape.string]",
+    "file": "/tmp/go126/src/slices/slices.go",
+    "baseline_self_seconds": 0.33,
+    "scaled_self_seconds": 0.77,
+    "delta_self_seconds": 0.44,
+    "ndc": 0.8,
+    "baseline_samples": 33,
+    "scaled_samples": 77,
+    "baseline_occurrences": 1,
+    "scaled_occurrences": 2,
+    "baseline_per_op_seconds": 0.000004127,
+    "scaled_per_op_seconds": 0.009479607,
+    "delta_per_op_seconds": 0.00947548,
+    "ndc_per_op": 0.583425
+  },
+  {
+    "rank": 2,
+    "function": "memeqbody",
+    "file": "/tmp/go126/src/internal/bytealg/equal_amd64.s",
+    "baseline_self_seconds": 0.44,
+    "scaled_self_seconds": 0.55,
+    "delta_self_seconds": 0.11,
+    "ndc": 0.2,
+    "baseline_samples": 44,
+    "scaled_samples": 55,
+    "baseline_occurrences": 1,
+    "scaled_occurrences": 1,
+    "baseline_per_op_seconds": 0.000005503,
+    "scaled_per_op_seconds": 0.006771148,
+    "delta_per_op_seconds": 0.006765645,
+    "ndc_per_op": 0.416575
+  }
+]

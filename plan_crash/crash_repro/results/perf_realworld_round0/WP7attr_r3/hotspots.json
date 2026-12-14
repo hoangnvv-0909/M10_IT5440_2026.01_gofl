@@ -1,0 +1,36 @@
+[
+  {
+    "rank": 1,
+    "function": "goflrealworld/internal/utils.StripTags",
+    "file": "internal/utils/html.go",
+    "baseline_self_seconds": 0.89,
+    "scaled_self_seconds": 1,
+    "delta_self_seconds": 0.11,
+    "ndc": 0.916667,
+    "baseline_samples": 89,
+    "scaled_samples": 100,
+    "baseline_occurrences": 1,
+    "scaled_occurrences": 2,
+    "baseline_per_op_seconds": 0.000131017,
+    "scaled_per_op_seconds": 0.177556192,
+    "delta_per_op_seconds": 0.177425175,
+    "ndc_per_op": 0.990092
+  },
+  {
+    "rank": 2,
+    "function": "gcWriteBarrier",
+    "file": "/tmp/go126/src/runtime/asm_amd64.s",
+    "baseline_self_seconds": 0,
+    "scaled_self_seconds": 0.01,
+    "delta_self_seconds": 0.01,
+    "ndc": 0.083333,
+    "baseline_samples": 0,
+    "scaled_samples": 1,
+    "baseline_occurrences": 0,
+    "scaled_occurrences": 1,
+    "baseline_per_op_seconds": 0,
+    "scaled_per_op_seconds": 0.001775562,
+    "delta_per_op_seconds": 0.001775562,
+    "ndc_per_op": 0.009908
+  }
+]

@@ -1,0 +1,9 @@
+$ GOFL_SIZE=100 bench.test -test.run=^$ -test.bench=^BenchmarkGenerateSlug$/^(?:.*[^0-9])?100(?:[^0-9].*)?$ -test.benchtime=1s -test.count=1 -test.cpuprofile=/home/claude/work/perf/WP2_r3/base.pprof -test.v
+goos: linux
+goarch: amd64
+pkg: goflrealworld/internal/utils
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkGenerateSlug
+BenchmarkGenerateSlug/n=100
+BenchmarkGenerateSlug/n=100-2         	     193	   5880394 ns/op
+PASS

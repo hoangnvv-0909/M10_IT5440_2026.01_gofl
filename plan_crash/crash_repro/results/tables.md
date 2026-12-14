@@ -38,7 +38,7 @@ Cases: 9; pipeline ran to a ranked output: 100% (9/9).
 | baseline: first user frame | line | 44% (4/9) [19–73] | 44% (4/9) [19–73] | 44% (4/9) [19–73] |
 
 - file@1 vs baseline file@1, paired by case: both hit 6, only ranking 0, only baseline 0, neither 3; exact McNemar p = 1.00.
-- file@3 vs baseline file@1, paired by case: both hit 6, only ranking 1, only baseline 0, neither 2; exact McNemar p = 1.00.
+- file@3 vs baseline file@1, paired by case: both hit 6, only ranking 1, only baseline 0, neither 2; exact McNemar p = 1.00. Discordant cases: ranking only W7; baseline only -.
 
 ## 2. Repair agent: E0 (stack only) vs E1 (stack + top 3 files)
 
@@ -50,6 +50,8 @@ Model: claude-sonnet-5-5. Runs: 54 (9 cases × 2 modes × 3 runs). "Fixed" = cra
 |---|---|---|---|---|---|---|---|---|
 | E0 | 100% (27/27) | 9/9 | 96% (26/27) | 0.0972 (0.0186) | 8.19 (1.96) | 33.7 (8.0) | 208,705 (64,225) | 1,607 (393) |
 | E1 | 100% (27/27) | 9/9 | 100% (27/27) | 0.0963 (0.0178) | 8.00 (1.84) | 30.5 (7.2) | 197,003 (57,040) | 1,541 (362) |
+
+Runs in which the agent's Bash/PowerShell calls were denied, so it could not run the tests itself (the external check still ran): 5/54: W1_E0_2, W1_E0_3, W1_E1_1, W6_E0_1, W7_E0_2. Run conditions were not identical across runs: a threat to validity.
 
 Runs with func@1 wrong: W9_E0_1.json.
 
@@ -96,5 +98,22 @@ Fix rate: both modes fixed every run (ceiling effect), so this design cannot tel
 
 ### gofl perf on WP1–WP8
 
-Not measured yet. Run `python scripts/perf_realworld.py` (needs Go 1.26 and a built gofl), then run this script again.
+Answer key: bugs.json; a case is hit at k when at least 2 of 3 runs hit ("hot" = among the first k hotspots, "path" = on a critical path to them). Threshold (docs/THRESHOLDS.md, written before measuring): hotspot function Acc@5 >= 50%.
+
+| Case | Origin | Fault function | ran | hot@1 | hot@5 | path@5 | top-1 stability | most common top-1 |
+|---|---|---|---|---|---|---|---|---|
+| WP1 | seeded | `NormalizeTags` | 3/3 | no | no | yes | 100% | `slices.Index[go.shape.[]string,go.shape.string]` |
+| WP2 | upstream | `GenerateSlug` | 3/3 | no | no | yes | 100% | `regexp/syntax.ranges.Less` |
+| WP7 | seeded | `StripTags` | 2/3 | yes | yes | yes | 67% | `goflrealworld/internal/utils.StripTags` |
+| WP8 | seeded | `HashPassword` | 3/3 | no | no | yes | 100% | `golang.org/x/crypto/blowfish.encryptBlock` |
+
+| Measure | Acc@1 | Acc@3 | Acc@5 |
+|---|---|---|---|
+| hotspot function | 25% (1/4) | 25% (1/4) | 25% (1/4) |
+| function on a critical path | 100% (4/4) | 100% (4/4) | 100% (4/4) |
+
+Threshold hotspot function Acc@5 >= 50%: **not met** (1/4). WP2 and WP3 are upstream inefficiencies, the rest are seeded; with 4 cases one case is 25 points.
+
+
+Conditions of this run (which cases ran, what the machine could not download, the earlier round 0): `results/perf_realworld/NOTE.md`.
 

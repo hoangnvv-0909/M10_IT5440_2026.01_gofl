@@ -1,0 +1,21 @@
+[
+  {
+    "target": "goflrealworld/internal/utils.StripTags",
+    "target_rank": 1,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkStripTags.func1) -\u003e internal/utils/html.go(utils.StripTags)",
+    "score": 0.003213443,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "utils.BenchmarkStripTags.func1",
+        "file": "internal/utils/perf_test.go",
+        "line": 73
+      },
+      {
+        "name": "utils.StripTags",
+        "file": "internal/utils/html.go",
+        "line": 18
+      }
+    ]
+  }
+]

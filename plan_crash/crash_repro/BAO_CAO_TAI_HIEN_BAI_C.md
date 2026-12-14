@@ -68,7 +68,7 @@ Lưu ý khi đọc: `THRESHOLDS.md` yêu cầu lớp 2 là "10–20 real cases�
 
 ## Câu hỏi mở C15: xếp hạng tệp có tốt hơn đọc frame đầu không?
 
-Trên lớp 1, không: kết quả bằng baseline (+0 điểm), vì mỗi lỗi chỉ có một stack nên thứ tự xếp hạng trùng thứ tự frame. Trên lớp 2, có, nhưng chỉ nhờ **một ca** (+11 điểm). Với 9 ca, một ca bằng 11 điểm, nên đây là bằng chứng sơ bộ và không đủ để kết luận. Phần xếp hạng chỉ có ích khi nhiều crash gom được vào một nhóm (W2, W8 có 2 và 4 sự kiện).
+Trên lớp 1, không: kết quả bằng baseline (+0 điểm), vì mỗi lỗi chỉ có một stack nên thứ tự xếp hạng trùng thứ tự frame. Trên lớp 2, có, nhưng chỉ nhờ **một ca** (+11 điểm). Với 9 ca, một ca bằng 11 điểm, nên đây là bằng chứng sơ bộ và không đủ để kết luận. Ca tạo ra chênh lệch là **W7** (`results/tables.md`, dòng McNemar), không phải W2 hay W8: W7 chỉ có một stack, frame đầu là hàm trợ giúp chung `utils.Must`, lỗi nằm ở hàm gọi nó (frame thứ hai). Với một stack, thứ tự xếp hạng trùng thứ tự frame, nên lợi thế đến từ việc xếp hạng trả về 3 tệp còn baseline chỉ trả về 1 tệp, không đến từ gom nhóm (phân tích thăm dò). Baseline công bằng hơn là "3 tệp người dùng đầu tiên theo thứ tự frame". W8 (4 stack, một nguyên nhân) là ca duy nhất gom nhóm có tác dụng, nhưng lỗi nằm ngoài mọi stack nên cả hai cấu hình đều sai.
 
 ## Giai đoạn 2: trạng thái (2026-11-24)
 

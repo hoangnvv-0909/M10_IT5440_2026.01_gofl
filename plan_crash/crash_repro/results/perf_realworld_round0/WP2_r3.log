@@ -1,0 +1,10 @@
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkGenerateSlug in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   193 iterations, 5.88ms per op, 186 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   4 iterations, 302.66ms per op, 259 samples
+gofl: warning: the raw and per-operation top-5 differ: only in raw: regexp.(*Regexp).tryBacktrack, regexp.(*Regexp).replaceAll, fmt.init.func1; only in perop: regexp/syntax.ranges.Swap, regexp/syntax.appendRange, sort.partialInsertionSort
+status: ok (bench mode, 4.7s)
+wrote 5 hotspots to /home/claude/work/perf/WP2_r3/hotspots.json and /home/claude/work/perf/WP2_r3/diagnostics.json

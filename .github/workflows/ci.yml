@@ -1,0 +1,50 @@
+name: ci
+
+# GitHub only runs workflows from .github/ at the repository root. The file used to sit
+# under plan_crash/crash_repro/.github/, where it never ran.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  go:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        go: ["1.26.x"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: plan_crash/crash_repro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache-dependency-path: plan_crash/crash_repro/go.sum
+      - name: gofmt
+        if: matrix.os == 'ubuntu-latest'
+        run: test -z "$(gofmt -l cmd internal)" || (gofmt -l cmd internal && exit 1)
+      - run: go vet ./...
+      - run: go test ./...
+      # testdata/goflsample contains intentionally failing tests (seeded bugs).
+      # "go test ./..." skips testdata; here we only check that it still builds.
+      - name: build goflsample
+        working-directory: plan_crash/crash_repro/testdata/goflsample
+        run: go vet ./...
+      - name: bugs.json still matches the BUG tags
+        run: go test ./internal/benchcheck -count=1
+  extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test

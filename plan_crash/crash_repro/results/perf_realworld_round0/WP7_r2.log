@@ -1,0 +1,10 @@
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkStripTags in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 1000 (base, benchtime 1s)
+gofl:   7766 iterations, 152.98µs per op, 161 samples
+gofl: running size 50000 (scaled, benchtime 1s)
+gofl:   6 iterations, 203.44ms per op, 190 samples
+gofl perf: compute: no function has a positive delta of self time
+status: error NO_POSITIVE_DELTA
+wrote /home/claude/work/perf/WP7_r2/diagnostics.json

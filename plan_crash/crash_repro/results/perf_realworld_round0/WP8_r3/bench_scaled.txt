@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: goflrealworld/internal/utils
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkHashPassword-2   	       3	 911839101 ns/op
+PASS
+ok  	goflrealworld/internal/utils	5.490s

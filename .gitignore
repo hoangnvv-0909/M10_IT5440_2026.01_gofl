@@ -1,4 +1,4 @@
-# Chỉ push: plan_crash, plan_efficency, extension, papers, references
+# Chỉ push: plan_crash, plan_efficency, extension, papers, references, docs, bao_cao, paper, .github
 /*
 !/.gitignore
 !/plan_crash/
@@ -7,6 +7,10 @@
 !/papers/
 !/README.md
 !/references/
+!/docs/
+!/bao_cao/
+!/paper/
+!/.github/
 
 # Build output / dependencies / binaries
 node_modules/
@@ -20,3 +24,6 @@ out/
 plan_crash/crash_repro/bin/
 plan_efficency/gofl-run/bin/
 plan_efficency/gofl-run/bin-local/
+
+# Go test binaries
+*.test

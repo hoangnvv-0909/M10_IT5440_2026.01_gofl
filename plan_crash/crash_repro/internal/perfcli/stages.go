@@ -12,8 +12,8 @@ import (
 	"gofl/internal/benchrun"
 	"gofl/internal/contract"
 	"gofl/internal/diffprof"
-	"gofl/internal/pprofread"
 	"gofl/internal/perfreport"
+	"gofl/internal/pprofread"
 )
 
 // stageMaker builds the later stages of gofl perf from the options of the

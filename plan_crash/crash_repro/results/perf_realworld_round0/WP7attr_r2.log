@@ -1,0 +1,10 @@
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkStripTags in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 1000 (base, benchtime 1s)
+gofl:   7653 iterations, 140.59µs per op, 265 samples
+gofl: running size 50000 (scaled, benchtime 1s)
+gofl:   6 iterations, 200.19ms per op, 420 samples
+gofl: warning: paths: method paper failed (điểm vào "BenchmarkStripTags" (2 nút khớp) không bao trùm mọi lần xuất hiện: 1/3 lần xuất hiện nằm ngoài); used stack
+status: ok (bench mode, 5.7s)
+wrote 2 hotspots to /home/claude/work/perf/WP7attr_r2/hotspots.json and /home/claude/work/perf/WP7attr_r2/diagnostics.json
