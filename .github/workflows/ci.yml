@@ -4,8 +4,9 @@ name: ci
 # under plan_crash/crash_repro/.github/, where it never ran.
 on:
   push:
-    branches: [main]
+    branches: [main, add-gofl]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   go:
