@@ -17,7 +17,7 @@
 
 \title{Does Crash Mining Still Help When the Agent Sees Everything?\\
 \large Reproducing Crash-Report and Differential-Profiling Fault Localization for Go}
-\author{Group M10, IT5440 (2026.01)\thanks{\todo{author names and affiliations}}}
+\author{Giang, The Hoang, Viet Hoang (crash) \and Hung, Long, Duc Anh, Hieu (perf)\\ Group M10, IT5440 (2026.01)\thanks{\todo{full names, student IDs, affiliation}}}
 \date{December 2026 --- draft}
 
 \begin{document}
@@ -71,7 +71,7 @@ Filter & tool frames & \texttt{runtime.*}, \texttt{testing.*} \\\bottomrule
 
 \section{Results}
 \subsection{RQ1: Crash ranking}
-Table~\ref{tab:rq1} shows layer~2. The ranking meets file@3 $\ge$ 60\% and, numerically, the +10-point margin, but the margin is one case (ranking right and baseline wrong in 1 case, the reverse in 0; exact McNemar $p=1.00$). \emph{Exploratory:} that case is W7, a single stack whose top frame is a generic helper (\texttt{utils.Must}) and whose fault is the caller. With one stack the ranking equals frame order, so the gain comes from returning three files against the baseline's one, not from grouping. A baseline of ``first three user files in frame order'' would also hit W7. On layer~1 the ranking and baseline tie at file@3 (13/13).
+Table~\ref{tab:rq1} shows layer~2. The ranking meets file@3 $\ge$ 60\% and, numerically, the +10-point margin, but the margin is one case (ranking right and baseline wrong in 1 case, the reverse in 0; exact McNemar $p=1.00$). \emph{Exploratory:} that case is W7, a single stack whose top frame is a generic helper (\texttt{utils.Must}) and whose fault is the caller. With one stack the ranking equals frame order, so the gain comes from returning three files against the baseline's one, not from grouping. A baseline of ``first three project files in frame order'' read off the representative stack reaches the same file@3, 7/9. On layer~1 the ranking and baseline tie at file@3 (13/13).
 
 \begin{table}[t]\centering\small
 \caption{RQ1, layer 2 (9 seeded crash bugs), no LLM; pipeline 9/9. Brackets: 95\% Wilson CI.}\label{tab:rq1}

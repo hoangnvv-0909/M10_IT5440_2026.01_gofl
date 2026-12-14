@@ -1,5 +1,7 @@
 # NL&TKTT: gofl, định vị lỗi cho dự án Go
 
+Nhóm M10, IT5440 lớp 2026.01. Team C (`gofl crash`): Giang, Thế Hoàng, Việt Hoàng. Team E (`gofl perf`): Hưng, Long, Đức Anh, Hiếu. Phân công: `docs/PHAN_CONG.md`. Trạng thái nộp bài: `NOP_BAI.md`.
+
 Đồ án tái hiện hai bài báo về định vị lỗi (fault localization) cho Go, gói trong công cụ dòng lệnh `gofl` và một extension VS Code.
 
 | Nhóm | Lệnh | Bài báo | Ý chính |
@@ -16,7 +18,9 @@
 - `papers/` — tài liệu báo cáo hằng tuần (`Week1.pdf`, `Week2.pdf`); chỗ cần sửa: `docs/sua_slide.md`.
 - `bao_cao/` — báo cáo tiểu luận (.docx, bản nháp có chỗ tô vàng để nhóm điền) và script dựng nó.
 - `paper/` — bản thảo arXiv (LaTeX, bản nháp).
-- `docs/` — `refs.bib` (đã đối chiếu Crossref), `related_work.md`, `khao_sat_cong_ty_Z.md` (phỏng vấn, phiếu Likert, giao thức pilot, mẫu biên bản), `sua_slide.md`.
+- `docs/` — `PHAN_CONG.md` (phân công, CRediT), `KHAI_BAO_AI.md`, `refs.bib` (đã đối chiếu Crossref), `related_work.md`, `khao_sat_cong_ty_Z.md` (phỏng vấn, phiếu Likert, giao thức pilot, mẫu biên bản), `sua_slide.md`.
+- `survey/` — 8 mẫu lỗi hiệu năng (`patterns.md`) và script thu PR Go về hiệu năng.
+- `NOP_BAI.md` — checklist nộp bài theo đánh giá 07/12, trạng thái từng mục.
 
 ## Bắt đầu nhanh
 
@@ -32,7 +36,7 @@ python scripts/tables.py     # tái lập các bảng số từ results/, không
 
 | Hạng mục | Trạng thái |
 |---|---|
-| `gofl crash` không LLM, Acc@k lớp 1 (13 ca) và lớp 2 (9 lỗi cài sẵn W1–W9) | Đã đo, `results/*_nollm.txt` |
+| `gofl crash` không LLM, Acc@k lớp 1 (13 ca) và lớp 2 (9 lỗi cài sẵn W1–W9) | Đã đo, `results/*_nollm.txt`. Lớp 2: file@3 78% so với 67% (một ca, W7); baseline "3 tệp đầu theo frame" cũng đạt 78% (thăm dò) |
 | E0/E1 (agent, 9 ca × 2 chế độ × 3 lần) | Đã chạy, `results/agent_realworld/`; phân tích cặp theo ca: `scripts/tables.py` |
 | B1 (bài C có LLM, 4 cấu hình × 5 lần) | **Chưa chạy** |
 | `gofl perf` trên WP1–WP8 | Đã đo 4/8 ca (WP1, WP2, WP7, WP8), 3 lần mỗi ca: hotspot func Acc@5 = 1/4, **không đạt** ngưỡng 50% (experimental); hàm cần sửa nằm trên đường gọi 4/4. WP3–WP6 chưa đo (cần tải `modernc.org/sqlite`). `results/perf_realworld/NOTE.md` |

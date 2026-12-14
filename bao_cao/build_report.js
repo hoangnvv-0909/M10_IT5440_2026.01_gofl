@@ -189,7 +189,7 @@ C.push(table([
 ], [2826, 1240, 1240, 1240, 1240, 1240], { right: [1, 2, 3, 4, 5] }));
 C.push(CAP("Bảng 5. Lớp 2, 9 lỗi cài sẵn W1–W9, pipeline 9/9. Trong ngoặc: KTC 95% Wilson. Lớp 1 (13 ca, chỉ dùng khi phát triển): file@3 13/13 cả hai, func@3 11/13 so với 10/13."));
 C.push(P("So với ngưỡng đặt trước: file@3 ≥ 60% **đạt** (78%); hơn baseline ≥ 10 điểm **đạt về số** (+11 điểm) nhưng chỉ nhờ một ca: xếp hạng đúng mà baseline sai ở 1 ca, ngược lại 0 ca, McNemar chính xác p = 1,00. Khoảng tin cậy của hai cấu hình chồng nhau gần như hoàn toàn."));
-C.push(P("**Phân tích thăm dò (sau khi xem số).** Ca duy nhất tạo ra chênh lệch là **W7**, không phải W2 hay W8 như các tài liệu trước ghi. W7 chỉ có một stack; frame đầu là hàm trợ giúp chung `utils.Must`, còn lỗi ở hàm gọi nó (`CommentHandler.DeleteComment`, frame thứ hai). Với một stack đơn, thứ tự xếp hạng trùng thứ tự frame, nên lợi thế đến từ việc xếp hạng trả về 3 tệp trong khi baseline chỉ trả về 1 tệp, không đến từ gom nhóm. Một baseline công bằng hơn, \"3 tệp người dùng đầu tiên theo thứ tự frame\", cũng đúng ở W7, và trên lớp 2 có lẽ bằng xếp hạng (7/9). W8 (4 stack, một nguyên nhân) là ca duy nhất gom nhóm có tác dụng, nhưng lỗi nằm ngoài mọi stack nên cả hai cấu hình đều sai. Nhóm đề nghị thêm baseline này vào `goflbench` và thu thêm ca có nhiều crash cùng nguyên nhân."));
+C.push(P("**Phân tích thăm dò (sau khi xem số).** Ca duy nhất tạo ra chênh lệch là **W7**, không phải W2 hay W8 như các tài liệu trước ghi. W7 chỉ có một stack; frame đầu là hàm trợ giúp chung `utils.Must`, còn lỗi ở hàm gọi nó (`CommentHandler.DeleteComment`, frame thứ hai). Với một stack đơn, thứ tự xếp hạng trùng thứ tự frame, nên lợi thế đến từ việc xếp hạng trả về 3 tệp trong khi baseline chỉ trả về 1 tệp, không đến từ gom nhóm. Một baseline công bằng hơn, \"3 tệp dự án đầu tiên theo thứ tự frame\" đọc thẳng từ stack đại diện, đạt file@3 **7/9, bằng đúng xếp hạng** (`results/tables.md`). W8 (4 stack, một nguyên nhân) là ca duy nhất gom nhóm có tác dụng, nhưng lỗi nằm ngoài mọi stack nên cả hai cấu hình đều sai. Cần thu thêm ca có nhiều crash cùng nguyên nhân để kiểm tra giá trị của gom nhóm."));
 C.push(P("**Trả lời RQ1.** Trên 9 lỗi cài sẵn, xếp hạng của gofl đạt file@3 78% so với 67% của baseline một tệp; chênh lệch là một ca và có thể giải thích bằng việc trả về nhiều tệp hơn. Chưa có bằng chứng rằng gom nhóm và xếp hạng giúp hơn việc đọc vài frame đầu với panic của Go; cần ca có nhiều stack cùng nguyên nhân để kiểm tra."));
 
 C.push(H2("5.2 RQ2 — Giá trị của top 3 tệp cho agent"));
@@ -256,14 +256,15 @@ C.push(PB());
 C.push(H1("Phụ lục A. Đóng góp của thành viên (CRediT)"));
 C.push(table([
   ["Thành viên", "Vai trò CRediT", "Phần việc cụ thể"],
-  ["[[Team C, TV1]]", "Conceptualization, Software", "[[ ]]"],
-  ["[[Team C, TV2]]", "Software, Validation", "[[ ]]"],
-  ["Hưng (Team E)", "Software", "Bước profile, diagnostics của gofl perf [[xác nhận]]"],
-  ["Long (Team E)", "Software", "Bước compute (Δself, NDC) [[xác nhận]]"],
-  ["Đức Anh (Team E)", "Software", "Bước paths (đường gọi) [[xác nhận]]"],
-  ["Hiếu (Team E)", "Software", "Bước report [[xác nhận]]"],
+  ["Giang (Team C)", "Software, Validation, Data curation", "crashsig (parse, chuẩn hoá, gom chữ ký), stack C1–C13, khung extension"],
+  ["Thế Hoàng (Team C)", "Conceptualization, Methodology, Software, Formal analysis", "Tích hợp: CLI, hợp đồng, ngưỡng, benchmark, goflbench, hợp nhất module, CI, script bảng số"],
+  ["Việt Hoàng (Team C)", "Software, Investigation, Formal analysis", "crashrank, llm, logprofile, runner; prompt và chạy agent E0/E1; hoàn thiện extension"],
+  ["Hưng (Team E)", "Software", "Bước profile, preflight, diagnostics, gói chạy"],
+  ["Long (Team E)", "Software", "Bước compute (Δself, NDC, perop)"],
+  ["Đức Anh (Team E)", "Software", "Bước paths (đường gọi)"],
+  ["Hiếu (Team E)", "Software", "Bước report"],
 ], [2200, 2600, 4226]));
-C.push(CAP("DECISIONS #7 (phân công) vẫn ghi OPEN; nhóm điền và chốt trước khi nộp."));
+C.push(CAP("Chốt ngày 14/12/2026 (DECISIONS #7); chi tiết theo gói mã trong `docs/PHAN_CONG.md`."));
 C.push(H1("Phụ lục B. Khảo sát hiện trạng và phiếu sau pilot"));
 C.push(P("Bộ câu hỏi phỏng vấn bán cấu trúc 12 câu (vai trò; crash hiện nay; lỗi chậm; agent và niềm tin; dữ liệu và bảo mật), bảng số liệu hiện trạng 3 tháng và phiếu Likert 5 mức sau pilot nằm trong `docs/khao_sat_cong_ty_Z.md`."));
 C.push(H1("Phụ lục C. Giao thức pilot"));

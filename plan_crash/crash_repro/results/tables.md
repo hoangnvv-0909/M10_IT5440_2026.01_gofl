@@ -40,6 +40,25 @@ Cases: 9; pipeline ran to a ranked output: 100% (9/9).
 - file@1 vs baseline file@1, paired by case: both hit 6, only ranking 0, only baseline 0, neither 3; exact McNemar p = 1.00.
 - file@3 vs baseline file@1, paired by case: both hit 6, only ranking 1, only baseline 0, neither 2; exact McNemar p = 1.00. Discordant cases: ranking only W7; baseline only -.
 
+### Exploratory: baseline "first 3 project files in frame order" (layer 2)
+
+Defined after the numbers above were seen, so it is exploratory, not a go/no-go check. The +11-point gain at file@3 compares a 3-file list with a 1-file baseline; this baseline also returns 3 files, read straight off the representative stack (results/prompts/W*_E0.md), test files skipped.
+
+- file@1: frame order 67% (6/9), ranking 67% (6/9).
+- file@3: frame order 78% (7/9) [45–94], ranking 78% (7/9) [45–94].
+
+| Case | frame order file@3 | ranking file@3 | first 3 project files on the stack |
+|---|---|---|---|
+| W1 | no | no | `internal/handler/user.go`, `internal/middleware/jwt.go`, `internal/middleware/cors.go` |
+| W2 | yes | yes | `internal/utils/slug.go`, `internal/service/article.go`, `internal/handler/article.go` |
+| W3 | yes | yes | `internal/handler/auth.go`, `internal/middleware/jwt.go`, `internal/middleware/cors.go` |
+| W4 | yes | yes | `internal/service/tag.go`, `internal/handler/tag.go`, `internal/middleware/cors.go` |
+| W5 | yes | yes | `internal/service/comment.go`, `internal/handler/comment.go`, `internal/middleware/jwt.go` |
+| W6 | yes | yes | `internal/service/comment.go` |
+| W7 | yes | yes | `internal/utils/must.go`, `internal/handler/comment.go`, `internal/middleware/jwt.go` |
+| W8 | no | no | `internal/service/article.go`, `internal/handler/article.go`, `internal/middleware/jwt.go` |
+| W9 | yes | yes | `internal/handler/article.go`, `internal/middleware/jwt.go`, `internal/app/router.go` |
+
 ## 2. Repair agent: E0 (stack only) vs E1 (stack + top 3 files)
 
 ### E0 vs E1, layer 2 (seeded bugs W1–W9)

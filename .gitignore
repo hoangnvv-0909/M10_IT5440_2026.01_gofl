@@ -1,4 +1,4 @@
-# Chỉ push: plan_crash, plan_efficency, extension, papers, references, docs, bao_cao, paper, .github
+# Chỉ push: plan_crash, plan_efficency, extension, papers, references, docs, bao_cao, paper, survey, .github
 /*
 !/.gitignore
 !/plan_crash/
@@ -11,6 +11,8 @@
 !/bao_cao/
 !/paper/
 !/.github/
+!/survey/
+!/NOP_BAI.md
 
 # Build output / dependencies / binaries
 node_modules/
@@ -27,3 +29,7 @@ plan_efficency/gofl-run/bin-local/
 
 # Go test binaries
 *.test
+
+# Python cache
+__pycache__/
+*.pyc

@@ -191,6 +191,57 @@ def acc_table(root, name, result_file, bugs_file, layer_note):
     return out
 
 
+def frame_order_baseline(root):
+    """Exploratory (defined after the layer-2 numbers were seen): a stronger
+    baseline that reads the first k distinct project files of the representative
+    trace in frame order (test files skipped), from results/prompts/W*_E0.md.
+    For a single stack this is exactly what the ranking returns, so it tells
+    whether the ranking adds anything beyond reading more than one frame."""
+    prompts = sorted(glob.glob(os.path.join(root, "results", "prompts", "W*_E0.md")))
+    if not prompts:
+        return []
+    bugs = {b["id"]: b for b in load_json(os.path.join(root, "testdata", "goflrealworld", "bugs.json"))}
+    rank = {c["ID"]: c for c in load_json(os.path.join(root, "results", "realworld_nollm.json"))["Cases"]}
+    rows, hits = [], {1: 0, 3: 0}
+    rank_hits = {1: 0, 3: 0}
+    for path in prompts:
+        cid = os.path.basename(path).split("_")[0]
+        text = open(path, encoding="utf-8").read()
+        trace = text.split("Representative trace:", 1)[1].split("```")[1]
+        files = []
+        for line in trace.splitlines():
+            m = re.match(r"\s+(\S.*?\.go):\d+", line)
+            if not m:
+                continue
+            f = m.group(1).replace("\\", "/")
+            if "/goflrealworld/" not in f:
+                continue
+            rel = f.split("/goflrealworld/", 1)[1]
+            if rel.endswith("_test.go") or rel in files:
+                continue
+            files.append(rel)
+        truth = bugs[cid]["file"]
+        ranked = []
+        for loc in rank[cid].get("Top") or []:
+            if loc.get("file") not in ranked:
+                ranked.append(loc.get("file"))
+        for k in (1, 3):
+            hits[k] += truth in files[:k]
+            rank_hits[k] += any(file_match(f, truth) for f in ranked[:k])
+        rows.append(f"| {cid} | {'yes' if truth in files[:3] else 'no'} | {'yes' if any(file_match(f, truth) for f in ranked[:3]) else 'no'} | "
+                    + ", ".join(f"`{f}`" for f in files[:3]) + " |")
+    n = len(prompts)
+    out = ["### Exploratory: baseline \"first 3 project files in frame order\" (layer 2)\n",
+           "Defined after the numbers above were seen, so it is exploratory, not a go/no-go check. "
+           "The +11-point gain at file@3 compares a 3-file list with a 1-file baseline; this baseline also "
+           "returns 3 files, read straight off the representative stack (results/prompts/W*_E0.md), test files skipped.\n",
+           f"- file@1: frame order {pct(hits[1], n)}, ranking {pct(rank_hits[1], n)}.",
+           f"- file@3: frame order {pct(hits[3], n)} {ci(hits[3], n)}, ranking {pct(rank_hits[3], n)} {ci(rank_hits[3], n)}.\n",
+           "| Case | frame order file@3 | ranking file@3 | first 3 project files on the stack |",
+           "|---|---|---|---|"] + rows + [""]
+    return out
+
+
 # ---------------------------------------------------------------- E0 / E1
 
 
@@ -346,6 +397,7 @@ def main():
                      "realworld_nollm.json", "testdata/goflrealworld/bugs.json",
                      "Evaluation set. THRESHOLDS.md asks for 10–20 cases from fix commits; this layer has 9 seeded bugs, "
                      "so one case is 11 points and the +11-point gain at file@3 is a single case.")
+    out += frame_order_baseline(root)
     out.append("## 2. Repair agent: E0 (stack only) vs E1 (stack + top 3 files)\n")
     out += agent_tables(root)
     out.append("## 3. gofl perf\n")
