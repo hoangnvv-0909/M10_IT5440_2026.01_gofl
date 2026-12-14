@@ -56,3 +56,17 @@ cost. Quality of the explanation is not graded (no two-person manual review in
 ## Not measured
 
 LLM-generated fixes (out of scope, claim C16), `gofl sem`.
+
+## Deviations recorded after measuring (2026-12-14)
+
+Added after the review of 2026-12-07; the thresholds above are unchanged.
+
+- Layer 2 of `gofl crash` holds 9 bugs **seeded** into the RealWorld application
+  (`testdata/goflrealworld`), not 10-20 real cases from fix commits. Results on
+  it are reported as seeded-bug results and this is a threat to validity.
+- The file@3 gain over the baseline (+11 points) is one case out of 9; exact
+  McNemar p = 1.00 (`scripts/tables.py`).
+- The E0/E1 statistics (paired by case, bootstrap CI, Wilcoxon) were chosen
+  after the runs: they are exploratory, not confirmatory.
+- `gofl perf` function Acc@5 on WP1-WP8 is not measured yet
+  (`scripts/perf_realworld.py` measures it against the threshold above).

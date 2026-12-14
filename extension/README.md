@@ -116,7 +116,7 @@ Cài đặt `gofl.agentMode`, hoặc lệnh **gofl: Choose prompt mode (E0 or E1
 | `gofl.agentMode` | `e1` | `e1` hoặc `e0`, xem trên |
 | `gofl.repro` | `[]` | Lệnh tái hiện crash. Có giá trị thì extension không hỏi nữa |
 | `gofl.crashArgs` | `[]` | Cờ thêm cho `gofl crash`, ví dụ `["-profile", "svc.json"]`. `-dir` và `-format` được thêm tự động |
-| `gofl.perfPath` | rỗng | Binary `gofl` của nhóm E (`plan_efficency/gofl-run`). Rỗng thì dùng `gofl.path`. `gofl crash` luôn dùng `gofl.path` |
+| `gofl.perfPath` | rỗng | Binary riêng cho `gofl perf`. Nay một binary có cả `crash` và `perf`, nên thường để rỗng (dùng `gofl.path`) |
 | `gofl.perfArgs` | `[]` | Cờ thêm cho `gofl perf`, ví dụ `["-pkg", "./slow", "-setup", "docker compose up -d"]`. `perf`, `-dir`, `-out`, `-bench`, `-sizes` được thêm tự động |
 | `gofl.perfBench` | rỗng | Tên benchmark mặc định |
 | `gofl.perfSizes` | `100,10000` | Hai kích thước (nhỏ, lớn) mặc định |
@@ -163,7 +163,7 @@ Hợp đồng với phía Go: `docs/CONTRACT.md` ở `plan_crash/crash_repro` (m
 
 ## 6. Dùng `gofl perf` (nhóm E)
 
-Binary E khác binary C. Build từ `plan_efficency/gofl-run/src`: `go build -trimpath -o gofl-perf.exe ./cmd/gofl`, rồi đặt `gofl.perfPath` trỏ tới nó. `gofl crash` vẫn dùng `gofl.path`.
+Từ 12/2026 `gofl perf` nằm trong cùng binary với `gofl crash` (build ở mục 1.1), nên không cần đặt `gofl.perfPath`.
 
 1. Mở **thư mục gốc project Go** (có `go.mod`).
 2. Chạy **gofl: Profile benchmark (gofl perf)** và chọn:

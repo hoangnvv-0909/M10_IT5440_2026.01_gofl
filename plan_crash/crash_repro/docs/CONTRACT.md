@@ -59,9 +59,15 @@ Draft flags from the plan, now fixed. Both commands share the common flags.
 | `-repro cmd` | crash | none | with `-agent-prompt`: a command that reproduces the crash (repeatable). `-test`/`-run` fill it in by themselves |
 | `-llm-dry-run` | crash | off | with `-llm`: print the prompt, send nothing |
 | `-llm off\|local\|api` | crash | `off` | LLM triage. **Off by default**; the key is supplied by the user |
-| `-bench regexp` | perf | none | benchmark with size sub-benchmarks (`n=...`) |
-| `-base file`, `-scaled file` | perf | none | use existing pprof files; must be given together |
-| `-top k` | perf | `5` | number of hotspots |
+
+`gofl perf` (and its steps `preflight`, `profile`, `compute`, `diagnostics`) keeps
+the flags, files and exit codes of group E's run package, now in `internal/perfcli`
+(it replaced the draft `-bench`/`-base`/`-scaled`/`-top` rows when the two modules
+were merged). Main flags: `-bench`, `-sizes small,large`, `-base`/`-scaled`, `-dir`,
+`-pkg`, `-out`, `-topk`, `-rank-by perop|raw`, `-hash-names`; see `gofl perf -h` and
+`plan_efficency/gofl-run/BAO_CAO_VA_HUONG_DAN_GOFL.md`. It writes files into `-out`
+(`run.json`, `hotspots.json`, `critical_paths.json`, `report/`, `diagnostics.json`)
+instead of printing a `finding.Report` on stdout.
 
 LLM environment (keys are read from the environment only, never from flags or files):
 `GOFL_LLM_PROVIDER` (`openai`, the default: any OpenAI-compatible server; or `anthropic`),

@@ -1,4 +1,4 @@
-package report
+package perfreport
 
 import (
 	"crypto/hmac"

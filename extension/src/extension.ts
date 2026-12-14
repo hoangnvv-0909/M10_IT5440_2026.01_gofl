@@ -428,7 +428,7 @@ export function activate(ctx: vscode.ExtensionContext): void {
       }
       const hot = readIf(path.join(outDir, 'hotspots.json'));
       if (hot === undefined) {
-        await showError('gofl perf finished but wrote no hotspots.json. Is gofl.perfPath the perf binary (plan_efficency/gofl-run)?');
+        await showError('gofl perf finished but wrote no hotspots.json. Is gofl.path (or gofl.perfPath) a gofl built from plan_crash/crash_repro after the merge?');
         return;
       }
       let rep: Report;

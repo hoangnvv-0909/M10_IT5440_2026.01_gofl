@@ -1,4 +1,4 @@
-package report
+package perfreport
 
 type run struct {
 	ToolVersion  string  `json:"tool_version"`

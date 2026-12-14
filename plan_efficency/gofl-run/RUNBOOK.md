@@ -7,7 +7,7 @@ Tìm hàm làm chương trình Go chậm đi khi tải tăng. Chạy trên máy 
 1. Chọn tệp trong `bin/` đúng máy: `gofl-linux-amd64`, `gofl-linux-arm64`, `gofl-darwin-amd64` (Mac Intel), `gofl-darwin-arm64` (Mac Apple), `gofl-windows-amd64.exe`, `gofl-windows-arm64.exe`. Đổi tên thành `gofl` (hoặc dùng nguyên tên) và đặt vào `PATH`.
    - Linux/macOS: `chmod +x gofl`. Mac chặn tệp tải về: `xattr -d com.apple.quarantine gofl`.
 2. Chế độ benchmark cần `go` trên máy (cùng bản mà dự án dùng). Chế độ 2 pprof không cần Go.
-3. Thử nhanh bằng dữ liệu mẫu: `gofl perf -base src/testdata/profiles/dedup_base.pprof -scaled src/testdata/profiles/dedup_scaled.pprof`. Phải thấy `status: ok` và mã thoát 0. Cảnh báo "about equally long" ở ví dụ này là bình thường.
+3. Thử nhanh bằng dữ liệu mẫu: `gofl perf -base plan_crash/crash_repro/testdata/profiles/dedup_base.pprof -scaled plan_crash/crash_repro/testdata/profiles/dedup_scaled.pprof`. Phải thấy `status: ok` và mã thoát 0. Cảnh báo "about equally long" ở ví dụ này là bình thường.
 
 ## Chạy trên dự án
 
@@ -21,8 +21,8 @@ gofl perf -base a.pprof -scaled b.pprof                 # hoặc: đã có sẵn
 
 | Tình huống | Làm gì |
 |---|---|
-| Dự án chưa có benchmark | Chép `src/docs/bench_template_test.go.txt` thành `xxx_test.go` cạnh mã cần đo, đổi tên package, điền chỗ TODO, bỏ `b.Skip`. Benchmark cần có một nhánh cho mỗi kích thước (`b.Run("size=100", ...)`). |
-| Cần dựng DB/dịch vụ trước | Chép `src/gofl.example.yaml` thành `gofl.yaml` ở gốc dự án, điền `setup:` và `env:`. |
+| Dự án chưa có benchmark | Chép `plan_crash/crash_repro/docs/bench_template_test.go.txt` thành `xxx_test.go` cạnh mã cần đo, đổi tên package, điền chỗ TODO, bỏ `b.Skip`. Benchmark cần có một nhánh cho mỗi kích thước (`b.Run("size=100", ...)`). |
+| Cần dựng DB/dịch vụ trước | Chép `plan_crash/crash_repro/gofl.example.yaml` thành `gofl.yaml` ở gốc dự án, điền `setup:` và `env:`. |
 | Benchmark nằm trong một gói cụ thể | Thêm `-pkg ./đường/dẫn`. |
 | Muốn tên hàm, tệp không lộ ra | Thêm `-hash-names` (chỉ ảnh hưởng `report.md`, `report.json`). |
 
@@ -47,11 +47,11 @@ Lưu ý khi viết benchmark: giữ phần chuẩn bị trước `b.ResetTimer()
 
 ## Tự build từ mã nguồn
 
-Mã nguồn, test và dữ liệu mẫu nằm trong `src/`. Cần Go 1.26 trở lên và mạng ở lần build đầu (tải `github.com/google/pprof`).
+Mã nguồn, test và dữ liệu mẫu nay nằm trong `plan_crash/crash_repro/` (từ 12/2026 `gofl crash` và `gofl perf` là một module, một binary; trước đó là `plan_efficency/gofl-run/src/`). Cần Go 1.26 trở lên và mạng ở lần build đầu (tải `github.com/google/pprof`).
 
 ```
-cd src
-go run scripts/build.go                    # 6 hệ điều hành/kiến trúc vào src/bin
+cd plan_crash/crash_repro
+go run scripts/build.go                    # 6 hệ điều hành/kiến trúc vào bin/
 go run scripts/build.go -only linux/amd64  # chỉ một đích
 go run scripts/build.go -out ../bin-moi    # thư mục khác
 go vet ./... && go test ./...              # kiểm tra mã, khoảng 1 phút (có chạy go test thật trên testdata/sample)

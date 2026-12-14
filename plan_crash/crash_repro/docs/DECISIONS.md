@@ -17,10 +17,11 @@ need an account or a budget only a person can provide). Status is
 | 9 | Order of functions inside a file (plan step 8) | keep the current weight `share/(1+dist)` for now | paper C orders by frequency only, so this **deviates from the paper**; B1 numbers must say so. Revisit if B1 should be faithful | closed 2026-11-24 (deferred) |
 | 10 | LLM hint to the Agent (experiment E2) | dropped | the LLM layer stays only in B1, to reproduce paper C | closed 2026-11-24 |
 | 11 | Which copy of the code is the main one | `plan_crash/crash_repro`; `gofl/` is deleted last, after a commit and with confirmation | `gofl/` has no file that `crash_repro` lacks | closed 2026-11-24 |
+| 12 | One gofl module for crash and perf (review of 2026-12-07, P0) | group E's run package (`plan_efficency/gofl-run/src`) moved into this module: commands in `internal/perfcli`, `report` renamed `perfreport` (name taken by the crash report), the `diffprof` stub replaced by group E's real one; Go 1.26 for all | one binary, one Go version, README matches the code | closed 2026-12-14 |
 
 ## What is already done and needs no decision
 
-- CI matrix (Linux, Windows, macOS; Go 1.23.x and stable): `.github/workflows/ci.yml`.
+- CI matrix (Linux, Windows, macOS; Go 1.26.x and stable): `.github/workflows/ci.yml`.
 - Contract and flags: `docs/CONTRACT.md`. Thresholds: `docs/THRESHOLDS.md`.
 - Sample project with 20 seeded bugs: `testdata/goflsample`, answers in `bugs.json`,
   checked by `internal/benchcheck`.

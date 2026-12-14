@@ -7,7 +7,7 @@ directories, and hand the files back as described in section 5.
 
 ## 1. Set up (10 minutes)
 
-You need Go 1.23 or newer (`go version`).
+You need Go 1.26 or newer (`go version`).
 
 ```sh
 cd gofl
@@ -42,7 +42,7 @@ see section 4 of the plan).
 | Group | Paper | Members | Edit only |
 |---|---|---|---|
 | **C** | crash report mining (`gofl crash`) | TV1, TV2, TV3, TV7 | `internal/crashsig`, `internal/crashrank`, `internal/llm`, `internal/logprofile`, `../extension`, `cmd/gofl/crash.go`, `testdata/goflsample/crash/`, plus the shared area below |
-| **E** | EffiHolmes (`gofl perf`) | TV4, TV5, TV6 | `internal/runner`, `internal/diffprof`, `cmd/gofl/perf.go`, `testdata/goflsample/perf/` |
+| **E** | EffiHolmes (`gofl perf`) | TV4, TV5, TV6 | `internal/perfcli`, `internal/benchrun`, `internal/diffprof`, `internal/pprofread`, `internal/perfreport` and the other perf packages (see README), `testdata/sample`, `testdata/profiles` |
 
 **Shared area, owned by TV1 (group C), changed only on request:**
 `internal/finding`, `internal/report`, `cmd/gofl/main.go`, `internal/benchcheck`,

@@ -1,15 +1,16 @@
 # Báo cáo tái hiện bài C (`gofl crash`)
 
-Module Go độc lập (`module gofl`, go 1.23). Chạy lệnh trong thư mục này:
+Module Go `gofl` (go 1.26; từ 12/2026 chứa cả `gofl crash` và `gofl perf`). Chạy lệnh trong thư mục này:
 
 ```sh
 go vet ./... && go test ./...
 go build -o gofl.exe ./cmd/gofl && go build -o goflbench.exe ./cmd/goflbench
 ./goflbench.exe -dir testdata/goflsample
 ./goflbench.exe -dir testdata/goflrealworld -layer realworld
+python scripts/tables.py -o results/tables.md   # tái lập mọi bảng số từ results/, không gọi model
 ```
 
-Kết quả đã chạy nằm trong `results/` (cả `.txt` lẫn `.json`).
+Kết quả đã chạy nằm trong `results/` (cả `.txt` lẫn `.json`). `results/tables.md` gom mọi bảng, kèm khoảng tin cậy Wilson 95% và so sánh cặp theo ca.
 
 ## Đối chiếu 7 bước với code
 
@@ -25,7 +26,7 @@ Kết quả đã chạy nằm trong `results/` (cả `.txt` lẫn `.json`).
 
 ## Bước 2: phần làm thêm trong lần này
 
-Phần TV2 tuần 1 (`C_week1_crashsig_TV2`) được đưa vào làm bộ kiểm tra cho `crashsig` của gofl. Bộ này gồm 13 stack C1–C13 (C9 có 3 biến thể), một stack `debug.Stack()` và 9 stack thật W1–W9. Chạy trên code gofl, bộ kiểm tra lộ ra hai chỗ hở và cả hai đã được vá trong `internal/crashsig/crashsig.go`:
+Phần TV2 tuần 1 (`C_week1_crashsig_TV2`) được đưa vào làm bộ kiểm tra cho `crashsig` của gofl. Bộ này gồm 13 stack C1–C13 (C9 có 3 biến thể), một stack `debug.Stack()` và 9 stack W1–W9 (thu từ lần chạy thật, nhưng là của 9 lỗi **cài sẵn** vào ứng dụng RealWorld, không phải lỗi thật). Chạy trên code gofl, bộ kiểm tra lộ ra hai chỗ hở và cả hai đã được vá trong `internal/crashsig/crashsig.go`:
 
 1. **Stack từ `runtime/debug.Stack()` không có dòng `panic:`.** Trước đây `Parse` trả lỗi `ErrNoPanic`. Giờ nó lấy goroutine đầu tiên và để `Exception` rỗng. Input không phải stack (không có header goroutine) vẫn trả lỗi.
 2. **Dòng log có tiền tố thời gian.** Dòng `2026/11/13 15:05:59 http: panic serving [::1]:49951: ...` không được nhận ra vì regex neo ở đầu dòng. Giờ regex chấp nhận tiền tố, nên cả 142 panic `http: panic serving` trong `server_crash.log` đều parse được.
@@ -42,7 +43,7 @@ Khác biệt thiết kế đã giữ nguyên: gofl bỏ tiền tố `fatal error
 
 ## Bước 7: kết quả (không LLM)
 
-Pipeline chạy hết với 22/22 ca.
+Pipeline chạy hết với 13/13 ca ở lớp 1 và 9/9 ca ở lớp 2. Hai lớp được báo **riêng**: lớp 1 chỉ dùng khi phát triển, không dùng cho go/no-go (`docs/THRESHOLDS.md`), nên không cộng gộp thành "22 ca". Các số dưới đây cũng **không** đặt cạnh số của bài C được: bài C đo 38 lỗi công nghiệp thật qua LLM và không báo Acc@k cho bước xếp hạng file.
 
 **Lớp 1, lỗi cài sẵn trong `goflsample` (13 ca, chỉ dùng khi phát triển):**
 
@@ -51,7 +52,7 @@ Pipeline chạy hết với 22/22 ca.
 | gofl crash | 100% | 100% | 77% (10/13) | 85% (11/13) | 77% |
 | baseline: file của frame user đầu tiên | 100% | 100% | 77% | 77% | 77% |
 
-**Lớp 2, `goflrealworld` (9 ca thật W1–W9):**
+**Lớp 2, `goflrealworld` (9 lỗi cài sẵn W1–W9 trong ứng dụng RealWorld):**
 
 | Cấu hình | file@1 | file@3 | file@5 | func@1 | func@3 | line@1 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -62,6 +63,8 @@ So với `docs/THRESHOLDS.md` (lớp 2):
 - **file@3 ≥ 60%:** đạt (78%).
 - **file@3 hơn baseline ≥ 10 điểm:** đạt (+11 điểm, tức đúng 1 ca trên 9).
 - **Tỉ lệ pipeline ≥ 70%:** đạt (100%).
+
+Lưu ý khi đọc: `THRESHOLDS.md` yêu cầu lớp 2 là "10–20 real cases… from the collected fix commit", còn lớp này có 9 lỗi **cài sẵn**. Đây là điểm lệch so với giao thức đăng ký trước, được ghi vào threats to validity. Khoảng tin cậy Wilson 95% của file@3 là [45%, 94%] (`results/tables.md`). Kiểm định McNemar chính xác giữa xếp hạng và baseline cho p = 1,00 (chỉ có 1 cặp bất đồng), nên chưa có bằng chứng thống kê là xếp hạng hơn baseline.
 
 ## Câu hỏi mở C15: xếp hạng tệp có tốt hơn đọc frame đầu không?
 
@@ -74,10 +77,15 @@ Giai đoạn 2 thay bước "LLM viết patch" bằng Agent sửa lỗi (xem `..
 - `internal/agentprompt`: prompt tất định, hai chế độ dùng chung một template. E0 chỉ có crash và stack, E1 thêm top 3 file. Chênh lệch E1 − E0 đo đúng giá trị của top 3.
 - `gofl crash -agent-prompt` in prompt E1; `goflbench -agent-prompt-dir` ghi prompt E0/E1 của mọi ca (`results/prompts/`).
 - `bench.AgentWorkspace`: bản sao dự án cho Agent, không có `bugs.json` và `// BUG:`.
-- Chưa chạy Agent và chưa có số E0/E1. Số Acc@k không LLM không đổi.
+- Số Acc@k không LLM không đổi.
+
+**E0/E1 đã chạy (sau ngày 24/11):** 9 ca × 2 chế độ × 3 lần = 54 lần chạy, model `claude-sonnet-5-5`, dữ liệu thô ở `results/agent_realworld/`. Cả hai chế độ đều sửa đúng 27/27 lần (theo tiêu chí tự động 3 điều kiện, chưa đọc tay bản vá). Trung bình chi phí: E0 0,0972 USD, E1 0,0963 USD. So sánh cặp theo ca (`scripts/tables.py`): chênh lệch −0,0009 USD/lần, KTC bootstrap 95% [−0,0057; +0,0032], Wilcoxon p = 1,00. Độ lệch chuẩn giữa các lần chạy trong cùng một ca là 0,0067 USD, gấp khoảng 7 lần chênh lệch. **Kết luận: chưa phát hiện được lợi ích của top 3 file**, cả về độ chính xác (hiệu ứng trần, cả hai đều 100%) lẫn chi phí. Thời gian E1 ngắn hơn 3,1 s (Wilcoxon p = 0,02), nhưng đây là phân tích thăm dò trên 5 chỉ số (ngưỡng Bonferroni 0,01) và thời gian gồm cả độ trễ API, nên chỉ ghi nhận, không kết luận.
 
 ## Giới hạn
 
 - **Chưa đo cấu hình có LLM thật.** Không có backend LLM nào trong môi trường này. Đường đo đã được kiểm bằng `-llm fake`: kết quả trùng baseline đúng như thiết kế, và các tag `// BUG:` đã được xoá khỏi prompt. Muốn đo thật: đặt `GOFL_LLM_*` (hoặc `GOFL_LLM_PROVIDER=anthropic` cùng `ANTHROPIC_API_KEY`) rồi chạy `goflbench -dir testdata/goflsample -llm local -configs all`. Theo `docs/THRESHOLDS.md`, LLM không có ngưỡng go/no-go.
-- Lớp 2 chỉ có 9 ca, chưa tới khoảng 10–20 ca mà ngưỡng yêu cầu.
+- Lớp 2 chỉ có 9 ca, chưa tới khoảng 10–20 ca mà ngưỡng yêu cầu, và đó là lỗi cài sẵn chứ không phải lỗi thật lấy từ fix commit.
+- **Chưa chạy B1** (cấu hình có LLM của bài C, 4 cấu hình × 5 lần), nên chưa so được với 71% định vị và 52% sửa đúng của bài C.
+- Ba ví dụ chạy trên dự án của công ty Z (slide Week2) là **quan sát thăm dò**: mỗi chế độ chỉ chạy 1 lần, chưa ghi model, và chưa có prompt, log, diff trong repo. Câu "e1 rẻ hơn 9–31%" trên slide không đủ để kết luận, vì nó ngược với thí nghiệm có kiểm soát ở trên (chênh lệch ~1%, nằm trong nhiễu).
+- Bảng "bài gốc file@1 95%, file@3 100%" trên slide Week1 không có trong PDF bài C (arXiv 2609.04483), nên phải bỏ khỏi báo cáo.
 - `testdata/goflsample/perf.test.exe` không được copy sang đây vì là file nhị phân.

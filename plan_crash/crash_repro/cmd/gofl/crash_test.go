@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"os"
@@ -27,7 +28,7 @@ func stack(t *testing.T, id string) string {
 func runCLI(t *testing.T, stdin string, args ...string) (code int, out, errOut string) {
 	t.Helper()
 	var o, e bytes.Buffer
-	code = run(append([]string{"crash"}, args...), strings.NewReader(stdin), &o, &e)
+	code = run(context.Background(), append([]string{"crash"}, args...), strings.NewReader(stdin), &o, &e)
 	return code, o.String(), e.String()
 }
 

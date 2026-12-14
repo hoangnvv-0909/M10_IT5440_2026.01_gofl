@@ -14,8 +14,14 @@ Start with `START_HERE.md`. Plan: `../ke_hoach_3_nhom_fault_localization.tex`.
 
 `gofl crash` (paper C) is implemented end to end: `crashsig`, `crashrank`,
 `logprofile`, `llm`, `runner`, SARIF output, the pipeline library
-`internal/crashflow` and the benchmark runner `cmd/goflbench`. `gofl perf`
-(`diffprof`) is still a stub that returns `ErrNotImplemented`.
+`internal/crashflow` and the benchmark runner `cmd/goflbench`.
+
+`gofl perf` (paper E) is implemented end to end in the same binary: group E's
+run package (formerly the separate module `plan_efficency/gofl-run/src`) was
+merged into this module in 12/2026. Its commands live in `internal/perfcli`
+and use `benchrun`, `diffprof`, `pprofread`, `perfreport`, `diag`, `preflight`.
+Not measured yet: `gofl perf` on the seeded perf bugs WP1-WP8 of
+`testdata/goflrealworld` (threshold func Acc@5 >= 50%, `docs/THRESHOLDS.md`).
 
 ```sh
 # crash from a pipe, a log file, or by running the tests
@@ -35,13 +41,20 @@ go run ./cmd/goflbench -dir testdata/goflrealworld
 # "// BUG:" answer tags are removed from the source before prompting.
 go run ./cmd/goflbench -dir testdata/goflsample -llm fake -configs all
 GOFL_LLM_PROVIDER=anthropic go run ./cmd/goflbench -dir testdata/goflrealworld -llm api -configs all -price-in 4 -price-out 20 -json out.json
+
+# perf: two CPU profiles given, or a benchmark run at two sizes
+gofl perf -base testdata/profiles/dedup_base.pprof -scaled testdata/profiles/dedup_scaled.pprof
+gofl perf -dir testdata/sample -pkg ./slow -bench BenchmarkDedup -sizes 100,2000
+
+# rebuild every table of results/ without calling a model (needs only Python 3)
+python scripts/tables.py
 ```
 
 ## Layout
 
 | Path | Owner | What |
 |---|---|---|
-| `cmd/gofl` | TV1 (`crash.go`: C, `perf.go`: E) | CLI (`gofl crash`, `gofl perf`) |
+| `cmd/gofl` | TV1 | CLI: `gofl crash` (`crash.go`); the perf commands are handed to `internal/perfcli` |
 | `internal/finding` | TV1 | Shared result type (contract). `testdata/example.json` is the JSON the extension develops against |
 | `internal/report` | TV1 | JSON, Markdown, SARIF output |
 | `internal/crashsig` | C | Parse and normalise Go panic stacks |
@@ -50,20 +63,26 @@ GOFL_LLM_PROVIDER=anthropic go run ./cmd/goflbench -dir testdata/goflrealworld -
 | `internal/crashflow` | C | The whole `gofl crash` pipeline as a library (used by the CLI and the benchmark) |
 | `internal/bench` | C | Acc@k against `bugs.json`, baseline, LLM 3-of-5 rule; `cmd/goflbench` is its command line |
 | `internal/logprofile` | C | Plugin point for log formats |
-| `internal/runner` | E | Execution harness: `go test -json`, benchmarks, `-cpuprofile`, timeout |
-| `internal/diffprof` | E | Differential profiling: hotspots and compressed paths |
+| `internal/runner` | C | Execution harness for `go test -json`, timeout (used by `gofl crash`, `goflbench`, `goflagent`) |
+| `internal/perfcli` | E | `gofl perf`, `preflight`, `profile`, `compute`, `diagnostics` |
+| `internal/benchrun`, `goenv`, `proc`, `config`, `preflight` | E | Run the benchmark at two sizes with `-cpuprofile`; `gofl.yaml` (`gofl.example.yaml`) |
+| `internal/diffprof`, `pprofread`, `pprofcheck` | E | Differential profiling (Compute: delta-self, NDC; Paths) on pprof files |
+| `internal/contract`, `diag`, `perfreport` | E | Output files of `gofl perf` (`run.json`, `hotspots.json`, `diagnostics.json`, `report/`) |
 | `../../extension` | C | VS Code extension (see its README) |
 | `internal/benchcheck` | TV1 | Test that keeps `bugs.json` consistent with the `BUG:` tags in the sample |
 | `testdata/goflsample` | TV1 | Sample project with 20 seeded bugs (C1-C13, P1-P3, S1-S4) and answers in `bugs.json` |
 | `testdata/goflrealworld` | TV1 | Forked RealWorld backend (handler, service, repository, SQLite) with 9 seeded crash bugs (W1-W9), 8 perf bugs (WP1-WP8), a bulk data seeder and real server crash logs; see its `README.md` and `NOTICE.md` |
+| `testdata/sample`, `broken`, `profiles`, `contract`, `benchmarks` | E | Modules and profiles for the perf tests |
+| `scripts/build.go` | E | Build gofl for 6 OS/arch into `bin/` |
+| `scripts/tables.py` | C | Rebuild the result tables (Acc@k with Wilson CI, E0/E1 paired by case) from `results/` |
 | `docs/` | TV1 | `CONTRACT.md` (interfaces, flags, decisions), `THRESHOLDS.md` (go/no-go), `DECISIONS.md` (open items for the group) |
 
 ## Build and test
 
 ```sh
-go build ./cmd/gofl
+go build ./cmd/gofl     # Go 1.26 or newer
 go vet ./...
-go test ./...
+go test ./...           # -short skips the perf tests that run go test themselves
 ```
 
 `go test ./...` skips `testdata/`, so the intentionally failing tests of

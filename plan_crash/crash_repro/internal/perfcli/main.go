@@ -1,5 +1,6 @@
-// Command gofl holds the commands of the run package (gói chạy) that this
-// part provides:
+// Package perfcli holds the "gofl perf" side of the gofl command (group E,
+// moved here from plan_efficency/gofl-run so that one binary has both
+// gofl crash and gofl perf). cmd/gofl hands these commands to Run:
 //
 //	gofl preflight     check the machine; the report names no code
 //	gofl profile       benchmark mode or pprof mode: two profiles, run.json, diagnostics.json
@@ -9,7 +10,7 @@
 //
 // gofl perf runs profile, then diffprof.Compute, diffprof.Paths and the
 // report, then diagnostics (the stages are assembled in stages.go).
-package main
+package perfcli
 
 import (
 	"context"
@@ -19,7 +20,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"os/signal"
 	"path/filepath"
 	"strings"
 
@@ -30,10 +30,13 @@ import (
 	"gofl/internal/preflight"
 )
 
-func main() {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer stop()
-	os.Exit(run(ctx, os.Args[1:], os.Stdout, os.Stderr))
+// Commands are the subcommands Run accepts; cmd/gofl sends these to it.
+var Commands = []string{"preflight", "profile", "diagnostics", "compute", "perf", "version"}
+
+// Run runs one perf subcommand (args[0] is its name) and returns the exit
+// status: 0 ok, 1 the run failed, 2 wrong flags or gofl.yaml.
+func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
+	return run(ctx, args, stdout, stderr)
 }
 
 const usage = `gofl %s: the run package of gofl perf (benchmark mode, preflight, diagnostics)

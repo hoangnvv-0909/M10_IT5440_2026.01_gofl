@@ -28,7 +28,7 @@ profile ──► compute ──► paths ──► report ──► diagnostics
 
 ## 2. Cài và chạy nhanh
 
-Trong tài liệu này, "gốc mã nguồn" là thư mục `gofl/` của repo, và là thư mục `src/` trong `gofl-run.zip`. Các đường dẫn như `testdata/...`, `scripts/build.go` tính từ đó.
+Trong tài liệu này, "gốc mã nguồn" là thư mục `plan_crash/crash_repro/` của repo (từ 12/2026 mã của nhóm E đã được hợp nhất vào cùng module với `gofl crash`; trước đó là `plan_efficency/gofl-run/src/`), và là thư mục `src/` trong `gofl-run.zip`. Các đường dẫn như `testdata/...`, `scripts/build.go` tính từ đó.
 
 **Dùng tệp có sẵn trong zip** (không cần Go khi chạy chế độ 2 pprof). Từ thư mục giải nén, chọn tệp trong `bin/` đúng máy (`gofl-linux-amd64`, `gofl-darwin-arm64`, `gofl-windows-amd64.exe`, …):
 
@@ -36,7 +36,7 @@ Trong tài liệu này, "gốc mã nguồn" là thư mục `gofl/` của repo, v
 ./bin/gofl-linux-amd64 perf -base src/testdata/profiles/dedup_base.pprof -scaled src/testdata/profiles/dedup_scaled.pprof
 ```
 
-**Tự build** (cần Go 1.26 trở lên), từ gốc mã nguồn (`gofl/` trong repo, `src/` trong zip):
+**Tự build** (cần Go 1.26 trở lên), từ gốc mã nguồn (`plan_crash/crash_repro/` trong repo, `src/` trong zip):
 
 ```sh
 go build -o gofl ./cmd/gofl            # Windows: -o gofl.exe

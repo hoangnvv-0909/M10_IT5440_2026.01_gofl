@@ -1,4 +1,4 @@
-package main
+package perfcli
 
 import (
 	"context"
@@ -13,7 +13,7 @@ import (
 	"gofl/internal/contract"
 	"gofl/internal/diffprof"
 	"gofl/internal/pprofread"
-	"gofl/internal/report"
+	"gofl/internal/perfreport"
 )
 
 // stageMaker builds the later stages of gofl perf from the options of the
@@ -123,6 +123,6 @@ func reportStage(hashNames bool) func(context.Context, string) error {
 		if err := os.RemoveAll(target); err != nil {
 			return err
 		}
-		return report.Generate(out, target, hashNames)
+		return perfreport.Generate(out, target, hashNames)
 	}
 }
