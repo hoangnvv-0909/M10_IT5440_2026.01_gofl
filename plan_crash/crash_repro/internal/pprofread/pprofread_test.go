@@ -5,6 +5,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"gofl/internal/pprofread"
@@ -185,5 +186,24 @@ func TestPeriodAndCPUOnly(t *testing.T) {
 	p, err = pprofread.FromProfile(raw, pprofread.Options{})
 	if err != nil || p.TotalSamples != 2 || p.Stacks[0].Samples != 2 {
 		t.Fatalf("cpu only: %+v %v", p, err)
+	}
+}
+
+// AbsRoot must give the same answer on every OS for an absolute root, so a
+// profile recorded on Linux reads the same on Windows (CI runs both).
+func TestAbsRootKeepsAbsoluteRoots(t *testing.T) {
+	for in, want := range map[string]string{
+		"/src/app":       "/src/app",
+		"/src/app/":      "/src/app",
+		`C:\proj\a\..`:   "C:/proj",
+		"D:/work/gofl":   "D:/work/gofl",
+		"/proj/./x/../y": "/proj/y",
+	} {
+		if got := pprofread.AbsRoot(in); got != want {
+			t.Errorf("AbsRoot(%q) = %q, want %q", in, got, want)
+		}
+	}
+	if got := pprofread.AbsRoot("rel/dir"); !strings.HasSuffix(got, "/rel/dir") || strings.Contains(got, `\`) {
+		t.Errorf("AbsRoot(rel/dir) = %q, want an absolute slash path ending in /rel/dir", got)
 	}
 }

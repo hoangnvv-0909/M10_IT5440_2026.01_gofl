@@ -103,17 +103,7 @@ func FromProfile(p *profile.Profile, opt Options) (*Profile, error) {
 	}
 	root := ""
 	if opt.Root != "" {
-		// A root that is already absolute in either form ("/src/app" from a
-		// Linux profile, "C:\proj") is kept as is: filepath.Abs on Windows
-		// would turn "/src/app" into "D:\src\app", and no file of a profile
-		// recorded on Linux would then fall under it.
-		if r := slashClean(opt.Root); isAbs(r) {
-			root = r
-		} else if abs, err := filepath.Abs(opt.Root); err == nil {
-			root = filepath.ToSlash(abs)
-		} else {
-			root = filepath.ToSlash(opt.Root)
-		}
+		root = AbsRoot(opt.Root)
 	}
 
 	agg := map[string]*Stack{}
@@ -246,6 +236,25 @@ func RelFile(file, root string) string {
 		return f[len(rc)+1:]
 	}
 	return f
+}
+
+// AbsRoot returns the project root in the slash form that RelFile compares
+// against. A root that is already absolute in either form ("/src/app" from a
+// profile recorded on Linux, "C:\proj") is kept as is: filepath.Abs on
+// Windows would turn "/src/app" into "D:\src\app", and no file of such a
+// profile would then fall under it. A relative root is made absolute against
+// the working directory.
+func AbsRoot(dir string) string {
+	if dir == "" {
+		dir = "."
+	}
+	if r := slashClean(dir); isAbs(r) {
+		return r
+	}
+	if abs, err := filepath.Abs(dir); err == nil {
+		return slashClean(abs)
+	}
+	return slashClean(dir)
 }
 
 func slashClean(p string) string {
