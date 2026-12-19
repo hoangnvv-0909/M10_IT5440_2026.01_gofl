@@ -1,0 +1,13 @@
+{
+  "tool_version": "0.1.0",
+  "status": "ok",
+  "error_code": null,
+  "mode": "bench",
+  "go_version": "go1.27.5",
+  "os": "windows/amd64",
+  "duration_ms": 13074,
+  "baseline_samples_total": 235,
+  "scaled_samples_total": 625,
+  "hotspot_count": 5,
+  "path_count": 19
+}

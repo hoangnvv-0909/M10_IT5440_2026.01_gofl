@@ -3,11 +3,11 @@
   "status": "ok",
   "error_code": null,
   "mode": "bench",
-  "go_version": "go1.26.3",
-  "os": "linux/amd64",
-  "duration_ms": 5826,
-  "baseline_samples_total": 217,
-  "scaled_samples_total": 346,
+  "go_version": "go1.27.5",
+  "os": "windows/amd64",
+  "duration_ms": 6956,
+  "baseline_samples_total": 243,
+  "scaled_samples_total": 173,
   "hotspot_count": 5,
-  "path_count": 33
+  "path_count": 27
 }

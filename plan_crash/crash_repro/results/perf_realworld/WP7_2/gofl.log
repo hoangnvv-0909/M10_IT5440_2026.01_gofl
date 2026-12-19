@@ -1,11 +1,11 @@
-$ /tmp/cr/gofl perf -dir /tmp/cr/testdata/goflrealworld -pkg ./internal/utils -bench BenchmarkStripTags -sizes 1000,50000 -out /tmp/cr/results/perf_realworld/WP7_2
-gofl: go go1.26.3, linux/amd64
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/utils -bench BenchmarkStripTags -sizes 1000,50000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP7_2
+gofl: go go1.27.5, windows/amd64
 gofl: found BenchmarkStripTags in goflrealworld/internal/utils; each size is a sub-benchmark
 gofl: compiling the test binary
 gofl: running size 1000 (base, benchtime 1s)
-gofl:   9160 iterations, 147.15µs per op, 183 samples
+gofl:   10000 iterations, 119.27µs per op, 197 samples
 gofl: running size 50000 (scaled, benchtime 1s)
-gofl:   5 iterations, 203.58ms per op, 287 samples
+gofl:   8 iterations, 130.25ms per op, 178 samples
 gofl perf: compute: no function has a positive delta of self time
 status: error NO_POSITIVE_DELTA
-wrote /tmp/cr/results/perf_realworld/WP7_2/diagnostics.json
+wrote C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP7_2\diagnostics.json

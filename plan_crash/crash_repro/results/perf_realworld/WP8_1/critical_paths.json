@@ -2,8 +2,8 @@
   {
     "target": "golang.org/x/crypto/blowfish.encryptBlock",
     "target_rank": 1,
-    "signature": "internal/utils/perf_test.go(utils.BenchmarkHashPassword) -\u003e internal/utils/password.go(utils.HashPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.GenerateFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.newFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.bcrypt) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.expensiveBlowfishSetup) -\u003e /tmp/xcrypto/blowfish/block.go(blowfish.ExpandKey) -\u003e /tmp/xcrypto/blowfish/block.go(blowfish.encryptBlock)",
-    "score": 2.61,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkHashPassword) -\u003e internal/utils/password.go(utils.HashPassword) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.GenerateFromPassword) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.newFromPassword) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.bcrypt) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.expensiveBlowfishSetup) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/blowfish/block.go(blowfish.ExpandKey) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/blowfish/block.go(blowfish.encryptBlock)",
+    "score": 3.115,
     "truncated": false,
     "frames": [
       {
@@ -18,41 +18,41 @@
       },
       {
         "name": "bcrypt.GenerateFromPassword",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
         "line": 99
       },
       {
         "name": "bcrypt.newFromPassword",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
         "line": 160
       },
       {
         "name": "bcrypt.bcrypt",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
         "line": 200
       },
       {
         "name": "bcrypt.expensiveBlowfishSetup",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
-        "line": 236
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
+        "line": 237
       },
       {
         "name": "blowfish.ExpandKey",
-        "file": "/tmp/xcrypto/blowfish/block.go",
-        "line": 62
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/blowfish/block.go",
+        "line": 58
       },
       {
         "name": "blowfish.encryptBlock",
-        "file": "/tmp/xcrypto/blowfish/block.go",
-        "line": 129
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/blowfish/block.go",
+        "line": 127
       }
     ]
   },
   {
     "target": "golang.org/x/crypto/blowfish.ExpandKey",
     "target_rank": 2,
-    "signature": "internal/utils/perf_test.go(utils.BenchmarkHashPassword) -\u003e internal/utils/password.go(utils.HashPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.GenerateFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.newFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.bcrypt) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.expensiveBlowfishSetup) -\u003e /tmp/xcrypto/blowfish/block.go(blowfish.ExpandKey)",
-    "score": 0.07,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkHashPassword) -\u003e internal/utils/password.go(utils.HashPassword) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.GenerateFromPassword) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.newFromPassword) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.bcrypt) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go(bcrypt.expensiveBlowfishSetup) -\u003e C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/blowfish/block.go(blowfish.ExpandKey)",
+    "score": 0.05,
     "truncated": false,
     "frames": [
       {
@@ -67,28 +67,28 @@
       },
       {
         "name": "bcrypt.GenerateFromPassword",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
         "line": 99
       },
       {
         "name": "bcrypt.newFromPassword",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
         "line": 160
       },
       {
         "name": "bcrypt.bcrypt",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
         "line": 200
       },
       {
         "name": "bcrypt.expensiveBlowfishSetup",
-        "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
-        "line": 236
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/bcrypt/bcrypt.go",
+        "line": 237
       },
       {
         "name": "blowfish.ExpandKey",
-        "file": "/tmp/xcrypto/blowfish/block.go",
-        "line": 62
+        "file": "C:/Users/nthoa/go/pkg/mod/golang.org/x/crypto@v0.17.0/blowfish/block.go",
+        "line": 58
       }
     ]
   }

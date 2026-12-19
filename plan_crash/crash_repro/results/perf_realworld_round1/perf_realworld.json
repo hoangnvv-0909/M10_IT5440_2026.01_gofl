@@ -1,0 +1,301 @@
+{
+  "runs": [
+    {
+      "case": "WP1",
+      "run": 1,
+      "exit": 0,
+      "seconds": 4.5,
+      "truth": "NormalizeTags",
+      "origin": "seeded",
+      "hotspots": [
+        "slices.Index[go.shape.[]string,go.shape.string]",
+        "memeqbody",
+        "internal/bytealg.MakeNoZero"
+      ],
+      "top1": "slices.Index[go.shape.[]string,go.shape.string]",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP1",
+      "run": 2,
+      "exit": 0,
+      "seconds": 3.7,
+      "truth": "NormalizeTags",
+      "origin": "seeded",
+      "hotspots": [
+        "slices.Index[go.shape.[]string,go.shape.string]",
+        "memeqbody",
+        "goflrealworld/internal/utils.BenchmarkNormalizeTags.func1",
+        "internal/bytealg.MakeNoZero"
+      ],
+      "top1": "slices.Index[go.shape.[]string,go.shape.string]",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP1",
+      "run": 3,
+      "exit": 0,
+      "seconds": 3.1,
+      "truth": "NormalizeTags",
+      "origin": "seeded",
+      "hotspots": [
+        "slices.Index[go.shape.[]string,go.shape.string]",
+        "memeqbody",
+        "strings.(*Builder).grow",
+        "goflrealworld/internal/utils.NormalizeTags"
+      ],
+      "top1": "slices.Index[go.shape.[]string,go.shape.string]",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": true,
+      "path@5": true
+    },
+    {
+      "case": "WP2",
+      "run": 1,
+      "exit": 0,
+      "seconds": 5.6,
+      "truth": "GenerateSlug",
+      "origin": "upstream",
+      "hotspots": [
+        "regexp/syntax.ranges.Less",
+        "regexp/syntax.ranges.Swap",
+        "sort.partition",
+        "sort.insertionSort",
+        "regexp/syntax.appendRange"
+      ],
+      "top1": "regexp/syntax.ranges.Less",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP2",
+      "run": 2,
+      "exit": 0,
+      "seconds": 5.8,
+      "truth": "GenerateSlug",
+      "origin": "upstream",
+      "hotspots": [
+        "regexp/syntax.ranges.Less",
+        "regexp/syntax.ranges.Swap",
+        "sort.partition",
+        "sort.partialInsertionSort",
+        "sort.insertionSort"
+      ],
+      "top1": "regexp/syntax.ranges.Less",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP2",
+      "run": 3,
+      "exit": 0,
+      "seconds": 5.8,
+      "truth": "GenerateSlug",
+      "origin": "upstream",
+      "hotspots": [
+        "regexp/syntax.ranges.Less",
+        "regexp/syntax.ranges.Swap",
+        "sort.partition",
+        "sort.partialInsertionSort",
+        "sort.insertionSort"
+      ],
+      "top1": "regexp/syntax.ranges.Less",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP7",
+      "run": 1,
+      "exit": 0,
+      "seconds": 3.8,
+      "truth": "StripTags",
+      "origin": "seeded",
+      "hotspots": [
+        "goflrealworld/internal/utils.StripTags"
+      ],
+      "top1": "goflrealworld/internal/utils.StripTags",
+      "hot@1": true,
+      "path@1": true,
+      "hot@3": true,
+      "path@3": true,
+      "hot@5": true,
+      "path@5": true
+    },
+    {
+      "case": "WP7",
+      "run": 2,
+      "exit": 1,
+      "seconds": 4.0,
+      "truth": "StripTags",
+      "origin": "seeded",
+      "hotspots": [],
+      "top1": null,
+      "hot@1": false,
+      "path@1": false,
+      "hot@3": false,
+      "path@3": false,
+      "hot@5": false,
+      "path@5": false
+    },
+    {
+      "case": "WP7",
+      "run": 3,
+      "exit": 0,
+      "seconds": 3.7,
+      "truth": "StripTags",
+      "origin": "seeded",
+      "hotspots": [
+        "goflrealworld/internal/utils.StripTags"
+      ],
+      "top1": "goflrealworld/internal/utils.StripTags",
+      "hot@1": true,
+      "path@1": true,
+      "hot@3": true,
+      "path@3": true,
+      "hot@5": true,
+      "path@5": true
+    },
+    {
+      "case": "WP8",
+      "run": 1,
+      "exit": 0,
+      "seconds": 0.0,
+      "truth": "HashPassword",
+      "origin": "seeded",
+      "hotspots": [
+        "golang.org/x/crypto/blowfish.encryptBlock",
+        "golang.org/x/crypto/blowfish.ExpandKey"
+      ],
+      "top1": "golang.org/x/crypto/blowfish.encryptBlock",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP8",
+      "run": 2,
+      "exit": 0,
+      "seconds": 0.0,
+      "truth": "HashPassword",
+      "origin": "seeded",
+      "hotspots": [
+        "golang.org/x/crypto/blowfish.encryptBlock",
+        "golang.org/x/crypto/blowfish.ExpandKey"
+      ],
+      "top1": "golang.org/x/crypto/blowfish.encryptBlock",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP8",
+      "run": 3,
+      "exit": 0,
+      "seconds": 0.0,
+      "truth": "HashPassword",
+      "origin": "seeded",
+      "hotspots": [
+        "golang.org/x/crypto/blowfish.encryptBlock",
+        "golang.org/x/crypto/blowfish.ExpandKey"
+      ],
+      "top1": "golang.org/x/crypto/blowfish.encryptBlock",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    }
+  ],
+  "summary": {
+    "WP1": {
+      "runs": 3,
+      "ran": 3,
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true,
+      "stability": 1.0,
+      "top1": "slices.Index[go.shape.[]string,go.shape.string]"
+    },
+    "WP2": {
+      "runs": 3,
+      "ran": 3,
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true,
+      "stability": 1.0,
+      "top1": "regexp/syntax.ranges.Less"
+    },
+    "WP7": {
+      "runs": 3,
+      "ran": 2,
+      "hot@1": true,
+      "path@1": true,
+      "hot@3": true,
+      "path@3": true,
+      "hot@5": true,
+      "path@5": true,
+      "stability": 0.6666666666666666,
+      "top1": "goflrealworld/internal/utils.StripTags"
+    },
+    "WP8": {
+      "runs": 3,
+      "ran": 3,
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true,
+      "stability": 1.0,
+      "top1": "golang.org/x/crypto/blowfish.encryptBlock"
+    }
+  },
+  "totals": {
+    "hot@1": 1,
+    "hot@3": 1,
+    "hot@5": 1,
+    "path@1": 4,
+    "path@3": 4,
+    "path@5": 4
+  },
+  "cases": 4,
+  "markdown": "Answer key: bugs.json; a case is hit at k when at least 2 of 3 runs hit (\"hot\" = among the first k hotspots, \"path\" = on a critical path to them). Threshold (docs/THRESHOLDS.md, written before measuring): hotspot function Acc@5 >= 50%.\n\n| Case | Origin | Fault function | ran | hot@1 | hot@5 | path@5 | top-1 stability | most common top-1 |\n|---|---|---|---|---|---|---|---|---|\n| WP1 | seeded | `NormalizeTags` | 3/3 | no | no | yes | 100% | `slices.Index[go.shape.[]string,go.shape.string]` |\n| WP2 | upstream | `GenerateSlug` | 3/3 | no | no | yes | 100% | `regexp/syntax.ranges.Less` |\n| WP7 | seeded | `StripTags` | 2/3 | yes | yes | yes | 67% | `goflrealworld/internal/utils.StripTags` |\n| WP8 | seeded | `HashPassword` | 3/3 | no | no | yes | 100% | `golang.org/x/crypto/blowfish.encryptBlock` |\n\n| Measure | Acc@1 | Acc@3 | Acc@5 |\n|---|---|---|---|\n| hotspot function | 25% (1/4) | 25% (1/4) | 25% (1/4) |\n| function on a critical path | 100% (4/4) | 100% (4/4) | 100% (4/4) |\n\nThreshold hotspot function Acc@5 >= 50%: **not met** (1/4). WP2 and WP3 are upstream inefficiencies, the rest are seeded; with 4 cases one case is 25 points.\n"
+}

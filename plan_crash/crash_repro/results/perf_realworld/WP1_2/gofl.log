@@ -1,10 +1,11 @@
-$ /tmp/cr/gofl perf -dir /tmp/cr/testdata/goflrealworld -pkg ./internal/utils -bench BenchmarkNormalizeTags -sizes 100,5000 -out /tmp/cr/results/perf_realworld/WP1_2
-gofl: go go1.26.3, linux/amd64
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/utils -bench BenchmarkNormalizeTags -sizes 100,5000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP1_2
+gofl: go go1.27.5, windows/amd64
 gofl: found BenchmarkNormalizeTags in goflrealworld/internal/utils; each size is a sub-benchmark
 gofl: compiling the test binary
 gofl: running size 100 (base, benchtime 1s)
-gofl:   84057 iterations, 15.85µs per op, 152 samples
+gofl:   41336 iterations, 31.17µs per op, 177 samples
 gofl: running size 5000 (scaled, benchtime 1s)
-gofl:   80 iterations, 21.99ms per op, 176 samples
-status: ok (bench mode, 3.7s)
-wrote 4 hotspots to /tmp/cr/results/perf_realworld/WP1_2/hotspots.json and /tmp/cr/results/perf_realworld/WP1_2/diagnostics.json
+gofl:   27 iterations, 45.79ms per op, 124 samples
+gofl: warning: the raw and per-operation top-5 differ: only in perop: strings.ToLower, internal/bytealg.MakeNoZero
+status: ok (bench mode, 5.9s)
+wrote 4 hotspots to C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP1_2\hotspots.json and C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP1_2\diagnostics.json

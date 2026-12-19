@@ -1,0 +1,2812 @@
+{
+  "schema_version": 1,
+  "names_hashed": false,
+  "run": {
+    "tool_version": "0.1.0",
+    "status": "ok",
+    "error_code": null,
+    "mode": "bench",
+    "go_version": "go1.26.3",
+    "os": "linux/amd64",
+    "duration_ms": 5808,
+    "base_pprof": "/tmp/cr/results/perf_realworld/WP2_3/base.pprof",
+    "scaled_pprof": "/tmp/cr/results/perf_realworld/WP2_3/scaled.pprof",
+    "paths_method": "paper"
+  },
+  "hotspots": [
+    {
+      "rank": 1,
+      "function": "regexp/syntax.ranges.Less",
+      "file": "/tmp/go126/src/regexp/syntax/parse.go",
+      "baseline_self_seconds": 0.86,
+      "scaled_self_seconds": 1.06,
+      "delta_self_seconds": 0.2,
+      "ndc": 0.227273,
+      "baseline_samples": 86,
+      "scaled_samples": 106,
+      "baseline_occurrences": 15,
+      "scaled_occurrences": 20,
+      "baseline_per_op_seconds": 0.003380697,
+      "scaled_per_op_seconds": 0.120394784,
+      "delta_per_op_seconds": 0.117014087,
+      "ndc_per_op": 0.378269
+    },
+    {
+      "rank": 2,
+      "function": "regexp/syntax.ranges.Swap",
+      "file": "/tmp/go126/src/regexp/syntax/parse.go",
+      "baseline_self_seconds": 0.46,
+      "scaled_self_seconds": 0.6,
+      "delta_self_seconds": 0.14,
+      "ndc": 0.159091,
+      "baseline_samples": 46,
+      "scaled_samples": 60,
+      "baseline_occurrences": 12,
+      "scaled_occurrences": 15,
+      "baseline_per_op_seconds": 0.00180828,
+      "scaled_per_op_seconds": 0.068147991,
+      "delta_per_op_seconds": 0.066339711,
+      "ndc_per_op": 0.214455
+    },
+    {
+      "rank": 3,
+      "function": "sort.partition",
+      "file": "/tmp/go126/src/sort/zsortinterface.go",
+      "baseline_self_seconds": 0.1,
+      "scaled_self_seconds": 0.26,
+      "delta_self_seconds": 0.16,
+      "ndc": 0.181818,
+      "baseline_samples": 10,
+      "scaled_samples": 26,
+      "baseline_occurrences": 4,
+      "scaled_occurrences": 7,
+      "baseline_per_op_seconds": 0.000393104,
+      "scaled_per_op_seconds": 0.029530796,
+      "delta_per_op_seconds": 0.029137692,
+      "ndc_per_op": 0.094193
+    },
+    {
+      "rank": 4,
+      "function": "sort.partialInsertionSort",
+      "file": "/tmp/go126/src/sort/zsortinterface.go",
+      "baseline_self_seconds": 0.12,
+      "scaled_self_seconds": 0.18,
+      "delta_self_seconds": 0.06,
+      "ndc": 0.068182,
+      "baseline_samples": 12,
+      "scaled_samples": 18,
+      "baseline_occurrences": 4,
+      "scaled_occurrences": 6,
+      "baseline_per_op_seconds": 0.000471725,
+      "scaled_per_op_seconds": 0.020444397,
+      "delta_per_op_seconds": 0.019972672,
+      "ndc_per_op": 0.064565
+    },
+    {
+      "rank": 5,
+      "function": "sort.insertionSort",
+      "file": "/tmp/go126/src/sort/zsortinterface.go",
+      "baseline_self_seconds": 0.11,
+      "scaled_self_seconds": 0.13,
+      "delta_self_seconds": 0.02,
+      "ndc": 0.022727,
+      "baseline_samples": 11,
+      "scaled_samples": 13,
+      "baseline_occurrences": 5,
+      "scaled_occurrences": 6,
+      "baseline_per_op_seconds": 0.000432415,
+      "scaled_per_op_seconds": 0.014765398,
+      "delta_per_op_seconds": 0.014332983,
+      "ndc_per_op": 0.046334
+    }
+  ],
+  "critical_paths": [
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.049502719,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 219
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2179
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.040435976,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2179
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.038153145,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 157
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2179
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.034734513,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2179
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.025659908,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2179
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.023365283,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2175
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.02335686,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 231
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2175
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.022241277,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 13
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2175
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.021094245,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2179
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Less",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Less)",
+      "score": 0.017666629,
+      "truncated": true,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 202
+        },
+        {
+          "name": "syntax.ranges.Less",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2179
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.051849009,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 219
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2190
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.026859166,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 13
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2186
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.024587005,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2186
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.024567349,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 231
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2190
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.023462998,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2190
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.022326637,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 157
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2186
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.021202068,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2187
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.020033135,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2186
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.020032574,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2186
+        }
+      ]
+    },
+    {
+      "target": "regexp/syntax.ranges.Swap",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.reverseRange) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.ranges.Swap)",
+      "score": 0.015559572,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.reverseRange",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 323
+        },
+        {
+          "name": "syntax.ranges.Swap",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 2191
+        }
+      ]
+    },
+    {
+      "target": "sort.partition",
+      "target_rank": 3,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition)",
+      "score": 0.022466095,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "target": "sort.partition",
+      "target_rank": 3,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition)",
+      "score": 0.020216958,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "target": "sort.partition",
+      "target_rank": 3,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition)",
+      "score": 0.019069927,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 157
+        }
+      ]
+    },
+    {
+      "target": "sort.partition",
+      "target_rank": 3,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partition)",
+      "score": 0.016775864,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.partition",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "target": "sort.partialInsertionSort",
+      "target_rank": 4,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort)",
+      "score": 0.023604703,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 219
+        }
+      ]
+    },
+    {
+      "target": "sort.partialInsertionSort",
+      "target_rank": 4,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort)",
+      "score": 0.01790324,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 231
+        }
+      ]
+    },
+    {
+      "target": "sort.partialInsertionSort",
+      "target_rank": 4,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort)",
+      "score": 0.016756209,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 202
+        }
+      ]
+    },
+    {
+      "target": "sort.partialInsertionSort",
+      "target_rank": 4,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.partialInsertionSort)",
+      "score": 0.013371272,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.partialInsertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 219
+        }
+      ]
+    },
+    {
+      "target": "sort.insertionSort",
+      "target_rank": 5,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort)",
+      "score": 0.022477888,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "target": "sort.insertionSort",
+      "target_rank": 5,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort)",
+      "score": 0.020195057,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "target": "sort.insertionSort",
+      "target_rank": 5,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort)",
+      "score": 0.016776426,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "target": "sort.insertionSort",
+      "target_rank": 5,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort)",
+      "score": 0.015629394,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 114
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 73
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "target": "sort.insertionSort",
+      "target_rank": 5,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkGenerateSlug.func1) -\u003e internal/utils/slug.go(utils.GenerateSlug) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.MustCompile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.Compile) -\u003e /tmp/go126/src/regexp/regexp.go(regexp.compile) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.Parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.parse) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.(*parser).parseClass) -\u003e /tmp/go126/src/regexp/syntax/parse.go(syntax.cleanClass) -\u003e /tmp/go126/src/sort/sort.go(sort.Sort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.pdqsort) -\u003e /tmp/go126/src/sort/zsortinterface.go(sort.insertionSort)",
+      "score": 0.012266921,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkGenerateSlug.func1",
+          "file": "internal/utils/perf_test.go",
+          "line": 44
+        },
+        {
+          "name": "utils.GenerateSlug",
+          "file": "internal/utils/slug.go",
+          "line": 20
+        },
+        {
+          "name": "regexp.MustCompile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 311
+        },
+        {
+          "name": "regexp.Compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 131
+        },
+        {
+          "name": "regexp.compile",
+          "file": "/tmp/go126/src/regexp/regexp.go",
+          "line": 168
+        },
+        {
+          "name": "syntax.Parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 888
+        },
+        {
+          "name": "syntax.parse",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 974
+        },
+        {
+          "name": "syntax.(*parser).parseClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1912
+        },
+        {
+          "name": "syntax.cleanClass",
+          "file": "/tmp/go126/src/regexp/syntax/parse.go",
+          "line": 1926
+        },
+        {
+          "name": "sort.Sort",
+          "file": "/tmp/go126/src/sort/sort.go",
+          "line": 56
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.pdqsort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 125
+        },
+        {
+          "name": "sort.insertionSort",
+          "file": "/tmp/go126/src/sort/zsortinterface.go",
+          "line": 12
+        }
+      ]
+    }
+  ]
+}

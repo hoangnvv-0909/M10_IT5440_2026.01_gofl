@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "names_hashed": false,
+  "run": {
+    "tool_version": "0.1.0",
+    "status": "ok",
+    "error_code": null,
+    "mode": "pprof",
+    "go_version": "go1.26.3",
+    "os": "linux/amd64",
+    "duration_ms": 5,
+    "base_pprof": "/tmp/cr/results/perf_realworld/WP8_1/base_input.pprof",
+    "scaled_pprof": "/tmp/cr/results/perf_realworld/WP8_1/scaled_input.pprof",
+    "paths_method": "paper"
+  },
+  "hotspots": [
+    {
+      "rank": 1,
+      "function": "golang.org/x/crypto/blowfish.encryptBlock",
+      "file": "/tmp/xcrypto/blowfish/block.go",
+      "baseline_self_seconds": 0.22,
+      "scaled_self_seconds": 3.55,
+      "delta_self_seconds": 3.33,
+      "ndc": 0.979412,
+      "baseline_samples": 22,
+      "scaled_samples": 355,
+      "baseline_occurrences": 2,
+      "scaled_occurrences": 2
+    },
+    {
+      "rank": 2,
+      "function": "golang.org/x/crypto/blowfish.ExpandKey",
+      "file": "/tmp/xcrypto/blowfish/block.go",
+      "baseline_self_seconds": 0,
+      "scaled_self_seconds": 0.07,
+      "delta_self_seconds": 0.07,
+      "ndc": 0.020588,
+      "baseline_samples": 0,
+      "scaled_samples": 7,
+      "baseline_occurrences": 2,
+      "scaled_occurrences": 2
+    }
+  ],
+  "critical_paths": [
+    {
+      "target": "golang.org/x/crypto/blowfish.encryptBlock",
+      "target_rank": 1,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkHashPassword) -\u003e internal/utils/password.go(utils.HashPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.GenerateFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.newFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.bcrypt) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.expensiveBlowfishSetup) -\u003e /tmp/xcrypto/blowfish/block.go(blowfish.ExpandKey) -\u003e /tmp/xcrypto/blowfish/block.go(blowfish.encryptBlock)",
+      "score": 2.61,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkHashPassword",
+          "file": "internal/utils/perf_test.go",
+          "line": 83
+        },
+        {
+          "name": "utils.HashPassword",
+          "file": "internal/utils/password.go",
+          "line": 13
+        },
+        {
+          "name": "bcrypt.GenerateFromPassword",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 99
+        },
+        {
+          "name": "bcrypt.newFromPassword",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 160
+        },
+        {
+          "name": "bcrypt.bcrypt",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 200
+        },
+        {
+          "name": "bcrypt.expensiveBlowfishSetup",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 236
+        },
+        {
+          "name": "blowfish.ExpandKey",
+          "file": "/tmp/xcrypto/blowfish/block.go",
+          "line": 62
+        },
+        {
+          "name": "blowfish.encryptBlock",
+          "file": "/tmp/xcrypto/blowfish/block.go",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "target": "golang.org/x/crypto/blowfish.ExpandKey",
+      "target_rank": 2,
+      "signature": "internal/utils/perf_test.go(utils.BenchmarkHashPassword) -\u003e internal/utils/password.go(utils.HashPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.GenerateFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.newFromPassword) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.bcrypt) -\u003e /tmp/xcrypto/bcrypt/bcrypt.go(bcrypt.expensiveBlowfishSetup) -\u003e /tmp/xcrypto/blowfish/block.go(blowfish.ExpandKey)",
+      "score": 0.07,
+      "truncated": false,
+      "frames": [
+        {
+          "name": "utils.BenchmarkHashPassword",
+          "file": "internal/utils/perf_test.go",
+          "line": 83
+        },
+        {
+          "name": "utils.HashPassword",
+          "file": "internal/utils/password.go",
+          "line": 13
+        },
+        {
+          "name": "bcrypt.GenerateFromPassword",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 99
+        },
+        {
+          "name": "bcrypt.newFromPassword",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 160
+        },
+        {
+          "name": "bcrypt.bcrypt",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 200
+        },
+        {
+          "name": "bcrypt.expensiveBlowfishSetup",
+          "file": "/tmp/xcrypto/bcrypt/bcrypt.go",
+          "line": 236
+        },
+        {
+          "name": "blowfish.ExpandKey",
+          "file": "/tmp/xcrypto/blowfish/block.go",
+          "line": 62
+        }
+      ]
+    }
+  ]
+}

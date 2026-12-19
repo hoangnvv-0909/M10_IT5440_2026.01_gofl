@@ -1,29 +1,29 @@
-# Checklist nộp bài (theo đánh giá ngày 07/12/2026)
+# Checklist nộp bài (theo đánh giá lần 2 ngày 15/12/2026)
 
-Trạng thái ngày 14/12/2026. ✅ đã có trong repo; ⚠️ có một phần; ❌ chưa có, kèm lý do và việc cần làm.
+Trạng thái ngày 19/12/2026. ✅ đã có trong repo; ⚠️ có một phần; ❌ chưa có, kèm lý do và việc cần làm. Cột "Ưu tiên" theo Phần III của đánh giá lần 2.
 
-| Mục trong checklist của thầy | Trạng thái | Ở đâu / còn thiếu gì |
-|---|---|---|
-| Báo cáo tiểu luận và bản thảo arXiv 10–12 trang | ⚠️ | Bản nháp: `bao_cao/BaoCao_TieuLuan_M10_gofl.docx` (16 trang, chỗ tô vàng cần điền), `paper/main.tex` (6 trang, cần số liệu pilot) |
-| 4 RQ thống nhất, có RQ triển khai tại công ty Z | ✅ | Bảng RQ trong báo cáo và bản thảo; trả lời RQ1–RQ3 có số; RQ4 chờ pilot |
-| Triết lý khoa học, đóng góp C1–C4 | ✅ | Báo cáo mục 1.4 và 3.1; C4 chờ pilot |
-| Đã chạy B1 và so với 71%/52% | ❌ | Cần API key và hạn mức chi tiêu (DECISIONS #5): `goflbench -dir testdata/goflrealworld -llm api -configs all` |
-| Đo `gofl perf` trên WP1–WP8, so ngưỡng Acc@5 ≥ 50% | ⚠️ | 4/8 ca đã đo: Acc@5 = 1/4, không đạt, ghi experimental (`results/tables.md` mục 3). WP3–WP6: chạy `python scripts/perf_realworld.py` trên máy tải được `modernc.org/sqlite` |
-| Sửa slide/báo cáo: bỏ 95%/100%, không gộp lớp 1–2, "lỗi cài sẵn", 3 ví dụ ghi "thăm dò" | ⚠️ | Tài liệu .md trong repo đã sửa; slide PDF trong `papers/` chưa sửa: làm theo `docs/sua_slide.md` |
-| So sánh E0/E1 cặp theo ca, mốc nhiễu, đọc tay bản vá | ⚠️ | So cặp và mốc nhiễu ✅ (`results/tables.md` mục 2). Đọc tay ❌: 2 người điền `results/patch_review.csv`, chạy `scripts/kappa.py` |
-| Bảng từ khóa, chuỗi truy vấn, ≥ 10 bài bổ sung | ⚠️ | `docs/related_work.md`, `docs/refs.bib` (21 mục, đã đối chiếu Crossref). Còn thiếu: ngày tìm và số kết quả trên Scopus/IEEE/ACM |
-| Danh sách 289 PR và 8 mẫu lỗi trong repo | ⚠️ | 8 mẫu ✅ `survey/patterns.md`. Danh sách PR ❌: Team E đưa danh sách gốc vào, hoặc chạy `survey/collect_go_perf_prs.py` |
-| Số liệu hiện trạng công ty Z, hình AS-IS/TO-BE | ⚠️ | Hình ✅ (`bao_cao/tobe.png`, cần đội LMS xác nhận AS-IS); bộ câu hỏi ✅ `docs/khao_sat_cong_ty_Z.md`; số liệu ❌ |
-| Pilot tại công ty Z, dữ liệu thô ẩn danh, biên bản xác nhận | ❌ | Giao thức và mẫu biên bản ✅ `docs/khao_sat_cong_ty_Z.md`; nếu không được chạy trên mã thật thì ghi rõ "mô phỏng" |
-| Hai module gofl hợp nhất; README đúng trạng thái mã | ✅ | Một module Go 1.26 trong `plan_crash/crash_repro`; 25 gói test đạt; CI ở `.github/workflows/ci.yml` |
-| Giấy phép benchmark rõ; DOI dữ liệu và tag | ⚠️ | Tag `v1.0-report` (khi push); giấy phép RealWorld ❌ (xin phép tác giả hoặc thay ứng dụng); DOI Zenodo ❌ (bật Zenodo cho repo rồi tạo release từ tag) |
-| CRediT đúng phần việc từng người, khai báo AI | ✅ | `docs/PHAN_CONG.md`, `docs/KHAI_BAO_AI.md`; mỗi người đọc lại dòng của mình |
+| Ưu tiên | Việc | Trạng thái | Ở đâu / còn thiếu gì |
+|---|---|---|---|
+| P0 | Pilot tại công ty Z, dữ liệu thô ẩn danh | ⚠️ | Pilot thăm dò: 28 lỗi cài sẵn × e0/e1 × 1 lần trên mã Go của công ty Z, bot AI duyệt 56 PR. Dữ liệu ẩn danh `results/companyz/`, bảng `python scripts/companyz.py`; báo cáo mục 5.4, bản thảo RQ4. Còn thiếu: dev duyệt (thời gian, merge), 3 lần mỗi chế độ, đọc log 5 lần chạy bất thường, biên bản của trưởng nhóm kỹ thuật |
+| P0 | Phỏng vấn 5–8 người, số liệu hiện trạng 3 tháng, xác nhận AS-IS | ❌ | Bộ câu hỏi và bảng số liệu ở `docs/khao_sat_cong_ty_Z.md`; thành viên làm ở công ty Z thực hiện |
+| P0 | Chạy `gofl perf` đủ WP1–WP8; sửa tóm tắt, kết luận; xử lý chỉ số path@5 | ✅ | Đủ 8 ca ngày 19/12: hotspot Acc@5 = 0/8 (`results/tables.md` mục 3, `results/perf_realworld/NOTE.md`). path@5 trùng tỷ lệ pipeline (`scripts/perf_paths.py`), đã bỏ khỏi tóm tắt và kết luận của báo cáo, bản thảo |
+| P0 | Hai người đọc 54 bản vá, tính κ | ❌ | Điền `results/patch_review.csv`, chạy `scripts/kappa.py` (đề xuất R1 Giang, R2 một thành viên Team E) |
+| P0 | Điền chỗ trống trong báo cáo và bản thảo; sửa slide | ⚠️ | Còn các chỗ `[NHÓM ĐIỀN]` (họ tên, MSSV, khảo sát, nhật ký tìm, B1) và `\todo` (tên, B1, URL, giấy phép, CRediT, người đọc lại phép đo perf). Slide: theo `docs/sua_slide.md` |
+| P0 | Khai báo AI: ai chạy phép đo perf, ai đọc lại | ⚠️ | `docs/KHAI_BAO_AI.md` đã ghi trợ lý AI chạy phép đo 14/12 (container Linux) và 19/12 (máy nhóm), và vai trò của bot AI trong pilot. Còn điền tên người đã đọc lại |
+| — | Threats: gom nhóm 4 mức chưa được thử; benchmark perf gọi thẳng hàm lỗi | ✅ | Báo cáo mục 6.2, bản thảo mục Threats |
+| P1 | Chạy B1 trên lớp 2 | ❌ | Cần API key và hạn mức (DECISIONS #5): `goflbench -dir testdata/goflrealworld -llm api -configs all` |
+| P1 | Kịch bản log nhiều nhóm để đo gom nhóm | ❌ | Log 143 sự kiện đã có, cần nhãn nhóm |
+| P1 | Nhật ký tìm tài liệu; đọc toàn văn; danh sách PR Go | ⚠️ | `docs/related_work.md`, `docs/refs.bib`; thiếu ngày, số kết quả; danh sách PR: `survey/collect_go_perf_prs.py` |
+| P2 | Lớp 3 ca khó; benchmark perf đi qua handler | ❌ | |
+| P2 | Tag, Zenodo DOI, giấy phép RealWorld; bản thảo 10–12 trang | ⚠️ | Tag `v1.0-report` đã có trên origin; DOI, giấy phép chưa có |
+| — | Hai module gofl hợp nhất; test | ✅ | `go vet` sạch, 25 gói test đạt (Go 1.27.5, Windows, 19/12) |
 
 ## Kiểm tra nhanh trước khi nộp
 
 ```sh
 cd plan_crash/crash_repro
-go vet ./... && go test ./...                 # Go 1.26; 25 gói phải đạt
-python scripts/tables.py -o results/tables.md # bảng số không đổi so với bản đã commit
-git status                                    # không còn thay đổi chưa commit
+go vet ./... && go test ./...                          # Go 1.26+; 25 gói phải đạt
+python scripts/tables.py -o results/tables.md          # bảng số không đổi so với bản đã commit
+python scripts/companyz.py -o results/companyz/summary.md
+git status                                             # không còn thay đổi chưa commit
 ```

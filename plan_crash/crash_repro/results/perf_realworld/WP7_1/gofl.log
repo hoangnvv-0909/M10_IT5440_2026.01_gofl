@@ -1,11 +1,11 @@
-$ /tmp/cr/gofl perf -dir /tmp/cr/testdata/goflrealworld -pkg ./internal/utils -bench BenchmarkStripTags -sizes 1000,50000 -out /tmp/cr/results/perf_realworld/WP7_1
-gofl: go go1.26.3, linux/amd64
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/utils -bench BenchmarkStripTags -sizes 1000,50000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP7_1
+gofl: go go1.27.5, windows/amd64
 gofl: found BenchmarkStripTags in goflrealworld/internal/utils; each size is a sub-benchmark
 gofl: compiling the test binary
 gofl: running size 1000 (base, benchtime 1s)
-gofl:   9849 iterations, 129.41µs per op, 180 samples
+gofl:   7920 iterations, 243.48µs per op, 454 samples
 gofl: running size 50000 (scaled, benchtime 1s)
-gofl:   6 iterations, 173.48ms per op, 262 samples
-gofl: warning: the raw and per-operation top-5 differ: only in perop: goflrealworld/internal/utils.StripTags
-status: ok (bench mode, 3.8s)
-wrote 1 hotspots to /tmp/cr/results/perf_realworld/WP7_1/hotspots.json and /tmp/cr/results/perf_realworld/WP7_1/diagnostics.json
+gofl:   7 iterations, 156.96ms per op, 187 samples
+gofl perf: compute: no function has a positive delta of self time
+status: error NO_POSITIVE_DELTA
+wrote C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP7_1\diagnostics.json

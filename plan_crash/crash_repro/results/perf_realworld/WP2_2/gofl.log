@@ -1,11 +1,11 @@
-$ /tmp/cr/gofl perf -dir /tmp/cr/testdata/goflrealworld -pkg ./internal/utils -bench BenchmarkGenerateSlug -sizes 100,5000 -out /tmp/cr/results/perf_realworld/WP2_2
-gofl: go go1.26.3, linux/amd64
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/utils -bench BenchmarkGenerateSlug -sizes 100,5000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP2_2
+gofl: go go1.27.5, windows/amd64
 gofl: found BenchmarkGenerateSlug in goflrealworld/internal/utils; each size is a sub-benchmark
 gofl: compiling the test binary
 gofl: running size 100 (base, benchtime 1s)
-gofl:   140 iterations, 7.71ms per op, 204 samples
+gofl:   99 iterations, 10.73ms per op, 213 samples
 gofl: running size 5000 (scaled, benchtime 1s)
-gofl:   4 iterations, 301.26ms per op, 353 samples
-gofl: warning: the raw and per-operation top-5 differ: only in raw: regexp/syntax.appendTable; only in perop: sort.insertionSort
-status: ok (bench mode, 5.8s)
-wrote 5 hotspots to /tmp/cr/results/perf_realworld/WP2_2/hotspots.json and /tmp/cr/results/perf_realworld/WP2_2/diagnostics.json
+gofl:   2 iterations, 558.27ms per op, 167 samples
+gofl: warning: the raw and per-operation top-5 differ: only in raw: regexp/syntax.cleanClass, sort.order2, regexp.(*Regexp).tryBacktrack, regexp.compileOnePass, regexp/syntax.(*compiler).compile; only in perop: regexp/syntax.ranges.Less, regexp/syntax.ranges.Swap, sort.partialInsertionSort, sort.partition, sort.insertionSort
+status: ok (bench mode, 6.9s)
+wrote 5 hotspots to C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP2_2\hotspots.json and C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP2_2\diagnostics.json
