@@ -1,0 +1,11 @@
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/service -bench BenchmarkGetArticles -sizes 10,100 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP3_3
+gofl: go go1.27.5, windows/amd64
+gofl: found BenchmarkGetArticles in goflrealworld/internal/service; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 10 (base, benchtime 1s)
+gofl:   225 iterations, 5.61ms per op, 238 samples
+gofl: running size 100 (scaled, benchtime 1s)
+gofl:   25 iterations, 50.8ms per op, 349 samples
+gofl: warning: the raw and per-operation top-5 differ: only in raw: database/sql.(*Row).Scan, database/sql.(*Rows).Close; only in perop: modernc.org/sqlite/lib._yy_find_shift_action, modernc.org/libc.Xmemset
+status: ok (bench mode, 10.7s)
+wrote 5 hotspots to C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP3_3\hotspots.json and C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP3_3\diagnostics.json

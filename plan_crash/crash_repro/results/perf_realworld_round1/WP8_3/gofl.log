@@ -1,0 +1,3 @@
+$ /tmp/cr/gofl perf -dir /tmp/cr/testdata/goflrealworld -base /tmp/cr/results/perf_realworld/WP8_3/base_input.pprof -scaled /tmp/cr/results/perf_realworld/WP8_3/scaled_input.pprof -out /tmp/cr/results/perf_realworld/WP8_3
+status: ok (pprof mode, 0.0s)
+wrote 2 hotspots to /tmp/cr/results/perf_realworld/WP8_3/hotspots.json and /tmp/cr/results/perf_realworld/WP8_3/diagnostics.json

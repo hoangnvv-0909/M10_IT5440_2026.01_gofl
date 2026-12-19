@@ -1,13 +1,13 @@
 {
   "tool_version": "0.1.0",
-  "status": "ok",
-  "error_code": null,
+  "status": "error",
+  "error_code": "NO_POSITIVE_DELTA",
   "mode": "bench",
-  "go_version": "go1.26.3",
-  "os": "linux/amd64",
-  "duration_ms": 3760,
-  "baseline_samples_total": 180,
-  "scaled_samples_total": 262,
-  "hotspot_count": 1,
-  "path_count": 1
+  "go_version": "go1.27.5",
+  "os": "windows/amd64",
+  "duration_ms": 7073,
+  "baseline_samples_total": 454,
+  "scaled_samples_total": 187,
+  "hotspot_count": 0,
+  "path_count": null
 }

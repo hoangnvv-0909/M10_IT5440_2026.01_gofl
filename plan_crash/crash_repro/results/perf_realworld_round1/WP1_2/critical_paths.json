@@ -1,0 +1,118 @@
+[
+  {
+    "target": "slices.Index[go.shape.[]string,go.shape.string]",
+    "target_rank": 1,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkNormalizeTags.func1) -\u003e internal/utils/tags.go(utils.NormalizeTags) -\u003e /tmp/go126/src/slices/slices.go(slices.Contains[go.shape.[]string,go.shape.string]) -\u003e /tmp/go126/src/slices/slices.go(slices.Index[go.shape.[]string,go.shape.string])",
+    "score": 0.011553876,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "utils.BenchmarkNormalizeTags.func1",
+        "file": "internal/utils/perf_test.go",
+        "line": 28
+      },
+      {
+        "name": "utils.NormalizeTags",
+        "file": "internal/utils/tags.go",
+        "line": 30
+      },
+      {
+        "name": "slices.Contains[go.shape.[]string,go.shape.string]",
+        "file": "/tmp/go126/src/slices/slices.go",
+        "line": 118
+      },
+      {
+        "name": "slices.Index[go.shape.[]string,go.shape.string]",
+        "file": "/tmp/go126/src/slices/slices.go",
+        "line": 98
+      }
+    ]
+  },
+  {
+    "target": "memeqbody",
+    "target_rank": 2,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkNormalizeTags.func1) -\u003e internal/utils/tags.go(utils.NormalizeTags) -\u003e /tmp/go126/src/slices/slices.go(slices.Contains[go.shape.[]string,go.shape.string]) -\u003e /tmp/go126/src/slices/slices.go(slices.Index[go.shape.[]string,go.shape.string]) -\u003e /tmp/go126/src/internal/bytealg/equal_amd64.s(memeqbody)",
+    "score": 0.018206818,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "utils.BenchmarkNormalizeTags.func1",
+        "file": "internal/utils/perf_test.go",
+        "line": 28
+      },
+      {
+        "name": "utils.NormalizeTags",
+        "file": "internal/utils/tags.go",
+        "line": 30
+      },
+      {
+        "name": "slices.Contains[go.shape.[]string,go.shape.string]",
+        "file": "/tmp/go126/src/slices/slices.go",
+        "line": 118
+      },
+      {
+        "name": "slices.Index[go.shape.[]string,go.shape.string]",
+        "file": "/tmp/go126/src/slices/slices.go",
+        "line": 98
+      },
+      {
+        "name": "memeqbody",
+        "file": "/tmp/go126/src/internal/bytealg/equal_amd64.s",
+        "line": 128
+      }
+    ]
+  },
+  {
+    "target": "goflrealworld/internal/utils.BenchmarkNormalizeTags.func1",
+    "target_rank": 3,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkNormalizeTags.func1)",
+    "score": 0.000125633,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "utils.BenchmarkNormalizeTags.func1",
+        "file": "internal/utils/perf_test.go",
+        "line": 28
+      }
+    ]
+  },
+  {
+    "target": "internal/bytealg.MakeNoZero",
+    "target_rank": 4,
+    "signature": "internal/utils/perf_test.go(utils.BenchmarkNormalizeTags.func1) -\u003e internal/utils/tags.go(utils.NormalizeTags) -\u003e /tmp/go126/src/strings/strings.go(strings.ToLower) -\u003e /tmp/go126/src/strings/builder.go(strings.(*Builder).Grow) -\u003e /tmp/go126/src/strings/builder.go(strings.(*Builder).grow) -\u003e /tmp/go126/src/runtime/slice.go(bytealg.MakeNoZero)",
+    "score": 0.000249918,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "utils.BenchmarkNormalizeTags.func1",
+        "file": "internal/utils/perf_test.go",
+        "line": 28
+      },
+      {
+        "name": "utils.NormalizeTags",
+        "file": "internal/utils/tags.go",
+        "line": 30
+      },
+      {
+        "name": "strings.ToLower",
+        "file": "/tmp/go126/src/strings/strings.go",
+        "line": 746
+      },
+      {
+        "name": "strings.(*Builder).Grow",
+        "file": "/tmp/go126/src/strings/builder.go",
+        "line": 81
+      },
+      {
+        "name": "strings.(*Builder).grow",
+        "file": "/tmp/go126/src/strings/builder.go",
+        "line": 67
+      },
+      {
+        "name": "bytealg.MakeNoZero",
+        "file": "/tmp/go126/src/runtime/slice.go",
+        "line": 437
+      }
+    ]
+  }
+]

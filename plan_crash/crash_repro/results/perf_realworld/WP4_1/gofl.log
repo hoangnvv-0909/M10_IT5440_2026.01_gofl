@@ -1,0 +1,11 @@
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/repository -bench BenchmarkGetByUsername -sizes 100,5000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP4_1
+gofl: go go1.27.5, windows/amd64
+gofl: found BenchmarkGetByUsername in goflrealworld/internal/repository; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   5522 iterations, 191.76µs per op, 129 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   1300 iterations, 909.18µs per op, 183 samples
+gofl: warning: paths: method paper failed (điểm vào "BenchmarkGetByUsername" (2 nút khớp) không bao trùm mọi lần xuất hiện: 1/20 lần xuất hiện nằm ngoài); used stack
+status: ok (bench mode, 7.9s)
+wrote 5 hotspots to C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP4_1\hotspots.json and C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP4_1\diagnostics.json

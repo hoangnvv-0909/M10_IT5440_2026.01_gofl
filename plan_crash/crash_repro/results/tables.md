@@ -121,17 +121,21 @@ Answer key: bugs.json; a case is hit at k when at least 2 of 3 runs hit ("hot" =
 
 | Case | Origin | Fault function | ran | hot@1 | hot@5 | path@5 | top-1 stability | most common top-1 |
 |---|---|---|---|---|---|---|---|---|
-| WP1 | seeded | `NormalizeTags` | 3/3 | no | no | yes | 100% | `slices.Index[go.shape.[]string,go.shape.string]` |
+| WP1 | seeded | `NormalizeTags` | 3/3 | no | no | yes | 67% | `slices.Index[go.shape.[]string,go.shape.string]` |
 | WP2 | upstream | `GenerateSlug` | 3/3 | no | no | yes | 100% | `regexp/syntax.ranges.Less` |
-| WP7 | seeded | `StripTags` | 2/3 | yes | yes | yes | 67% | `goflrealworld/internal/utils.StripTags` |
+| WP3 | upstream | `ArticleService.GetArticles` | 3/3 | no | no | yes | 33% | `regexp/syntax.ranges.Less` |
+| WP4 | seeded | `UserRepository.GetByUsername` | 3/3 | no | no | yes | 100% | `modernc.org/sqlite/lib._sqlite3VdbeExec` |
+| WP5 | seeded | `TagRepository.GetPopularTags` | 3/3 | no | no | yes | 67% | `modernc.org/sqlite/lib._sqlite3VdbeExec` |
+| WP6 | seeded | `ArticleService.GetArticlesFeed` | 3/3 | no | no | yes | 67% | `modernc.org/sqlite/lib._sqlite3VdbeExec` |
+| WP7 | seeded | `StripTags` | 0/3 | no | no | no | 100% | `None` |
 | WP8 | seeded | `HashPassword` | 3/3 | no | no | yes | 100% | `golang.org/x/crypto/blowfish.encryptBlock` |
 
 | Measure | Acc@1 | Acc@3 | Acc@5 |
 |---|---|---|---|
-| hotspot function | 25% (1/4) | 25% (1/4) | 25% (1/4) |
-| function on a critical path | 100% (4/4) | 100% (4/4) | 100% (4/4) |
+| hotspot function | 0% (0/8) | 0% (0/8) | 0% (0/8) |
+| function on a critical path | 88% (7/8) | 88% (7/8) | 88% (7/8) |
 
-Threshold hotspot function Acc@5 >= 50%: **not met** (1/4). WP2 and WP3 are upstream inefficiencies, the rest are seeded; with 4 cases one case is 25 points.
+Threshold hotspot function Acc@5 >= 50%: **not met** (0/8). WP2 and WP3 are upstream inefficiencies, the rest are seeded; with 8 cases one case is 12 points.
 
 
 Conditions of this run (which cases ran, what the machine could not download, the earlier round 0): `results/perf_realworld/NOTE.md`.

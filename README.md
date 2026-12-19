@@ -30,6 +30,7 @@ go build -o gofl.exe ./cmd/gofl
 gofl crash -h
 gofl perf -h
 python scripts/tables.py     # tái lập các bảng số từ results/, không gọi model
+python scripts/companyz.py   # bảng pilot tại công ty Z
 ```
 
 ## Trạng thái (12/2026)
@@ -39,8 +40,8 @@ python scripts/tables.py     # tái lập các bảng số từ results/, không
 | `gofl crash` không LLM, Acc@k lớp 1 (13 ca) và lớp 2 (9 lỗi cài sẵn W1–W9) | Đã đo, `results/*_nollm.txt`. Lớp 2: file@3 78% so với 67% (một ca, W7); baseline "3 tệp đầu theo frame" cũng đạt 78% (thăm dò) |
 | E0/E1 (agent, 9 ca × 2 chế độ × 3 lần) | Đã chạy, `results/agent_realworld/`; phân tích cặp theo ca: `scripts/tables.py` |
 | B1 (bài C có LLM, 4 cấu hình × 5 lần) | **Chưa chạy** |
-| `gofl perf` trên WP1–WP8 | Đã đo 4/8 ca (WP1, WP2, WP7, WP8), 3 lần mỗi ca: hotspot func Acc@5 = 1/4, **không đạt** ngưỡng 50% (experimental); hàm cần sửa nằm trên đường gọi 4/4. WP3–WP6 chưa đo (cần tải `modernc.org/sqlite`). `results/perf_realworld/NOTE.md` |
-| Ví dụ tại công ty Z | Thăm dò: 3 ví dụ, mỗi chế độ 1 lần, chưa có dữ liệu thô trong repo. Bộ khảo sát và giao thức pilot: `docs/khao_sat_cong_ty_Z.md` |
+| `gofl perf` trên WP1–WP8 | Đã đo đủ 8 ca, 3 lần mỗi ca (19/12/2026): hotspot func Acc@5 = **0/8**, **không đạt** ngưỡng 50% (experimental); WP7 lỗi `NO_POSITIVE_DELTA` 3/3 lần. "Trên đường gọi" 7/8 trùng tỷ lệ pipeline (benchmark gọi thẳng hàm lỗi, `scripts/perf_paths.py`). `results/perf_realworld/NOTE.md`; vòng 4 ca ngày 14/12 ở `results/perf_realworld_round1/` |
+| Pilot tại công ty Z | Thăm dò: 28 lỗi cài sẵn × e0/e1 × 1 lần trên mã Go của công ty, bot AI duyệt 56 PR: LGTM 19/28 (e0) so với 21/28 (e1), McNemar p = 0,62. Dữ liệu ẩn danh `results/companyz/`, bảng `scripts/companyz.py`. Chưa có dev duyệt, khảo sát hiện trạng: `docs/khao_sat_cong_ty_Z.md` |
 | Đọc tay 54 bản vá (2 người, κ) | **Chưa làm**; mẫu `results/patch_review.csv`, script `scripts/kappa.py` |
 
 Cài extension và cách cấu hình `gofl.path`: xem `extension/README.md`.

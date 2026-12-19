@@ -4,15 +4,14 @@
       "case": "WP1",
       "run": 1,
       "exit": 0,
-      "seconds": 4.5,
+      "seconds": 7.8,
       "truth": "NormalizeTags",
       "origin": "seeded",
       "hotspots": [
-        "slices.Index[go.shape.[]string,go.shape.string]",
         "memeqbody",
-        "internal/bytealg.MakeNoZero"
+        "slices.Index[go.shape.[]string,go.shape.string]"
       ],
-      "top1": "slices.Index[go.shape.[]string,go.shape.string]",
+      "top1": "memeqbody",
       "hot@1": false,
       "path@1": true,
       "hot@3": false,
@@ -24,13 +23,13 @@
       "case": "WP1",
       "run": 2,
       "exit": 0,
-      "seconds": 3.7,
+      "seconds": 6.0,
       "truth": "NormalizeTags",
       "origin": "seeded",
       "hotspots": [
         "slices.Index[go.shape.[]string,go.shape.string]",
         "memeqbody",
-        "goflrealworld/internal/utils.BenchmarkNormalizeTags.func1",
+        "strings.ToLower",
         "internal/bytealg.MakeNoZero"
       ],
       "top1": "slices.Index[go.shape.[]string,go.shape.string]",
@@ -45,35 +44,33 @@
       "case": "WP1",
       "run": 3,
       "exit": 0,
-      "seconds": 3.1,
+      "seconds": 6.8,
       "truth": "NormalizeTags",
       "origin": "seeded",
       "hotspots": [
         "slices.Index[go.shape.[]string,go.shape.string]",
-        "memeqbody",
-        "strings.(*Builder).grow",
-        "goflrealworld/internal/utils.NormalizeTags"
+        "memeqbody"
       ],
       "top1": "slices.Index[go.shape.[]string,go.shape.string]",
       "hot@1": false,
       "path@1": true,
       "hot@3": false,
       "path@3": true,
-      "hot@5": true,
+      "hot@5": false,
       "path@5": true
     },
     {
       "case": "WP2",
       "run": 1,
       "exit": 0,
-      "seconds": 5.6,
+      "seconds": 8.2,
       "truth": "GenerateSlug",
       "origin": "upstream",
       "hotspots": [
         "regexp/syntax.ranges.Less",
         "regexp/syntax.ranges.Swap",
+        "sort.partialInsertionSort",
         "sort.partition",
-        "sort.insertionSort",
         "regexp/syntax.appendRange"
       ],
       "top1": "regexp/syntax.ranges.Less",
@@ -88,14 +85,14 @@
       "case": "WP2",
       "run": 2,
       "exit": 0,
-      "seconds": 5.8,
+      "seconds": 6.9,
       "truth": "GenerateSlug",
       "origin": "upstream",
       "hotspots": [
         "regexp/syntax.ranges.Less",
         "regexp/syntax.ranges.Swap",
-        "sort.partition",
         "sort.partialInsertionSort",
+        "sort.partition",
         "sort.insertionSort"
       ],
       "top1": "regexp/syntax.ranges.Less",
@@ -110,15 +107,15 @@
       "case": "WP2",
       "run": 3,
       "exit": 0,
-      "seconds": 5.8,
+      "seconds": 7.0,
       "truth": "GenerateSlug",
       "origin": "upstream",
       "hotspots": [
         "regexp/syntax.ranges.Less",
         "regexp/syntax.ranges.Swap",
         "sort.partition",
-        "sort.partialInsertionSort",
-        "sort.insertionSort"
+        "regexp/syntax.appendRange",
+        "sort.partialInsertionSort"
       ],
       "top1": "regexp/syntax.ranges.Less",
       "hot@1": false,
@@ -129,28 +126,290 @@
       "path@5": true
     },
     {
-      "case": "WP7",
+      "case": "WP3",
       "run": 1,
       "exit": 0,
-      "seconds": 3.8,
-      "truth": "StripTags",
+      "seconds": 27.5,
+      "truth": "ArticleService.GetArticles",
+      "origin": "upstream",
+      "hotspots": [
+        "regexp/syntax.ranges.Less",
+        "modernc.org/libc.(*TLS).Alloc",
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._sqlite3SelectPrep",
+        "modernc.org/sqlite/lib._sqlite3StrICmp"
+      ],
+      "top1": "regexp/syntax.ranges.Less",
+      "hot@1": false,
+      "path@1": false,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP3",
+      "run": 2,
+      "exit": 0,
+      "seconds": 13.1,
+      "truth": "ArticleService.GetArticles",
+      "origin": "upstream",
+      "hotspots": [
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "database/sql/driver.defaultConverter.ConvertValue",
+        "modernc.org/sqlite/lib._sqlite3StrICmp",
+        "modernc.org/sqlite/lib._whereLoopAdjustCost",
+        "modernc.org/sqlite/lib._yy_find_reduce_action"
+      ],
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP3",
+      "run": 3,
+      "exit": 0,
+      "seconds": 10.7,
+      "truth": "ArticleService.GetArticles",
+      "origin": "upstream",
+      "hotspots": [
+        "modernc.org/sqlite/lib._yy_find_shift_action",
+        "modernc.org/libc.(*TLS).Alloc",
+        "modernc.org/sqlite/lib._resolveExprStep",
+        "regexp/syntax.ranges.Swap",
+        "modernc.org/libc.Xmemset"
+      ],
+      "top1": "modernc.org/sqlite/lib._yy_find_shift_action",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP4",
+      "run": 1,
+      "exit": 0,
+      "seconds": 7.9,
+      "truth": "UserRepository.GetByUsername",
       "origin": "seeded",
       "hotspots": [
-        "goflrealworld/internal/utils.StripTags"
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._btreeParseCellPtr",
+        "modernc.org/sqlite/lib._sqlite3BtreeNext",
+        "modernc.org/sqlite/lib._sqlite3Malloc",
+        "modernc.org/memory.(*Allocator).UintptrFree"
       ],
-      "top1": "goflrealworld/internal/utils.StripTags",
-      "hot@1": true,
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
       "path@1": true,
-      "hot@3": true,
+      "hot@3": false,
       "path@3": true,
-      "hot@5": true,
+      "hot@5": false,
       "path@5": true
+    },
+    {
+      "case": "WP4",
+      "run": 2,
+      "exit": 0,
+      "seconds": 8.1,
+      "truth": "UserRepository.GetByUsername",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._btreeParseCellPtr",
+        "modernc.org/sqlite/lib._sqlite3VdbeMemSetStr",
+        "modernc.org/sqlite/lib._sqlite3BtreeNext",
+        "modernc.org/sqlite/lib._lowerFunc"
+      ],
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP4",
+      "run": 3,
+      "exit": 0,
+      "seconds": 8.7,
+      "truth": "UserRepository.GetByUsername",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._btreeParseCellPtr",
+        "modernc.org/sqlite/lib._lowerFunc",
+        "modernc.org/memory.(*Allocator).UintptrFree",
+        "modernc.org/libc.(*TLS).Alloc"
+      ],
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP5",
+      "run": 1,
+      "exit": 0,
+      "seconds": 26.3,
+      "truth": "TagRepository.GetPopularTags",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto",
+        "modernc.org/sqlite/lib._sqlite3Insert",
+        "modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip",
+        "internal/sync.(*Mutex).Unlock"
+      ],
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP5",
+      "run": 2,
+      "exit": 0,
+      "seconds": 8.2,
+      "truth": "TagRepository.GetPopularTags",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/libc.Xmemset",
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto",
+        "database/sql.driverArgsConnLocked",
+        "modernc.org/sqlite/lib._findElementWithHash"
+      ],
+      "top1": "modernc.org/libc.Xmemset",
+      "hot@1": false,
+      "path@1": false,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP5",
+      "run": 3,
+      "exit": 0,
+      "seconds": 11.5,
+      "truth": "TagRepository.GetPopularTags",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._yy_reduce",
+        "internal/sync.(*Mutex).Lock",
+        "modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto",
+        "modernc.org/libc.(*TLS).Free"
+      ],
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP6",
+      "run": 1,
+      "exit": 0,
+      "seconds": 17.9,
+      "truth": "ArticleService.GetArticlesFeed",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "time.nextStdChunk",
+        "internal/sync.(*Mutex).Lock",
+        "modernc.org/sqlite/lib._balance_nonroot",
+        "modernc.org/sqlite/lib._insertCell"
+      ],
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP6",
+      "run": 2,
+      "exit": 0,
+      "seconds": 8.6,
+      "truth": "ArticleService.GetArticlesFeed",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/sqlite/lib._balance_nonroot",
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/libc.Xmemcpy",
+        "modernc.org/sqlite/lib._allocateSpace",
+        "modernc.org/sqlite/lib._editPage"
+      ],
+      "top1": "modernc.org/sqlite/lib._balance_nonroot",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP6",
+      "run": 3,
+      "exit": 0,
+      "seconds": 7.9,
+      "truth": "ArticleService.GetArticlesFeed",
+      "origin": "seeded",
+      "hotspots": [
+        "modernc.org/sqlite/lib._sqlite3VdbeExec",
+        "modernc.org/sqlite/lib._balance_nonroot",
+        "internal/sync.(*Mutex).Unlock",
+        "modernc.org/memory.(*Allocator).mmap",
+        "internal/sync.(*Mutex).Lock"
+      ],
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true
+    },
+    {
+      "case": "WP7",
+      "run": 1,
+      "exit": 1,
+      "seconds": 7.1,
+      "truth": "StripTags",
+      "origin": "seeded",
+      "hotspots": [],
+      "top1": null,
+      "hot@1": false,
+      "path@1": false,
+      "hot@3": false,
+      "path@3": false,
+      "hot@5": false,
+      "path@5": false
     },
     {
       "case": "WP7",
       "run": 2,
       "exit": 1,
-      "seconds": 4.0,
+      "seconds": 4.8,
       "truth": "StripTags",
       "origin": "seeded",
       "hotspots": [],
@@ -165,26 +424,24 @@
     {
       "case": "WP7",
       "run": 3,
-      "exit": 0,
-      "seconds": 3.7,
+      "exit": 1,
+      "seconds": 8.1,
       "truth": "StripTags",
       "origin": "seeded",
-      "hotspots": [
-        "goflrealworld/internal/utils.StripTags"
-      ],
-      "top1": "goflrealworld/internal/utils.StripTags",
-      "hot@1": true,
-      "path@1": true,
-      "hot@3": true,
-      "path@3": true,
-      "hot@5": true,
-      "path@5": true
+      "hotspots": [],
+      "top1": null,
+      "hot@1": false,
+      "path@1": false,
+      "hot@3": false,
+      "path@3": false,
+      "hot@5": false,
+      "path@5": false
     },
     {
       "case": "WP8",
       "run": 1,
       "exit": 0,
-      "seconds": 0.0,
+      "seconds": 0.1,
       "truth": "HashPassword",
       "origin": "seeded",
       "hotspots": [
@@ -203,7 +460,7 @@
       "case": "WP8",
       "run": 2,
       "exit": 0,
-      "seconds": 0.0,
+      "seconds": 0.1,
       "truth": "HashPassword",
       "origin": "seeded",
       "hotspots": [
@@ -222,7 +479,7 @@
       "case": "WP8",
       "run": 3,
       "exit": 0,
-      "seconds": 0.0,
+      "seconds": 0.1,
       "truth": "HashPassword",
       "origin": "seeded",
       "hotspots": [
@@ -248,7 +505,7 @@
       "path@3": true,
       "hot@5": false,
       "path@5": true,
-      "stability": 1.0,
+      "stability": 0.6666666666666666,
       "top1": "slices.Index[go.shape.[]string,go.shape.string]"
     },
     "WP2": {
@@ -263,17 +520,65 @@
       "stability": 1.0,
       "top1": "regexp/syntax.ranges.Less"
     },
-    "WP7": {
+    "WP3": {
       "runs": 3,
-      "ran": 2,
-      "hot@1": true,
+      "ran": 3,
+      "hot@1": false,
       "path@1": true,
-      "hot@3": true,
+      "hot@3": false,
       "path@3": true,
-      "hot@5": true,
+      "hot@5": false,
+      "path@5": true,
+      "stability": 0.3333333333333333,
+      "top1": "regexp/syntax.ranges.Less"
+    },
+    "WP4": {
+      "runs": 3,
+      "ran": 3,
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true,
+      "stability": 1.0,
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec"
+    },
+    "WP5": {
+      "runs": 3,
+      "ran": 3,
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
       "path@5": true,
       "stability": 0.6666666666666666,
-      "top1": "goflrealworld/internal/utils.StripTags"
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec"
+    },
+    "WP6": {
+      "runs": 3,
+      "ran": 3,
+      "hot@1": false,
+      "path@1": true,
+      "hot@3": false,
+      "path@3": true,
+      "hot@5": false,
+      "path@5": true,
+      "stability": 0.6666666666666666,
+      "top1": "modernc.org/sqlite/lib._sqlite3VdbeExec"
+    },
+    "WP7": {
+      "runs": 3,
+      "ran": 0,
+      "hot@1": false,
+      "path@1": false,
+      "hot@3": false,
+      "path@3": false,
+      "hot@5": false,
+      "path@5": false,
+      "stability": 1.0,
+      "top1": null
     },
     "WP8": {
       "runs": 3,
@@ -289,13 +594,13 @@
     }
   },
   "totals": {
-    "hot@1": 1,
-    "hot@3": 1,
-    "hot@5": 1,
-    "path@1": 4,
-    "path@3": 4,
-    "path@5": 4
+    "hot@1": 0,
+    "hot@3": 0,
+    "hot@5": 0,
+    "path@1": 7,
+    "path@3": 7,
+    "path@5": 7
   },
-  "cases": 4,
-  "markdown": "Answer key: bugs.json; a case is hit at k when at least 2 of 3 runs hit (\"hot\" = among the first k hotspots, \"path\" = on a critical path to them). Threshold (docs/THRESHOLDS.md, written before measuring): hotspot function Acc@5 >= 50%.\n\n| Case | Origin | Fault function | ran | hot@1 | hot@5 | path@5 | top-1 stability | most common top-1 |\n|---|---|---|---|---|---|---|---|---|\n| WP1 | seeded | `NormalizeTags` | 3/3 | no | no | yes | 100% | `slices.Index[go.shape.[]string,go.shape.string]` |\n| WP2 | upstream | `GenerateSlug` | 3/3 | no | no | yes | 100% | `regexp/syntax.ranges.Less` |\n| WP7 | seeded | `StripTags` | 2/3 | yes | yes | yes | 67% | `goflrealworld/internal/utils.StripTags` |\n| WP8 | seeded | `HashPassword` | 3/3 | no | no | yes | 100% | `golang.org/x/crypto/blowfish.encryptBlock` |\n\n| Measure | Acc@1 | Acc@3 | Acc@5 |\n|---|---|---|---|\n| hotspot function | 25% (1/4) | 25% (1/4) | 25% (1/4) |\n| function on a critical path | 100% (4/4) | 100% (4/4) | 100% (4/4) |\n\nThreshold hotspot function Acc@5 >= 50%: **not met** (1/4). WP2 and WP3 are upstream inefficiencies, the rest are seeded; with 4 cases one case is 25 points.\n"
+  "cases": 8,
+  "markdown": "Answer key: bugs.json; a case is hit at k when at least 2 of 3 runs hit (\"hot\" = among the first k hotspots, \"path\" = on a critical path to them). Threshold (docs/THRESHOLDS.md, written before measuring): hotspot function Acc@5 >= 50%.\n\n| Case | Origin | Fault function | ran | hot@1 | hot@5 | path@5 | top-1 stability | most common top-1 |\n|---|---|---|---|---|---|---|---|---|\n| WP1 | seeded | `NormalizeTags` | 3/3 | no | no | yes | 67% | `slices.Index[go.shape.[]string,go.shape.string]` |\n| WP2 | upstream | `GenerateSlug` | 3/3 | no | no | yes | 100% | `regexp/syntax.ranges.Less` |\n| WP3 | upstream | `ArticleService.GetArticles` | 3/3 | no | no | yes | 33% | `regexp/syntax.ranges.Less` |\n| WP4 | seeded | `UserRepository.GetByUsername` | 3/3 | no | no | yes | 100% | `modernc.org/sqlite/lib._sqlite3VdbeExec` |\n| WP5 | seeded | `TagRepository.GetPopularTags` | 3/3 | no | no | yes | 67% | `modernc.org/sqlite/lib._sqlite3VdbeExec` |\n| WP6 | seeded | `ArticleService.GetArticlesFeed` | 3/3 | no | no | yes | 67% | `modernc.org/sqlite/lib._sqlite3VdbeExec` |\n| WP7 | seeded | `StripTags` | 0/3 | no | no | no | 100% | `None` |\n| WP8 | seeded | `HashPassword` | 3/3 | no | no | yes | 100% | `golang.org/x/crypto/blowfish.encryptBlock` |\n\n| Measure | Acc@1 | Acc@3 | Acc@5 |\n|---|---|---|---|\n| hotspot function | 0% (0/8) | 0% (0/8) | 0% (0/8) |\n| function on a critical path | 88% (7/8) | 88% (7/8) | 88% (7/8) |\n\nThreshold hotspot function Acc@5 >= 50%: **not met** (0/8). WP2 and WP3 are upstream inefficiencies, the rest are seeded; with 8 cases one case is 12 points.\n"
 }

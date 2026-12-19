@@ -1,0 +1,11 @@
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/repository -bench BenchmarkGetPopularTags -sizes 100,5000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP5_1
+gofl: go go1.27.5, windows/amd64
+gofl: found BenchmarkGetPopularTags in goflrealworld/internal/repository; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   54 iterations, 22.57ms per op, 138 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   1 iterations, 1.08s per op, 184 samples
+gofl: warning: the raw and per-operation top-5 differ: only in raw: modernc.org/libc.Xmemset; only in perop: modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip
+status: ok (bench mode, 26.1s)
+wrote 5 hotspots to C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP5_1\hotspots.json and C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP5_1\diagnostics.json
