@@ -1,0 +1,11 @@
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/service -bench BenchmarkGetArticlesFeed -sizes 100,5000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP6_3
+gofl: go go1.27.5, windows/amd64
+gofl: found BenchmarkGetArticlesFeed in goflrealworld/internal/service; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   198 iterations, 5.99ms per op, 206 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   10 iterations, 122.83ms per op, 188 samples
+gofl: warning: the raw and per-operation top-5 differ: only in raw: database/sql.convertAssignRows, internal/stringslite.Index; only in perop: internal/sync.(*Mutex).Unlock, modernc.org/memory.(*Allocator).mmap
+status: ok (bench mode, 7.8s)
+wrote 5 hotspots to C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP6_3\hotspots.json and C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP6_3\diagnostics.json

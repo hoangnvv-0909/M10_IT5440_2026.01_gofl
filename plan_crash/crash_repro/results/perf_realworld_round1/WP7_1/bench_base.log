@@ -1,0 +1,9 @@
+$ GOFL_SIZE=1000 bench.test -test.run=^$ -test.bench=^BenchmarkStripTags$/^(?:.*[^0-9])?1000(?:[^0-9].*)?$ -test.benchtime=1s -test.count=1 -test.cpuprofile=/tmp/cr/results/perf_realworld/WP7_1/base.pprof -test.v
+goos: linux
+goarch: amd64
+pkg: goflrealworld/internal/utils
+cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+BenchmarkStripTags
+BenchmarkStripTags/n=1000
+BenchmarkStripTags/n=1000-2         	    9849	    129405 ns/op
+PASS

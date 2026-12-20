@@ -1,0 +1,11 @@
+$ /tmp/cr/gofl perf -dir /tmp/cr/testdata/goflrealworld -pkg ./internal/utils -bench BenchmarkGenerateSlug -sizes 100,5000 -out /tmp/cr/results/perf_realworld/WP2_3
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkGenerateSlug in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   169 iterations, 7.94ms per op, 217 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   4 iterations, 353.23ms per op, 346 samples
+gofl: warning: the raw and per-operation top-5 differ: only in raw: regexp/syntax.appendTable; only in perop: sort.insertionSort
+status: ok (bench mode, 5.8s)
+wrote 5 hotspots to /tmp/cr/results/perf_realworld/WP2_3/hotspots.json and /tmp/cr/results/perf_realworld/WP2_3/diagnostics.json

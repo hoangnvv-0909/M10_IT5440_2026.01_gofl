@@ -1,8 +1,8 @@
-$ go test ./internal/utils -run ^$ -bench ^BenchmarkHashPasswordDefaultCost$ -benchtime 3x -cpuprofile /tmp/cr/results/perf_realworld/WP8_1/base_input.pprof -o /tmp/cr/results/perf_realworld/WP8_1/utils.test
-goos: linux
+$ go test ./internal/utils -run ^$ -bench ^BenchmarkHashPasswordDefaultCost$ -benchtime 3x -cpuprofile C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP8_1\base_input.pprof -o C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP8_1\utils.test.exe
+goos: windows
 goarch: amd64
 pkg: goflrealworld/internal/utils
-cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
-BenchmarkHashPasswordDefaultCost-2   	       3	  58516385 ns/op
+cpu: AMD Ryzen 5 5600H with Radeon Graphics         
+BenchmarkHashPasswordDefaultCost-12    	       3	  98444433 ns/op
 PASS
-ok  	goflrealworld/internal/utils	0.242s
+ok  	goflrealworld/internal/utils	3.032s

@@ -1,0 +1,11 @@
+$ C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\gofl.exe perf -dir C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\testdata\goflrealworld -pkg ./internal/repository -bench BenchmarkGetByUsername -sizes 100,5000 -out C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP4_3
+gofl: go go1.27.5, windows/amd64
+gofl: found BenchmarkGetByUsername in goflrealworld/internal/repository; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   4653 iterations, 248.19µs per op, 150 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   1298 iterations, 1.07ms per op, 225 samples
+gofl: warning: the raw and per-operation top-5 differ: only in raw: internal/sync.(*Mutex).Unlock; only in perop: modernc.org/libc.(*TLS).Alloc
+status: ok (bench mode, 8.7s)
+wrote 5 hotspots to C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP4_3\hotspots.json and C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP4_3\diagnostics.json

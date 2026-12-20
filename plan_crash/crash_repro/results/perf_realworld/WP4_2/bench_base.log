@@ -1,0 +1,9 @@
+$ GOFL_SIZE=100 bench.test.exe -test.run=^$ -test.bench=^BenchmarkGetByUsername$/^(?:.*[^0-9])?100(?:[^0-9].*)?$ -test.benchtime=1s -test.count=1 -test.cpuprofile=C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP4_2\base.pprof -test.v
+goos: windows
+goarch: amd64
+pkg: goflrealworld/internal/repository
+cpu: AMD Ryzen 5 5600H with Radeon Graphics         
+BenchmarkGetByUsername
+BenchmarkGetByUsername/n=100
+BenchmarkGetByUsername/n=100-12         	    5719	    218616 ns/op
+PASS

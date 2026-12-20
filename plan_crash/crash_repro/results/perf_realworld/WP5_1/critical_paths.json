@@ -1,0 +1,1578 @@
+[
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+    "target_rank": 1,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e internal/seed/seed.go(seed.Fill.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).Exec) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.resultFromStatement) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverStmtExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*stmt).ExecContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec)",
+    "score": 0.030272693,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "seed.Fill.func1",
+        "file": "internal/seed/seed.go",
+        "line": 74
+      },
+      {
+        "name": "sql.(*Stmt).Exec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2673
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2653
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2659
+      },
+      {
+        "name": "sql.resultFromStatement",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2685
+      },
+      {
+        "name": "sql.ctxDriverStmtExec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 65
+      },
+      {
+        "name": "sqlite.(*stmt).ExecContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 73
+      },
+      {
+        "name": "sqlite.(*stmt).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 565
+      },
+      {
+        "name": "sqlite.(*stmt).exec.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 552
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 147610
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+    "target_rank": 1,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetPopularTags) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetArticleCountByTag) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRow) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRowContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).query) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverQuery) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*conn).QueryContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec)",
+    "score": 0.024154796,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "repository.(*TagRepository).GetPopularTags",
+        "file": "internal/repository/tag.go",
+        "line": 33
+      },
+      {
+        "name": "repository.(*TagRepository).GetArticleCountByTag",
+        "file": "internal/repository/tag.go",
+        "line": 191
+      },
+      {
+        "name": "sql.(*DB).QueryRow",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1861
+      },
+      {
+        "name": "sql.(*DB).QueryRowContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1847
+      },
+      {
+        "name": "sql.(*DB).QueryContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1746
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*DB).QueryContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1747
+      },
+      {
+        "name": "sql.(*DB).query",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1769
+      },
+      {
+        "name": "sql.(*DB).queryDC",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1786
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*DB).queryDC.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1791
+      },
+      {
+        "name": "sql.ctxDriverQuery",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 48
+      },
+      {
+        "name": "sqlite.(*conn).QueryContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 63
+      },
+      {
+        "name": "sqlite.(*conn).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1733
+      },
+      {
+        "name": "sqlite.(*stmt).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 702
+      },
+      {
+        "name": "sqlite.(*stmt).query.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 661
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 145650
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+    "target_rank": 1,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Tx).Exec) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Tx).ExecContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).execDC) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).execDC.func2) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*conn).ExecContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec)",
+    "score": 0.018150039,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "sql.(*Tx).Exec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2530
+      },
+      {
+        "name": "sql.(*Tx).ExecContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2521
+      },
+      {
+        "name": "sql.(*DB).execDC",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1713
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*DB).execDC.func2",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1718
+      },
+      {
+        "name": "sql.ctxDriverExec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 31
+      },
+      {
+        "name": "sqlite.(*conn).ExecContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 53
+      },
+      {
+        "name": "sqlite.(*conn).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1686
+      },
+      {
+        "name": "sqlite.(*stmt).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 565
+      },
+      {
+        "name": "sqlite.(*stmt).exec.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 552
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 149443
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+    "target_rank": 1,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Tx).Commit) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Tx).Commit.func1) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*tx).Commit) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*tx).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec)",
+    "score": -0.000033942,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "sql.(*Tx).Commit",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2317
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*Tx).Commit.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2318
+      },
+      {
+        "name": "sqlite.(*tx).Commit",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 741
+      },
+      {
+        "name": "sqlite.(*tx).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 762
+      },
+      {
+        "name": "lib.Xsqlite3_exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 186014
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 145568
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeExec",
+    "target_rank": 1,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.New) -\u003e internal/db/database.go(db.(*Database).MigrateDir) -\u003e internal/db/migrations.go(db.(*MigrationManager).RunMigrations) -\u003e internal/db/migrations.go(db.(*MigrationManager).ApplyMigration) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Tx).Commit) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Tx).Commit.func1) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*tx).Commit) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*tx).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec)",
+    "score": -0.000033942,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.New",
+        "file": "internal/testutil/testutil.go",
+        "line": 66
+      },
+      {
+        "name": "db.(*Database).MigrateDir",
+        "file": "internal/db/database.go",
+        "line": 67
+      },
+      {
+        "name": "db.(*MigrationManager).RunMigrations",
+        "file": "internal/db/migrations.go",
+        "line": 168
+      },
+      {
+        "name": "db.(*MigrationManager).ApplyMigration",
+        "file": "internal/db/migrations.go",
+        "line": 136
+      },
+      {
+        "name": "sql.(*Tx).Commit",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2317
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*Tx).Commit.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2318
+      },
+      {
+        "name": "sqlite.(*tx).Commit",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 741
+      },
+      {
+        "name": "sqlite.(*tx).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 762
+      },
+      {
+        "name": "lib.Xsqlite3_exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 186014
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 145568
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto",
+    "target_rank": 2,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e internal/seed/seed.go(seed.Fill.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).Exec) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.resultFromStatement) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverStmtExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*stmt).ExecContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3BtreeInsert) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3BtreeIndexMoveto)",
+    "score": 0.054518001,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "seed.Fill.func1",
+        "file": "internal/seed/seed.go",
+        "line": 74
+      },
+      {
+        "name": "sql.(*Stmt).Exec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2673
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2653
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2659
+      },
+      {
+        "name": "sql.resultFromStatement",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2685
+      },
+      {
+        "name": "sql.ctxDriverStmtExec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 65
+      },
+      {
+        "name": "sqlite.(*stmt).ExecContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 73
+      },
+      {
+        "name": "sqlite.(*stmt).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 565
+      },
+      {
+        "name": "sqlite.(*stmt).exec.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 552
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 147610
+      },
+      {
+        "name": "lib._sqlite3BtreeInsert",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 129859
+      },
+      {
+        "name": "lib._sqlite3BtreeIndexMoveto",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 126229
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto",
+    "target_rank": 2,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e internal/seed/seed.go(seed.Fill.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).Exec) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.resultFromStatement) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverStmtExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*stmt).ExecContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3BtreeIndexMoveto)",
+    "score": 0.030272693,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "seed.Fill.func1",
+        "file": "internal/seed/seed.go",
+        "line": 74
+      },
+      {
+        "name": "sql.(*Stmt).Exec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2673
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2653
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2659
+      },
+      {
+        "name": "sql.resultFromStatement",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2685
+      },
+      {
+        "name": "sql.ctxDriverStmtExec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 65
+      },
+      {
+        "name": "sqlite.(*stmt).ExecContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 73
+      },
+      {
+        "name": "sqlite.(*stmt).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 565
+      },
+      {
+        "name": "sqlite.(*stmt).exec.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 552
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 147610
+      },
+      {
+        "name": "lib._sqlite3BtreeIndexMoveto",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 126266
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3BtreeIndexMoveto",
+    "target_rank": 2,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetPopularTags) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetArticleCountByTag) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRow) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRowContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).query) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverQuery) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*conn).QueryContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3BtreeIndexMoveto)",
+    "score": 0.030216123,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "repository.(*TagRepository).GetPopularTags",
+        "file": "internal/repository/tag.go",
+        "line": 33
+      },
+      {
+        "name": "repository.(*TagRepository).GetArticleCountByTag",
+        "file": "internal/repository/tag.go",
+        "line": 191
+      },
+      {
+        "name": "sql.(*DB).QueryRow",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1861
+      },
+      {
+        "name": "sql.(*DB).QueryRowContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1847
+      },
+      {
+        "name": "sql.(*DB).QueryContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1746
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*DB).QueryContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1747
+      },
+      {
+        "name": "sql.(*DB).query",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1769
+      },
+      {
+        "name": "sql.(*DB).queryDC",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1786
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*DB).queryDC.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1791
+      },
+      {
+        "name": "sql.ctxDriverQuery",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 48
+      },
+      {
+        "name": "sqlite.(*conn).QueryContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 63
+      },
+      {
+        "name": "sqlite.(*conn).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1733
+      },
+      {
+        "name": "sqlite.(*stmt).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 702
+      },
+      {
+        "name": "sqlite.(*stmt).query.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 661
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 145650
+      },
+      {
+        "name": "lib._sqlite3BtreeIndexMoveto",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 126229
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3Insert",
+    "target_rank": 3,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e internal/seed/seed.go(seed.Fill.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).Exec) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.resultFromStatement) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverStmtExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*stmt).ExecContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).prepareV2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_prepare_v2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3LockAndPrepare) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Prepare) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3RunParser) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Parser) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._yy_reduce) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Insert)",
+    "score": 0.024245308,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "seed.Fill.func1",
+        "file": "internal/seed/seed.go",
+        "line": 74
+      },
+      {
+        "name": "sql.(*Stmt).Exec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2673
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2653
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2659
+      },
+      {
+        "name": "sql.resultFromStatement",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2685
+      },
+      {
+        "name": "sql.ctxDriverStmtExec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 65
+      },
+      {
+        "name": "sqlite.(*stmt).ExecContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 73
+      },
+      {
+        "name": "sqlite.(*stmt).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 565
+      },
+      {
+        "name": "sqlite.(*conn).prepareV2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1292
+      },
+      {
+        "name": "lib.Xsqlite3_prepare_v2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 192058
+      },
+      {
+        "name": "lib._sqlite3LockAndPrepare",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 191966
+      },
+      {
+        "name": "lib._sqlite3Prepare",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 191907
+      },
+      {
+        "name": "lib._sqlite3RunParser",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 234473
+      },
+      {
+        "name": "lib._sqlite3Parser",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 231850
+      },
+      {
+        "name": "lib._yy_reduce",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 230889
+      },
+      {
+        "name": "lib._sqlite3Insert",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 184039
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip",
+    "target_rank": 4,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e internal/seed/seed.go(seed.Fill.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).Exec) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.resultFromStatement) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverStmtExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*stmt).ExecContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3BtreeIndexMoveto) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._vdbeRecordCompareInt) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeRecordCompareWithSkip)",
+    "score": 0.042225637,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "seed.Fill.func1",
+        "file": "internal/seed/seed.go",
+        "line": 74
+      },
+      {
+        "name": "sql.(*Stmt).Exec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2673
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2653
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2659
+      },
+      {
+        "name": "sql.resultFromStatement",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2685
+      },
+      {
+        "name": "sql.ctxDriverStmtExec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 65
+      },
+      {
+        "name": "sqlite.(*stmt).ExecContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 73
+      },
+      {
+        "name": "sqlite.(*stmt).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 565
+      },
+      {
+        "name": "sqlite.(*stmt).exec.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 552
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 147610
+      },
+      {
+        "name": "lib._sqlite3BtreeIndexMoveto",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 126266
+      },
+      {
+        "name": "lib._vdbeRecordCompareInt",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 138589
+      },
+      {
+        "name": "lib._sqlite3VdbeRecordCompareWithSkip",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 138528
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip",
+    "target_rank": 4,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetPopularTags) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetArticleCountByTag) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRow) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRowContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).query) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverQuery) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*conn).QueryContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeRecordCompareWithSkip)",
+    "score": 0.030046413,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "repository.(*TagRepository).GetPopularTags",
+        "file": "internal/repository/tag.go",
+        "line": 33
+      },
+      {
+        "name": "repository.(*TagRepository).GetArticleCountByTag",
+        "file": "internal/repository/tag.go",
+        "line": 191
+      },
+      {
+        "name": "sql.(*DB).QueryRow",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1861
+      },
+      {
+        "name": "sql.(*DB).QueryRowContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1847
+      },
+      {
+        "name": "sql.(*DB).QueryContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1746
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*DB).QueryContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1747
+      },
+      {
+        "name": "sql.(*DB).query",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1769
+      },
+      {
+        "name": "sql.(*DB).queryDC",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1786
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*DB).queryDC.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1791
+      },
+      {
+        "name": "sql.ctxDriverQuery",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 48
+      },
+      {
+        "name": "sqlite.(*conn).QueryContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 63
+      },
+      {
+        "name": "sqlite.(*conn).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1733
+      },
+      {
+        "name": "sqlite.(*stmt).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 702
+      },
+      {
+        "name": "sqlite.(*stmt).query.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 661
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 145650
+      },
+      {
+        "name": "lib._sqlite3VdbeRecordCompareWithSkip",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 138529
+      }
+    ]
+  },
+  {
+    "target": "modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip",
+    "target_rank": 4,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetPopularTags) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetArticleCountByTag) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRow) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRowContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).query) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverQuery) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*conn).QueryContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Reprepare) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3LockAndPrepare) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Prepare) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3RunParser) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Parser) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._yy_reduce) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Select) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3WhereBegin) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._whereLoopAddAll) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._whereLoopAddBtree) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._whereLoopAddBtreeIndex) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._whereEqualScanEst) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._whereKeyStats) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeRecordCompare) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeRecordCompareWithSkip)",
+    "score": 0.023690922,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "repository.(*TagRepository).GetPopularTags",
+        "file": "internal/repository/tag.go",
+        "line": 33
+      },
+      {
+        "name": "repository.(*TagRepository).GetArticleCountByTag",
+        "file": "internal/repository/tag.go",
+        "line": 191
+      },
+      {
+        "name": "sql.(*DB).QueryRow",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1861
+      },
+      {
+        "name": "sql.(*DB).QueryRowContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1847
+      },
+      {
+        "name": "sql.(*DB).QueryContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1746
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*DB).QueryContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1747
+      },
+      {
+        "name": "sql.(*DB).query",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1769
+      },
+      {
+        "name": "sql.(*DB).queryDC",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1786
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*DB).queryDC.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1791
+      },
+      {
+        "name": "sql.ctxDriverQuery",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 48
+      },
+      {
+        "name": "sqlite.(*conn).QueryContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 63
+      },
+      {
+        "name": "sqlite.(*conn).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1733
+      },
+      {
+        "name": "sqlite.(*stmt).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 702
+      },
+      {
+        "name": "sqlite.(*stmt).query.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 661
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Reprepare",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 192017
+      },
+      {
+        "name": "lib._sqlite3LockAndPrepare",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 191966
+      },
+      {
+        "name": "lib._sqlite3Prepare",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 191907
+      },
+      {
+        "name": "lib._sqlite3RunParser",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 234473
+      },
+      {
+        "name": "lib._sqlite3Parser",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 231850
+      },
+      {
+        "name": "lib._yy_reduce",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 230465
+      },
+      {
+        "name": "lib._sqlite3Select",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 200701
+      },
+      {
+        "name": "lib._sqlite3WhereBegin",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 217751
+      },
+      {
+        "name": "lib._whereLoopAddAll",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 216141
+      },
+      {
+        "name": "lib._whereLoopAddBtree",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 215357
+      },
+      {
+        "name": "lib._whereLoopAddBtreeIndex",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 214538
+      },
+      {
+        "name": "lib._whereEqualScanEst",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 213558
+      },
+      {
+        "name": "lib._whereKeyStats",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 213126
+      },
+      {
+        "name": "lib._sqlite3VdbeRecordCompare",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 138564
+      },
+      {
+        "name": "lib._sqlite3VdbeRecordCompareWithSkip",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 138443
+      }
+    ]
+  },
+  {
+    "target": "internal/sync.(*Mutex).Unlock",
+    "target_rank": 5,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/testutil/testutil.go(testutil.(*Env).Fill) -\u003e internal/seed/seed.go(seed.Fill) -\u003e internal/seed/seed.go(seed.Fill.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).Exec) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*Stmt).ExecContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.resultFromStatement) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverStmtExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*stmt).ExecContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).exec.func2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3Step) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3VdbeExec) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3BtreeTableMoveto) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._moveToRoot) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._getAndInitPage) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3PagerGet) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._getPageNormal) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3PcacheFetch) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._pcache1Fetch) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._pcache1FetchWithMutex) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_mutex_leave) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go(lib.mutexLeave) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go(lib.(*mutex).leave) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/sync/mutex.go(sync.(*Mutex).Unlock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/internal/sync/mutex.go(sync.(*Mutex).Unlock)",
+    "score": 0.03633402,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "testutil.(*Env).Fill",
+        "file": "internal/testutil/testutil.go",
+        "line": 130
+      },
+      {
+        "name": "seed.Fill",
+        "file": "internal/seed/seed.go",
+        "line": 121
+      },
+      {
+        "name": "seed.Fill.func1",
+        "file": "internal/seed/seed.go",
+        "line": 74
+      },
+      {
+        "name": "sql.(*Stmt).Exec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2673
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2653
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*Stmt).ExecContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2659
+      },
+      {
+        "name": "sql.resultFromStatement",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 2685
+      },
+      {
+        "name": "sql.ctxDriverStmtExec",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 65
+      },
+      {
+        "name": "sqlite.(*stmt).ExecContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 73
+      },
+      {
+        "name": "sqlite.(*stmt).exec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 565
+      },
+      {
+        "name": "sqlite.(*stmt).exec.func2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 552
+      },
+      {
+        "name": "sqlite.(*conn).step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1027
+      },
+      {
+        "name": "lib.Xsqlite3_step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139974
+      },
+      {
+        "name": "lib._sqlite3Step",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 139911
+      },
+      {
+        "name": "lib._sqlite3VdbeExec",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 147610
+      },
+      {
+        "name": "lib._sqlite3BtreeTableMoveto",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 126071
+      },
+      {
+        "name": "lib._moveToRoot",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 125750
+      },
+      {
+        "name": "lib._getAndInitPage",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 122750
+      },
+      {
+        "name": "lib._sqlite3PagerGet",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 113644
+      },
+      {
+        "name": "lib._getPageNormal",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 113493
+      },
+      {
+        "name": "lib._sqlite3PcacheFetch",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 105801
+      },
+      {
+        "name": "lib._pcache1Fetch",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 107550
+      },
+      {
+        "name": "lib._pcache1FetchWithMutex",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 107541
+      },
+      {
+        "name": "lib.Xsqlite3_mutex_leave",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 35606
+      },
+      {
+        "name": "lib.mutexLeave",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go",
+        "line": 365
+      },
+      {
+        "name": "lib.(*mutex).leave",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go",
+        "line": 211
+      },
+      {
+        "name": "sync.(*Mutex).Unlock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/sync/mutex.go",
+        "line": 65
+      },
+      {
+        "name": "sync.(*Mutex).Unlock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/internal/sync/mutex.go",
+        "line": 194
+      }
+    ]
+  },
+  {
+    "target": "internal/sync.(*Mutex).Unlock",
+    "target_rank": 5,
+    "signature": "internal/repository/perf_test.go(repository_test.BenchmarkGetPopularTags.func1) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetPopularTags) -\u003e internal/repository/tag.go(repository.(*TagRepository).GetArticleCountByTag) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRow) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryRowContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).retry) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).QueryContext.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).query) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.withLock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go(sql.(*DB).queryDC.func1) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go(sql.ctxDriverQuery) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go(sqlite.(*conn).QueryContext) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*stmt).query) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go(sqlite.(*conn).prepareV2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_prepare_v2) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib._sqlite3LockAndPrepare) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go(lib.Xsqlite3_mutex_leave) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go(lib.mutexLeave) -\u003e C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go(lib.(*mutex).leave) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/sync/mutex.go(sync.(*Mutex).Unlock) -\u003e C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/internal/sync/mutex.go(sync.(*Mutex).Unlock)",
+    "score": 0.012066084,
+    "truncated": false,
+    "frames": [
+      {
+        "name": "repository_test.BenchmarkGetPopularTags.func1",
+        "file": "internal/repository/perf_test.go",
+        "line": 47
+      },
+      {
+        "name": "repository.(*TagRepository).GetPopularTags",
+        "file": "internal/repository/tag.go",
+        "line": 33
+      },
+      {
+        "name": "repository.(*TagRepository).GetArticleCountByTag",
+        "file": "internal/repository/tag.go",
+        "line": 191
+      },
+      {
+        "name": "sql.(*DB).QueryRow",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1861
+      },
+      {
+        "name": "sql.(*DB).QueryRowContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1847
+      },
+      {
+        "name": "sql.(*DB).QueryContext",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1746
+      },
+      {
+        "name": "sql.(*DB).retry",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1581
+      },
+      {
+        "name": "sql.(*DB).QueryContext.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1747
+      },
+      {
+        "name": "sql.(*DB).query",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1769
+      },
+      {
+        "name": "sql.(*DB).queryDC",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1786
+      },
+      {
+        "name": "sql.withLock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 3621
+      },
+      {
+        "name": "sql.(*DB).queryDC.func1",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/sql.go",
+        "line": 1791
+      },
+      {
+        "name": "sql.ctxDriverQuery",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/database/sql/ctxutil.go",
+        "line": 48
+      },
+      {
+        "name": "sqlite.(*conn).QueryContext",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite_go18.go",
+        "line": 63
+      },
+      {
+        "name": "sqlite.(*conn).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1733
+      },
+      {
+        "name": "sqlite.(*stmt).query",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 702
+      },
+      {
+        "name": "sqlite.(*conn).prepareV2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/sqlite.go",
+        "line": 1292
+      },
+      {
+        "name": "lib.Xsqlite3_prepare_v2",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 192058
+      },
+      {
+        "name": "lib._sqlite3LockAndPrepare",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 191966
+      },
+      {
+        "name": "lib.Xsqlite3_mutex_leave",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/sqlite_windows.go",
+        "line": 35606
+      },
+      {
+        "name": "lib.mutexLeave",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go",
+        "line": 365
+      },
+      {
+        "name": "lib.(*mutex).leave",
+        "file": "C:/Users/nthoa/go/pkg/mod/modernc.org/sqlite@v1.29.10/lib/mutex.go",
+        "line": 221
+      },
+      {
+        "name": "sync.(*Mutex).Unlock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/sync/mutex.go",
+        "line": 65
+      },
+      {
+        "name": "sync.(*Mutex).Unlock",
+        "file": "C:/Users/nthoa/AppData/Local/Temp/claude/s/115983782073/scratchpad/tools/go/src/internal/sync/mutex.go",
+        "line": 194
+      }
+    ]
+  }
+]

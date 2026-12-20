@@ -1,0 +1,11 @@
+$ /tmp/cr/gofl perf -dir /tmp/cr/testdata/goflrealworld -pkg ./internal/utils -bench BenchmarkNormalizeTags -sizes 100,5000 -out /tmp/cr/results/perf_realworld/WP1_1
+gofl: go go1.26.3, linux/amd64
+gofl: found BenchmarkNormalizeTags in goflrealworld/internal/utils; each size is a sub-benchmark
+gofl: compiling the test binary
+gofl: running size 100 (base, benchtime 1s)
+gofl:   84633 iterations, 14.61µs per op, 246 samples
+gofl: running size 5000 (scaled, benchtime 1s)
+gofl:   79 iterations, 15.94ms per op, 126 samples
+gofl: warning: the raw and per-operation top-5 differ: only in perop: slices.Index[go.shape.[]string,go.shape.string], memeqbody, internal/bytealg.MakeNoZero
+status: ok (bench mode, 4.5s)
+wrote 3 hotspots to /tmp/cr/results/perf_realworld/WP1_1/hotspots.json and /tmp/cr/results/perf_realworld/WP1_1/diagnostics.json

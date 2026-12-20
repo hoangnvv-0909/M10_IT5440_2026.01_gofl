@@ -1,9 +1,9 @@
-$ GOFL_SIZE=1000 bench.test -test.run=^$ -test.bench=^BenchmarkStripTags$/^(?:.*[^0-9])?1000(?:[^0-9].*)?$ -test.benchtime=1s -test.count=1 -test.cpuprofile=/tmp/cr/results/perf_realworld/WP7_1/base.pprof -test.v
-goos: linux
+$ GOFL_SIZE=1000 bench.test.exe -test.run=^$ -test.bench=^BenchmarkStripTags$/^(?:.*[^0-9])?1000(?:[^0-9].*)?$ -test.benchtime=1s -test.count=1 -test.cpuprofile=C:\Users\nthoa\OneDrive\Máy tính\Nguyên lý và kỹ thuật PTCT\M10_IT5440_2026.01_gofl\plan_crash\crash_repro\results\perf_realworld\WP7_1\base.pprof -test.v
+goos: windows
 goarch: amd64
 pkg: goflrealworld/internal/utils
-cpu: Intel(R) Xeon(R) Processor @ 2.30GHz
+cpu: AMD Ryzen 5 5600H with Radeon Graphics         
 BenchmarkStripTags
 BenchmarkStripTags/n=1000
-BenchmarkStripTags/n=1000-2         	    9849	    129405 ns/op
+BenchmarkStripTags/n=1000-12         	    7920	    243476 ns/op
 PASS
