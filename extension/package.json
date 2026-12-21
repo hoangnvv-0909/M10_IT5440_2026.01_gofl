@@ -1,14 +1,14 @@
 {
   "name": "gofl-vscode",
   "displayName": "gofl",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "gofl for VS Code: turn a crash log into a prompt for a repair Agent, mark the suspect files, and compare the Agent's fix.",
   "publisher": "gofl",
   "license": "UNLICENSED",
   "main": "./out/src/extension.js",
   "engines": { "vscode": "^1.90.0" },
   "categories": ["Debuggers", "Other"],
-  "activationEvents": ["onStartupFinished"],
+  "activationEvents": ["onStartupFinished", "onUri"],
   "scripts": {
     "compile": "tsc -p .",
     "watch": "tsc -w -p .",

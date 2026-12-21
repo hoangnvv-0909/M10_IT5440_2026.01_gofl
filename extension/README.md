@@ -35,11 +35,11 @@ Kiểm tra nhanh: `gofl crash -h` phải liệt kê `-agent-prompt`. Nếu khôn
 cd D:\NL&TKTT\extension
 npm install
 npm test                 # 41 test, không cần mở VS Code
-npm run package          # tạo gofl-vscode-0.3.0.vsix
-code --install-extension gofl-vscode-0.3.0.vsix
+npm run package          # tạo gofl-vscode-0.3.1.vsix
+code --install-extension gofl-vscode-0.3.1.vsix
 ```
 
-Trong thư mục này đã có sẵn `gofl-vscode-0.3.0.vsix`, nên có thể cài ngay bằng lệnh cuối. Cài xong, khởi động lại VS Code.
+Trong thư mục này đã có sẵn `gofl-vscode-0.3.1.vsix`, nên có thể cài ngay bằng lệnh cuối. Cài xong, khởi động lại VS Code.
 
 Muốn thử từ mã nguồn mà không cài: mở thư mục `extension` trong VS Code, bấm **F5**, cửa sổ mới (Extension Development Host) sẽ có extension.
 
@@ -107,6 +107,20 @@ Cài đặt `gofl.agentMode`, hoặc lệnh **gofl: Choose prompt mode (E0 or E1
 | `e0` | Chỉ thông tin crash, stack, lệnh tái hiện | Đối chứng trong thí nghiệm ở `plan_crash/KE_HOACH_BAI_C.md` |
 
 Ở E0, các file vẫn được tô màu cam, nhưng chú thích hiện "no (E0, facts only)" để bạn nhớ Agent không được gợi ý.
+
+**Đổi mode từ script (từ 0.3.1).** Khi script tự chạy `gofl crash` (như `crash_test_ps.md`), nó mở một link để extension đi theo lượt đó:
+
+```powershell
+$json = (gofl crash -dir . -agent-prompt -agent-mode $MODE -log crash.log -format json) -join "`n"   # -agent-prompt in ra stdout, không theo -o
+[IO.File]::WriteAllText("$RUN\prompt.json", $json)
+Start-Process "vscode://gofl.gofl-vscode/load?mode=$MODE&prompt=$([uri]::EscapeDataString("$RUN\prompt.json"))"
+```
+
+- `mode=e0|e1`: đặt `gofl.agentMode` (workspace) theo lệnh.
+- `prompt=<file>` (tuỳ chọn): nạp prompt JSON như khi extension tự sinh: ghi chú, cây, snapshot để so phần Agent sửa. Mode lấy theo file; nếu khác `mode=` thì báo cảnh báo.
+- Chỉ đổi mode: `vscode://gofl.gofl-vscode/mode?mode=e0`.
+
+Link đi tới cửa sổ VS Code đang hoạt động, nên để cửa sổ mở thư mục dự án (đường dẫn trong JSON tính từ đó). Lần đầu VS Code hỏi có cho extension mở link không: chọn cho phép và "không hỏi lại".
 
 ## 3. Cài đặt
 

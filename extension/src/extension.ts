@@ -25,6 +25,7 @@ import { perfAnalysis, pkgFromArgs } from './perfprompt';
 import { parseHotspots, parsePaths, PerfError, perfStatus, perfToReport } from './perf';
 import { execGofl, firstLine } from './runner';
 import { GoflTree } from './tree';
+import { GoflLink, LinkError, parseLink, settingOf } from './uri';
 
 const SNAP = 'gofl-snapshot';
 const KEY_SESSION = 'gofl.session';
@@ -472,15 +473,64 @@ export function activate(ctx: vscode.ExtensionContext): void {
     else if (pick?.id === 'perf') await profile();
   };
 
+  // Workspace setting when a folder is open (the usual case), else the user setting.
+  const setMode = async (m: 'e0' | 'e1') => {
+    const target = roots().length ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
+    if (cfg().get<string>('agentMode', 'e1') !== m) await cfg().update('agentMode', m, target);
+  };
+
   const mode = async () => {
     const pick = await vscode.window.showQuickPick(
       [
-        { label: 'E1', description: 'crash facts plus the top 3 files gofl suspects', value: 'e1' },
-        { label: 'E0', description: 'facts only, no ranking (the control)', value: 'e0' },
+        { label: 'E1', description: 'crash facts plus the top 3 files gofl suspects', value: 'e1' as const },
+        { label: 'E0', description: 'facts only, no ranking (the control)', value: 'e0' as const },
       ],
       { placeHolder: 'What should the Agent prompt contain?' },
     );
-    if (pick) await cfg().update('agentMode', pick.value, vscode.ConfigurationTarget.Workspace);
+    if (pick) await setMode(pick.value);
+  };
+
+  /**
+   * vscode://gofl.gofl-vscode/load?mode=e0&prompt=<file>: a script that ran gofl
+   * itself tells the extension the mode of the run and, optionally, the prompt it
+   * built (gofl crash -agent-prompt -format json), so the notes match that run.
+   */
+  const openLink = async (uri: vscode.Uri) => {
+    out.appendLine(`link: ${uri.toString(true)}`);
+    let link: GoflLink;
+    try {
+      link = parseLink(uri.path, uri.query);
+    } catch (e) {
+      await showError(e instanceof LinkError ? e.message : String(e));
+      return;
+    }
+    if (!link.prompt) {
+      await setMode(link.mode!);
+      vscode.window.setStatusBarMessage(`gofl: mode ${link.mode!.toUpperCase()}`, 4000);
+      return;
+    }
+    let prompt: AgentPrompt;
+    try {
+      prompt = parseAgentPrompt(fs.readFileSync(link.prompt, 'utf8'));
+    } catch (e) {
+      await showError(`cannot read ${link.prompt}: ${e instanceof ReportError ? e.message : (e as Error).message}`);
+      return;
+    }
+    // The prompt says what was built; a different mode in the link is a script error.
+    if (link.mode && link.mode !== settingOf(prompt.mode)) {
+      vscode.window.showWarningMessage(`gofl: the link says ${link.mode.toUpperCase()} but the prompt was built in ${prompt.mode}; using ${prompt.mode}.`);
+    }
+    await setMode(settingOf(prompt.mode));
+    await present(
+      {
+        command: 'crash',
+        mode: prompt.mode,
+        prompt: prompt.prompt,
+        files: prompt.files,
+        summary: `${prompt.events} crash event(s), ${prompt.files.length} suspect file(s), from ${path.basename(path.dirname(link.prompt))}`,
+      },
+      undefined,
+    );
   };
 
   // ---- wiring -------------------------------------------------------------
@@ -497,6 +547,7 @@ export function activate(ctx: vscode.ExtensionContext): void {
     notes,
     watcher,
     vscode.window.registerTreeDataProvider('goflResults', tree),
+    vscode.window.registerUriHandler({ handleUri: (u) => void openLink(u) }),
     vscode.workspace.registerTextDocumentContentProvider(SNAP, snapshots),
     watcher.onDidCreate(onLocalize),
     watcher.onDidChange(onLocalize),
