@@ -14,4 +14,4 @@ Mẫu biên bản 1 trang: [`../Survey/khao_sat_cong_ty_Z.md`](../Survey/khao_sa
 
 Văn bản có chữ ký **không commit vào repo công khai**: gửi riêng cho giảng viên, ở đây chỉ ghi "đã gửi ngày …, cho …".
 
-Nếu không kịp hạn: nhóm trưởng ghi rõ tình trạng, phần đã làm và minh chứng hiện có (pilot ở `../Pilot/`, dữ liệu ở `plan_crash/crash_repro/results/companyz/`).
+Nếu không kịp hạn: nhóm trưởng ghi rõ tình trạng, phần đã làm và minh chứng hiện có (pilot: dữ liệu ở `plan_crash/crash_repro/results/companyz/`).

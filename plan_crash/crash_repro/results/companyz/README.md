@@ -4,7 +4,7 @@ Trạng thái: dữ liệu chốt ngày 19/12/2026, khoảng 10:40 (+07). Kết 
 
 ## Thiết kế đã chạy
 
-- **Mã:** kho mã Go thật của công ty Z (bản viết lại nền tảng LMS từ Laravel/PHP sang Go). Báo cáo review gốc (có tên kho) nằm ở `Industrial_Evaluation/Pilot/bao-cao-ai-review-56-pr.md`; CSV này bỏ tên kho.
+- **Mã:** kho mã Go thật của công ty Z (bản viết lại nền tảng LMS từ Laravel/PHP sang Go). Báo cáo review gốc (có tên kho) không công bố; CSV này bỏ tên kho.
 - **Lỗi:** 28 lỗi cài sẵn (seed `VDCE<n>`, 15 crash + 13 perf), cài trong một commit `seeded bugs` trên nhánh tách từ `main`; danh sách và tầng độ khó gốc nằm trong `docs/SEEDED_BUGS.md` của kho công ty (không công bố). Đây là **lỗi cài sẵn vào mã thật**, không phải sự cố thật từ log.
 - **Chế độ:** mỗi lỗi chạy agent 1 lần ở mỗi chế độ, mỗi lần một nhánh `run/VDCE<n>-<e0|e1>` và một PR.
   - `e0`: agent nhận crash (hoặc benchmark chậm) và lệnh tái hiện.

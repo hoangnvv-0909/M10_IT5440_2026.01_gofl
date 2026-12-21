@@ -7,7 +7,7 @@ Công ty Z (tên ẩn theo phạm vi được phép công bố) đang viết l�
 | Thông tin doanh nghiệp / bộ phận phối hợp | mục này; báo cáo tiểu luận mục 1.1 | Đội LMS của công ty Z. [NHÓM ĐIỀN: tên bộ phận, người liên hệ trong phạm vi được phép công bố] |
 | `Survey/` | [`Survey/khao_sat_cong_ty_Z.md`](Survey/khao_sat_cong_ty_Z.md) | Đã có: bộ phỏng vấn bán cấu trúc 12 câu, bảng số liệu hiện trạng 3 tháng, phiếu Likert, giao thức pilot 7 bước, mẫu biên bản. **Chưa phỏng vấn ai, chưa có số liệu hiện trạng** |
 | `AS-IS/`, `TO-BE/` | [`../Report/Tai_lieu_bo_sung/tobe.png`](../Report/Tai_lieu_bo_sung/tobe.png) (nguồn [`tobe.dot`](../Report/Tai_lieu_bo_sung/tobe.dot)); báo cáo tiểu luận mục 5.4 | Một hình có cả AS-IS và TO-BE (điểm người quyết định, dữ liệu gửi ra ngoài). **AS-IS là phỏng đoán của nhóm, chưa được đội LMS xác nhận** |
-| `Pilot/` | [`Pilot/bao-cao-ai-review-56-pr.md`](Pilot/bao-cao-ai-review-56-pr.md); dữ liệu ẩn danh [`plan_crash/crash_repro/results/companyz/`](../plan_crash/crash_repro/results/companyz) | Đã chạy, **thăm dò**: 28 lỗi cài sẵn vào mã Go thật × e0/e1 × 1 lần = 56 PR, bot AI review duyệt |
+| Pilot | Báo cáo review gốc (có tên kho nội bộ) không công bố, gửi riêng giảng viên khi cần; dữ liệu ẩn danh [`plan_crash/crash_repro/results/companyz/`](../plan_crash/crash_repro/results/companyz) | Đã chạy, **thăm dò**: 28 lỗi cài sẵn vào mã Go thật × e0/e1 × 1 lần = 56 PR, bot AI review duyệt |
 | `Evaluation/` | [`results/companyz/summary.md`](../plan_crash/crash_repro/results/companyz/summary.md) (dựng bằng `python scripts/companyz.py`) | LGTM 19/28 (e0) so với 21/28 (e1), McNemar p = 0,62: không phân biệt được. Chưa có người duyệt, chưa có thời gian tới merge, chưa có Likert |
 | `Confirmation/` | [`Confirmation/README.md`](Confirmation/README.md) | **Chưa có** xác nhận của doanh nghiệp |
 
@@ -25,4 +25,4 @@ Kết luận về hiệu quả ứng dụng chỉ ở mức "thăm dò trên l�
 ## Bảo mật
 
 - Không đưa lên repo công khai: mã nguồn nội bộ, log chứa dữ liệu người dùng, danh sách lỗi cài sẵn `SEEDED_BUGS.md` của công ty, biên bản có chữ ký. Tài liệu cần bảo mật gửi riêng cho giảng viên.
-- ⚠️ [`Pilot/bao-cao-ai-review-56-pr.md`](Pilot/bao-cao-ai-review-56-pr.md) hiện **còn tên kho và máy chủ git nội bộ của công ty**. Nhóm cần xác nhận công ty cho phép công bố, nếu không thì bỏ tên kho/máy chủ (CSV trong `results/companyz/` đã bỏ) và xoá khỏi lịch sử git trước khi chia sẻ công khai.
+- Báo cáo review gốc của pilot có tên kho và máy chủ git nội bộ của công ty nên đã được xoá khỏi repo và khỏi lịch sử git (21/12/2026); bản công khai chỉ còn CSV ẩn danh trong `plan_crash/crash_repro/results/companyz/`.
