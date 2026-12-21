@@ -5,7 +5,7 @@ Báo cáo tiểu luận (tiếng Việt) và bản thảo bài báo (tiếng Anh
 ```
 Report/
 ├── Bao_cao_tieu_luan.docx      báo cáo tiểu luận, bản chỉnh sửa được
-├── Bao_cao_tieu_luan.pdf       xuất từ .docx bằng Word (18 trang, 21/12/2026)
+├── Bao_cao_tieu_luan.pdf       xuất từ .docx bằng Word (15 trang, 21/12/2026), bản nội dung chính thức
 ├── Paper/                      bài báo khoa học
 │   ├── Manuscript.pdf          bản PDF biên dịch từ LaTeX/
 │   ├── LaTeX/                  main.tex, references.bib, e0e1_paired.png: biên dịch độc lập (Overleaf)
@@ -18,8 +18,8 @@ Report/
 
 | Tài liệu | Tên | Trạng thái |
 |---|---|---|
-| Báo cáo tiểu luận | *gofl: định vị lỗi crash và lỗi hiệu năng cho chương trình Go* | Bản nháp, còn 5 chỗ tô vàng `[NHÓM ĐIỀN]` (họ tên, MSSV, giảng viên; số liệu hiện trạng; kết quả pilot). **Mục 5.3 RQ3 còn số cũ 1/4 (4 ca), chưa cập nhật kết quả 0/8 đủ 8 ca** |
-| Bài báo | *Does Crash Mining Still Help When the Agent Sees Everything?* | 6 trang (yêu cầu 10–12), còn 9 chỗ `\todo`; **mục RQ3 còn số cũ 1/4**. Chưa gửi arXiv (chờ giảng viên rà soát, thông báo mục 2) |
+| Báo cáo tiểu luận | *gofl: định vị lỗi crash và lỗi hiệu năng cho chương trình Go* | 15 trang, đã điền thành viên/MSSV và kết quả pilot (không còn `[NHÓM ĐIỀN]`). **Mục 5.3 RQ3 còn số cũ 1/4 (4 ca), chưa cập nhật kết quả 0/8 đủ 8 ca** |
+| Bài báo | *Does Crash Mining Still Help When the Agent Sees Everything?* | `main.tex` là bản port (tiếng Anh) từng mục của báo cáo chính thức (21/12/2026), giữ styling paper; `LaTeX.zip` đóng gói thư mục `LaTeX/` để tải lên Overleaf. `Manuscript.pdf` (12 trang) biên dịch từ `main.tex` ngày 21/12/2026. Còn 3 chỗ `\todo` (URL/DOI repo, giấy phép RealWorld, CRediT); RQ3 dùng số 1/4 như báo cáo. Chưa gửi arXiv (chờ giảng viên rà soát, thông báo mục 2) |
 
 ## Biên dịch
 
