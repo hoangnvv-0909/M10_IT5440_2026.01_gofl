@@ -34,7 +34,7 @@ Kiểm tra nhanh: `gofl crash -h` phải liệt kê `-agent-prompt`. Nếu khôn
 ```
 cd D:\NL&TKTT\extension
 npm install
-npm test                 # 41 test, không cần mở VS Code
+npm test                 # 50 test, không cần mở VS Code
 npm run package          # tạo gofl-vscode-0.3.1.vsix
 code --install-extension gofl-vscode-0.3.1.vsix
 ```

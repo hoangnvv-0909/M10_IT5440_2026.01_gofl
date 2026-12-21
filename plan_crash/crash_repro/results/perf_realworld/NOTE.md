@@ -1,7 +1,7 @@
 # Điều kiện của lần đo này (vòng 2, 19/12/2026)
 
 - Lệnh: `python scripts/perf_realworld.py -runs 3` (đủ 8 ca, không sửa giao thức của vòng 0, `../perf_realworld_round0/PROTOCOL.md`).
-- Máy: Windows 11 amd64, 12 luồng CPU (con số của `os.cpu_count()` trên máy này), Go 1.27.5 (bản zip chính thức, `GOTOOLCHAIN=local`) cho cả gofl và benchmark; module Go tải bình thường, có `modernc.org/sqlite`. Người chạy: trợ lý AI (Claude Code) trên máy của nhóm, theo yêu cầu của nhóm (xem `docs/KHAI_BAO_AI.md`).
+- Máy: Windows 11 amd64, 12 luồng CPU (con số của `os.cpu_count()` trên máy này), Go 1.27.5 (bản zip chính thức, `GOTOOLCHAIN=local`) cho cả gofl và benchmark; module Go tải bình thường, có `modernc.org/sqlite`. Người chạy: trợ lý AI (Claude Code) trên máy của nhóm, theo yêu cầu của nhóm (xem `AI_USAGE.md`).
 - Kết quả: hotspot func Acc@5 = **0/8**; pipeline 21/24 lần, 7/8 ca; WP7 lỗi `NO_POSITIVE_DELTA` cả 3/3 lần.
 - "Hàm cần sửa trên đường gọi" (path@5) = 7/8, **trùng tỷ lệ pipeline**: ở mọi lần chạy được, hàm cần sửa là khung thứ 2 của đường gọi, ngay sau hàm benchmark (`python scripts/perf_paths.py`). Chỉ số này không cho thêm thông tin trên benchmark hiện tại.
 - Thăm dò (sau khi xem số, `scripts/perf_paths.py`): "khung dự án gần lá nhất trên đường tới hotspot hạng 1" đúng 4/8 ca (WP1, WP2, WP4, WP8); sai ở WP3, WP6 (khung gần lá là hàm repository hoặc hàm con, chỗ sửa ở tầng service), WP5 (đường tới hotspot hạng 1 đi qua `seed.Fill`, phần dựng dữ liệu của benchmark) và WP7 (không chạy được).

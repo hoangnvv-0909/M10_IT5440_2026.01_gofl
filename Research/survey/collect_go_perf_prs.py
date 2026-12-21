@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Collect merged Go pull requests about performance from GitHub, with the exact
-query and date recorded, into survey/go_perf_prs.csv.
+query and date recorded, into Research/survey/go_perf_prs.csv.
 
     export GITHUB_TOKEN=<a personal token with public read access>
-    python survey/collect_go_perf_prs.py                 # default queries
-    python survey/collect_go_perf_prs.py -since 2022-01-01
+    python Research/survey/collect_go_perf_prs.py                 # default queries
+    python Research/survey/collect_go_perf_prs.py -since 2022-01-01
 
 Standard library only. The GitHub search API returns at most 1,000 results per
 query and allows about 30 requests a minute with a token; the script pages and
@@ -74,7 +74,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["url"])
         w.writeheader()
         w.writerows(rows)
-    print(f"wrote {len(rows)} PRs to {a.o}; fill 'pattern' (1-8, survey/patterns.md) and 'kept' (yes/no) by hand",
+    print(f"wrote {len(rows)} PRs to {a.o}; fill 'pattern' (1-8, Research/survey/patterns.md) and 'kept' (yes/no) by hand",
           file=sys.stderr)
 
 

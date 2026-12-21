@@ -11,7 +11,7 @@ not LGTM, findings Must fix / Nice to fix), not a human; see README.md.
 
 Every number in the RQ4 section of the report and the paper comes from this
 script. Paired tests are by seed (e0 vs e1 of the same bug). Exploratory: the
-pilot protocol (docs/khao_sat_cong_ty_Z.md) planned 3 runs per mode and blind
+pilot protocol (Industrial_Evaluation/Survey/khao_sat_cong_ty_Z.md) planned 3 runs per mode and blind
 human review; this pilot has 1 run per mode and bot review.
 """
 

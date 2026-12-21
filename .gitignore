@@ -1,18 +1,25 @@
-# Chỉ push: plan_crash, plan_efficency, extension, papers, references, docs, bao_cao, paper, survey, .github
+# Chỉ push các mục dưới đây (cấu trúc theo thông báo IT5440, mục 6)
 /*
 !/.gitignore
+!/.github/
+!/README.md
+!/CONTRIBUTIONS.md
+!/AI_USAGE.md
+!/REVIEW_RESPONSE.md
+!/INSTALL.md
+!/USAGE.md
+!/REPRODUCE.md
+!/Research/
+!/Code/
+!/Experiments/
+!/Industrial_Evaluation/
+!/Reference/
+!/Report/
+!/Presentation/
+# Mã nguồn giữ nguyên chỗ cũ (xem Code/README.md)
 !/plan_crash/
 !/plan_efficency/
 !/extension/
-!/papers/
-!/README.md
-!/references/
-!/docs/
-!/bao_cao/
-!/paper/
-!/.github/
-!/survey/
-!/NOP_BAI.md
 
 # Build output / dependencies / binaries
 node_modules/

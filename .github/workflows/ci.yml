@@ -49,3 +49,11 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
+  docs:
+    # The paper compiles on its own (Overleaf), so Report/Paper/LaTeX keeps a copy of
+    # Reference/references.bib. Keep the two identical.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: references.bib copies are identical
+        run: cmp Reference/references.bib Report/Paper/LaTeX/references.bib

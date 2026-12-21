@@ -1,4 +1,6 @@
-# Phân công và đóng góp (CRediT), nhóm M10
+# CONTRIBUTIONS: phân công và đóng góp (CRediT), nhóm M10
+
+Mỗi thành viên phải nắm vững, giải thích được và chịu trách nhiệm về phần việc của mình, kể cả phần làm với sự hỗ trợ của AI ([`AI_USAGE.md`](AI_USAGE.md)). Đường dẫn mã trong bảng tính từ `plan_crash/crash_repro/` nếu không ghi khác.
 
 Chốt ngày 14/12/2026 (đóng DECISIONS #7). Vai trò TVn trong `plan_crash/crash_repro/START_HERE.md` ứng với người như bảng dưới. Mỗi thành viên đọc lại dòng của mình và sửa nếu chưa đúng với việc đã làm trước khi nộp.
 
@@ -21,7 +23,7 @@ Theo `plan_efficency/gofl-run/BAO_CAO_VA_HUONG_DAN_GOFL.md`, mục 1.
 | **Đức Anh** | Bước paths: đường gọi từ điểm vào tới hotspot (`paper`, `stack`) | `internal/diffprof/paths.go`, `pathtypes.go` | Software |
 | **Hiếu** | Bước report: `report.md`, `report.json`, băm tên | `internal/perfreport` | Software, Writing – review & editing |
 
-Tái hiện EffiHolmes bản Python trên 5 ca của RepoEffi-Bench và khảo sát 8 mẫu lỗi (`survey/`): Team E. [Team E ghi rõ ai làm phần nào.]
+Tái hiện EffiHolmes bản Python trên 5 ca của RepoEffi-Bench và khảo sát 8 mẫu lỗi (`Research/survey/`): Team E. [Team E ghi rõ ai làm phần nào.]
 
 ## Việc chung
 
@@ -29,4 +31,30 @@ Tái hiện EffiHolmes bản Python trên 5 ca của RepoEffi-Bench và khảo s
 - Đọc tay 54 bản vá (`results/patch_review.csv`): hai người đọc độc lập, đề xuất Giang (R1) và một thành viên Team E (R2), vì không ai trong hai người này chạy E0/E1.
 - Pilot tại công ty Z: thành viên đang làm ở công ty Z.
 
-Sử dụng AI: xem `docs/KHAI_BAO_AI.md`.
+Sử dụng AI: xem `AI_USAGE.md`.
+
+## Minh chứng commit
+
+Lịch sử đầy đủ: `git log --format='%h %ad %an %s' --date=short`. Tài khoản GitHub ứng với thành viên:
+
+| Thành viên | Tài khoản git | Commit/PR tiêu biểu |
+|---|---|---|
+| Giang | [NHÓM ĐIỀN] | [NHÓM ĐIỀN] |
+| Thế Hoàng | [NHÓM ĐIỀN] | PR #4 `fix-danh-gia`, PR #5 `sua-theo-danh-gia-lan-2` (hợp nhất module, CI, script bảng số) [NHÓM xác nhận] |
+| Việt Hoàng | [NHÓM ĐIỀN] | [NHÓM ĐIỀN] |
+| Hưng, Long, Đức Anh, Hiếu | [NHÓM ĐIỀN] | [NHÓM ĐIỀN] |
+
+Commit có tác giả `M10 (with Claude)` hoặc `Augment Agent` là commit do trợ lý AI soạn theo yêu cầu của nhóm; người yêu cầu và đọc lại ghi trong `AI_USAGE.md`.
+
+## Sản phẩm bàn giao và người chịu trách nhiệm
+
+| Sản phẩm | Vị trí | Người chịu trách nhiệm |
+|---|---|---|
+| Báo cáo tiểu luận | `Report/Bao_cao_tieu_luan.docx`, `.pdf` | Cả nhóm; Thế Hoàng ghép |
+| Bài báo | `Report/Paper/` | Cả nhóm; Thế Hoàng ghép |
+| Công cụ `gofl` V1.0 | `plan_crash/crash_repro/`, `extension/` (bản đồ: `Code/README.md`) | Theo bảng gói ở trên |
+| Gói tái lập | `REPRODUCE.md`, `Experiments/` | Thế Hoàng (Team C), [NHÓM ĐIỀN] (Team E) |
+| Hồ sơ doanh nghiệp | `Industrial_Evaluation/` | Thành viên làm ở công ty Z [NHÓM ĐIỀN tên] |
+| Slide | `Presentation/` | [NHÓM ĐIỀN] |
+| Tái cấu trúc repo theo thông báo IT5440 (21/12/2026) | `INSTALL.md`, `USAGE.md`, `REPRODUCE.md`, `REVIEW_RESPONSE.md`, `Research/Research_Blueprint.md`, README các thư mục | Trợ lý AI soạn theo yêu cầu của [NHÓM ĐIỀN: người yêu cầu]; [NHÓM ĐIỀN: người đọc lại] |
+

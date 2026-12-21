@@ -30,7 +30,7 @@ purpose; see `testdata/goflsample/README.md` and run them one at a time with the
    your week-by-week items in section 4. Note the **gates** G1-G4.
 2. `docs/CONTRACT.md`: the types and flags everyone shares.
 3. `docs/THRESHOLDS.md`: how we decide go / no-go at the end.
-4. The paper(s) in `../papers/` named in the plan's "Đọc trước" column for you.
+4. The paper(s) in `../../Reference/Literature_Review/papers/` named in the plan's "Đọc trước" column for you.
 5. `docs/DECISIONS.md`: items that are still open.
 
 ## 3. Where you work: by paper

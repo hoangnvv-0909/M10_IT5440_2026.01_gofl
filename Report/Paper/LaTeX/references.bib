@@ -1,0 +1,138 @@
+% Tài liệu tham khảo của nhóm M10 (gofl). Mỗi mục đã được đối chiếu thông tin xuất bản
+% (tác giả, tên, nơi đăng, năm, trang) với Crossref ngày 14/12/2026. Trừ ba bài trong
+% Reference/Literature_Review/papers/, nhóm CHƯA đọc toàn văn các bài này: người phụ trách mỗi mảng đọc trước khi
+% trích một con số hay một nhận định cụ thể của bài.
+
+% ---------- Hai bài gốc và bài thứ ba trong Reference/Literature_Review/papers/ ----------
+@misc{medeiros2026crash,
+  author = {Medeiros, Marcos and Kulesza, Uir{\'a} and Treude, Christoph and Lucena, Daniel and Gomes, Rafael and Coelho, Roberta and Adachi, Eiji and Bonif{\'a}cio, Rodrigo},
+  title = {Integrating Crash Report Mining and {LLMs} for Bug Localization and Repair: An Industrial Report},
+  year = {2026}, eprint = {2609.04483}, archivePrefix = {arXiv}, primaryClass = {cs.SE}
+}
+@misc{yang2026effiholmes,
+  author = {Yang, Haowen and Peng, Yun and Ding, Zishuo},
+  title = {{EffiHolmes}: Differential Profiling-Guided Repository Level Time Inefficiency Fix Localization},
+  year = {2026}, eprint = {2608.03558}, archivePrefix = {arXiv}, primaryClass = {cs.SE}
+}
+@misc{yang2026semloc,
+  author = {Yang, Zhaorui and Zhu, HaiChao and Zhang, Qian and Gupta, Rajiv and Kundu, Ashish},
+  title = {{SemLoc}: Structured Grounding of Free-Form {LLM} Reasoning for Fault Localization},
+  year = {2026}, eprint = {2603.29109}, archivePrefix = {arXiv}, primaryClass = {cs.SE}
+}
+
+% ---------- Crash mining: định vị và gom nhóm từ stack trace ----------
+@inproceedings{wu2014crashlocator,
+  author = {Wu, Rongxin and Zhang, Hongyu and Cheung, Shing-Chi and Kim, Sunghun},
+  title = {{CrashLocator}: Locating Crashing Faults Based on Crash Stacks},
+  booktitle = {Proceedings of the 2014 International Symposium on Software Testing and Analysis (ISSTA)},
+  pages = {204--214}, year = {2014}, doi = {10.1145/2610384.2610386}
+}
+@inproceedings{dang2012rebucket,
+  author = {Dang, Yingnong and Wu, Rongxin and Zhang, Hongyu and Zhang, Dongmei and Nobel, Peter},
+  title = {{ReBucket}: A Method for Clustering Duplicate Crash Reports Based on Call Stack Similarity},
+  booktitle = {Proceedings of the 34th International Conference on Software Engineering (ICSE)},
+  pages = {1084--1093}, year = {2012}, doi = {10.1109/ICSE.2012.6227111}
+}
+@inproceedings{campbell2016unreasonable,
+  author = {Campbell, Joshua Charles and Santos, Eddie Antonio and Hindle, Abram},
+  title = {The Unreasonable Effectiveness of Traditional Information Retrieval in Crash Report Deduplication},
+  booktitle = {Proceedings of the 13th International Conference on Mining Software Repositories (MSR)},
+  pages = {269--280}, year = {2016}, doi = {10.1145/2901739.2901766}
+}
+
+% ---------- Định vị và sửa lỗi bằng LLM và agent ----------
+@inproceedings{kang2024autofl,
+  author = {Kang, Sungmin and An, Gabin and Yoo, Shin},
+  title = {A Quantitative and Qualitative Evaluation of {LLM}-Based Explainable Fault Localization},
+  booktitle = {Proceedings of the ACM on Software Engineering, Volume 1 (FSE)},
+  pages = {1424--1446}, year = {2024}, doi = {10.1145/3660771}
+}
+@misc{xia2024agentless,
+  author = {Xia, Chunqiu Steven and Deng, Yinlin and Dunn, Soren and Zhang, Lingming},
+  title = {Agentless: Demystifying {LLM}-based Software Engineering Agents},
+  year = {2024}, eprint = {2407.01489}, archivePrefix = {arXiv}, primaryClass = {cs.SE}
+}
+@inproceedings{zhang2024autocoderover,
+  author = {Zhang, Yuntong and Ruan, Haifeng and Fan, Zhiyu and Roychoudhury, Abhik},
+  title = {{AutoCodeRover}: Autonomous Program Improvement},
+  booktitle = {Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
+  pages = {1592--1604}, year = {2024}, doi = {10.1145/3650212.3680384}
+}
+@inproceedings{jimenez2024swebench,
+  author = {Jimenez, Carlos E. and Yang, John and Wettig, Alexander and Yao, Shunyu and Pei, Kexin and Press, Ofir and Narasimhan, Karthik},
+  title = {{SWE}-bench: Can Language Models Resolve Real-World {GitHub} Issues?},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year = {2024}
+}
+
+% ---------- Lỗi trong Go ----------
+@inproceedings{tu2019gobugs,
+  author = {Tu, Tengfei and Liu, Xiaoyu and Song, Linhai and Zhang, Yiying},
+  title = {Understanding Real-World Concurrency Bugs in {Go}},
+  booktitle = {Proceedings of the 24th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  pages = {865--878}, year = {2019}, doi = {10.1145/3297858.3304069}
+}
+@inproceedings{yuan2021gobench,
+  author = {Yuan, Ting and Li, Guangwei and Lu, Jie and Liu, Chen and Li, Lian and Xue, Jingling},
+  title = {{GoBench}: A Benchmark Suite of Real-World {Go} Concurrency Bugs},
+  booktitle = {2021 IEEE/ACM International Symposium on Code Generation and Optimization (CGO)},
+  pages = {187--199}, year = {2021}, doi = {10.1109/CGO51591.2021.9370317}
+}
+
+% ---------- Lỗi hiệu năng và profiling ----------
+@inproceedings{jin2012perfbugs,
+  author = {Jin, Guoliang and Song, Linhai and Shi, Xiaoming and Scherpelz, Joel and Lu, Shan},
+  title = {Understanding and Detecting Real-World Performance Bugs},
+  booktitle = {Proceedings of the 33rd ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+  pages = {77--88}, year = {2012}, doi = {10.1145/2254064.2254075}
+}
+@inproceedings{song2014statistical,
+  author = {Song, Linhai and Lu, Shan},
+  title = {Statistical Debugging for Real-World Performance Problems},
+  booktitle = {Proceedings of the 2014 ACM International Conference on Object Oriented Programming Systems Languages \& Applications (OOPSLA)},
+  pages = {561--578}, year = {2014}, doi = {10.1145/2660193.2660234}
+}
+@misc{uber2025perfinsights,
+  author = {Hang, Ryan and Whang, Sung and Wang, Joseph},
+  title = {{PerfInsights}: Detecting Performance Optimization Opportunities in {Go} Code using Generative {AI}},
+  howpublished = {Uber Engineering Blog, \url{https://www.uber.com/blog/perfinsights/}},
+  year = {2025}, note = {Industry blog post, not peer reviewed}
+}
+
+% ---------- Người dùng và triển khai trong doanh nghiệp ----------
+@inproceedings{kochhar2016expectations,
+  author = {Kochhar, Pavneet Singh and Xia, Xin and Lo, David and Li, Shanping},
+  title = {Practitioners' Expectations on Automated Fault Localization},
+  booktitle = {Proceedings of the 25th International Symposium on Software Testing and Analysis (ISSTA)},
+  pages = {165--176}, year = {2016}, doi = {10.1145/2931037.2931051}
+}
+@inproceedings{marginean2019sapfix,
+  author = {Marginean, Alexandru and Bader, Johannes and Chandra, Satish and Harman, Mark and Jia, Yue and Mao, Ke and Mols, Alexander and Scott, Andrew},
+  title = {{SapFix}: Automated End-to-End Repair at Scale},
+  booktitle = {Proceedings of the 41st International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)},
+  pages = {269--278}, year = {2019}, doi = {10.1109/ICSE-SEIP.2019.00039}
+}
+@article{bader2019getafix,
+  author = {Bader, Johannes and Scott, Andrew and Pradel, Michael and Chandra, Satish},
+  title = {Getafix: Learning to Fix Bugs Automatically},
+  journal = {Proceedings of the ACM on Programming Languages}, volume = {3}, number = {OOPSLA},
+  pages = {159:1--159:27}, year = {2019}, doi = {10.1145/3360585}
+}
+
+% ---------- Phương pháp nghiên cứu ----------
+@article{runeson2009casestudy,
+  author = {Runeson, Per and H{\"o}st, Martin},
+  title = {Guidelines for Conducting and Reporting Case Study Research in Software Engineering},
+  journal = {Empirical Software Engineering}, volume = {14}, number = {2}, pages = {131--164},
+  year = {2009}, doi = {10.1007/s10664-008-9102-8}
+}
+@article{hevner2004design,
+  author = {Hevner, Alan R. and March, Salvatore T. and Park, Jinsoo and Ram, Sudha},
+  title = {Design Science in Information Systems Research},
+  journal = {MIS Quarterly}, volume = {28}, number = {1}, pages = {75--105}, year = {2004}
+}
+@book{wohlin2012experimentation,
+  author = {Wohlin, Claes and Runeson, Per and H{\"o}st, Martin and Ohlsson, Magnus C. and Regnell, Bj{\"o}rn and Wessl{\'e}n, Anders},
+  title = {Experimentation in Software Engineering},
+  publisher = {Springer}, year = {2012}, doi = {10.1007/978-3-642-29044-2}
+}

@@ -1,4 +1,4 @@
-// Build BaoCao_TieuLuan_M10_gofl.docx (Vietnamese course report).
+// Build ../Bao_cao_tieu_luan.docx (Vietnamese course report).
 const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell,
@@ -118,13 +118,13 @@ C.push(H1("2. Công trình liên quan"));
 C.push(H2("2.1 Cách tìm tài liệu"));
 C.push(P("Bộ từ khóa chia theo năm mảng: crash (crash report mining, crash deduplication, stack trace clustering), định vị (fault localization, LLM-based fault localization), sửa lỗi (automated program repair, LLM agent, SWE-bench), hiệu năng (performance bug, differential profiling, pprof) và bối cảnh (Go, Golang, panic, industrial case study). Chuỗi truy vấn chính:"));
 C.push(P("`(\"crash report\" OR \"stack trace\" OR \"performance bug\" OR inefficien*) AND (\"fault localization\" OR \"bug localization\" OR \"program repair\") AND (LLM OR \"large language model\" OR agent)`"));
-C.push(P("cộng thêm `AND (Go OR Golang)` cho truy vấn về Go và một truy vấn riêng về triển khai công nghiệp. Nhật ký tìm theo cơ sở dữ liệu, ngày và số kết quả nằm trong `docs/related_work.md`. [[NHÓM ĐIỀN: chạy truy vấn trên Scopus, IEEE Xplore, ACM DL, arXiv; ghi ngày, số kết quả, số bài giữ lại sau đọc tóm tắt và toàn văn]]. Tiêu chí chọn: bài định vị hoặc sửa lỗi crash/hiệu năng, hoặc dùng LLM/agent cho việc đó, có đánh giá thực nghiệm. Danh mục 21 mục trong `docs/refs.bib` đã được đối chiếu với Crossref (tên, tác giả, năm, trang, không bài nào bị rút)."));
+C.push(P("cộng thêm `AND (Go OR Golang)` cho truy vấn về Go và một truy vấn riêng về triển khai công nghiệp. Nhật ký tìm theo cơ sở dữ liệu, ngày và số kết quả nằm trong `Reference/Literature_Review/related_work.md`. [[NHÓM ĐIỀN: chạy truy vấn trên Scopus, IEEE Xplore, ACM DL, arXiv; ghi ngày, số kết quả, số bài giữ lại sau đọc tóm tắt và toàn văn]]. Tiêu chí chọn: bài định vị hoặc sửa lỗi crash/hiệu năng, hoặc dùng LLM/agent cho việc đó, có đánh giá thực nghiệm. Danh mục 21 mục trong `Reference/references.bib` đã được đối chiếu với Crossref (tên, tác giả, năm, trang, không bài nào bị rút)."));
 C.push(H2("2.2 Bốn mảng"));
-C.push(P("Lưu ý: ngoài ba bài trong thư mục `references/`, mô tả dưới đây dựa trên tóm tắt; nhóm chưa đọc toàn văn. [[NHÓM: đọc toàn văn trước khi nộp]]", { run: { italics: true } }));
+C.push(P("Lưu ý: ngoài ba bài trong thư mục `Reference/Literature_Review/papers/`, mô tả dưới đây dựa trên tóm tắt; nhóm chưa đọc toàn văn. [[NHÓM: đọc toàn văn trước khi nộp]]", { run: { italics: true } }));
 C.push(P("**Khai phá crash report.** CrashLocator (Wu và cộng sự, ISSTA 2014) xếp hạng hàm nghi ngờ từ stack trace theo khoảng cách tới crash point, tần suất và độ đặc trưng; đây là nguồn của IAD, IBF và FF. ReBucket (Dang và cộng sự, ICSE 2012) và Campbell và cộng sự (MSR 2016) gom nhóm crash trùng lặp theo độ giống call stack. Bài C ghép các bước này với LLM. *Khoảng trống:* chưa có công cụ cho panic của Go → RQ1."));
 C.push(P("**Định vị và sửa lỗi bằng LLM và agent.** AutoFL (Kang và cộng sự, FSE 2024) để LLM tự duyệt mã và giải thích vị trí lỗi; Agentless (Xia và cộng sự, 2024) và AutoCodeRover (Zhang và cộng sự, ISSTA 2024) định vị rồi sửa ở cấp kho mã; SWE-bench (Jimenez và cộng sự, ICLR 2024) là bộ đánh giá chuẩn. *Khoảng trống:* chưa rõ crash mining còn giúp gì khi agent đã thấy toàn bộ mã → RQ2."));
 C.push(P("**Lỗi hiệu năng và profiling.** Jin và cộng sự (PLDI 2012) phân loại lỗi hiệu năng thực tế; Song và Lu (OOPSLA 2014) dùng statistical debugging cho lỗi hiệu năng. EffiHolmes dùng trace vi sai, đường gọi và LLM. PerfInsights của Uber (blog kỹ thuật, 2025) lọc hàm nóng từ CPU profile, bỏ hàm của thư viện mã nguồn mở và runtime, rồi cho LLM tìm mẫu chống hiệu năng trong Go. *Khoảng trống:* chưa có bản profiling vi sai công khai cho Go trên pprof → RQ3."));
-C.push(P("**Lỗi trong Go và triển khai trong doanh nghiệp.** Tu và cộng sự (ASPLOS 2019) và GoBench (Yuan và cộng sự, CGO 2021) là nguồn lỗi Go thật cho lớp đánh giá tiếp theo. Kochhar và cộng sự (ISSTA 2016) khảo sát kỳ vọng của người làm phần mềm với công cụ định vị lỗi; SapFix (Marginean và cộng sự, ICSE-SEIP 2019) và Getafix (Bader và cộng sự, OOPSLA 2019) là hai hệ thống sửa lỗi tự động chạy tại Meta, có người duyệt trước khi merge; Runeson và Höst (EMSE 2009) hướng dẫn case study công nghiệp. *Khoảng trống:* thiếu số liệu triển khai cho một đội Go nhỏ → RQ4. Bài SemLoc (Yang và cộng sự, 2026) trong `references/` không được tái hiện; nhóm giữ làm hướng cho lỗi không có stack trace."));
+C.push(P("**Lỗi trong Go và triển khai trong doanh nghiệp.** Tu và cộng sự (ASPLOS 2019) và GoBench (Yuan và cộng sự, CGO 2021) là nguồn lỗi Go thật cho lớp đánh giá tiếp theo. Kochhar và cộng sự (ISSTA 2016) khảo sát kỳ vọng của người làm phần mềm với công cụ định vị lỗi; SapFix (Marginean và cộng sự, ICSE-SEIP 2019) và Getafix (Bader và cộng sự, OOPSLA 2019) là hai hệ thống sửa lỗi tự động chạy tại Meta, có người duyệt trước khi merge; Runeson và Höst (EMSE 2009) hướng dẫn case study công nghiệp. *Khoảng trống:* thiếu số liệu triển khai cho một đội Go nhỏ → RQ4. Bài SemLoc (Yang và cộng sự, 2026) trong `Reference/Literature_Review/papers/` không được tái hiện; nhóm giữ làm hướng cho lỗi không có stack trace."));
 
 // 3. Methodology
 C.push(H1("3. Phương pháp luận nghiên cứu"));
@@ -232,7 +232,7 @@ C.push(H2("5.4 RQ4 — Áp dụng tại công ty Z"));
 C.push(P("**Hiện có: 3 ví dụ thăm dò** (slide Week2): mỗi chế độ chạy một lần, không ghi model, thời gian thực gồm cả thời gian người duyệt lệnh, không có prompt, log hay diff lưu lại. Tổng chi phí 3 ví dụ: E0 0,3856 USD, E1 0,3175 USD. Ba lần chạy đơn lẻ không phân biệt được hiệu ứng với nhiễu: trong thí nghiệm có kiểm soát, chi phí của cùng một ca và chế độ dao động gần 0,03 USD giữa 3 lần chạy (W9 E0: 0,096–0,125 USD; W1 E0: 0,096–0,123 USD). Vì vậy nhóm **không** rút kết luận \"E1 rẻ hơn\" từ ba ví dụ này."));
 C.push(IMG("tobe.png", 3.6, 3.6 * 1502 / 1140));
 C.push(CAP("Hình 2. Quy trình xử lý panic hiện nay (AS-IS, cần xác nhận với đội LMS) và quy trình đề xuất với gofl (TO-BE). Ô vàng là điểm có người quyết định."));
-C.push(P("**Kế hoạch pilot** (chi tiết ở Phụ lục C và `docs/khao_sat_cong_ty_Z.md`): 2–3 tuần, thu mọi panic trong log và chạy `gofl crash -log` hằng ngày; mỗi nhóm crash chạy cả E0 và E1 trên hai bản sao repo, mỗi chế độ 3 lần, cùng model; dev review mù chế độ; lưu dữ liệu thô đã ẩn danh; 3–5 endpoint chậm cho `gofl perf` với đo trước/sau; biên bản xác nhận của trưởng nhóm kỹ thuật."));
+C.push(P("**Kế hoạch pilot** (chi tiết ở Phụ lục C và `Industrial_Evaluation/Survey/khao_sat_cong_ty_Z.md`): 2–3 tuần, thu mọi panic trong log và chạy `gofl crash -log` hằng ngày; mỗi nhóm crash chạy cả E0 và E1 trên hai bản sao repo, mỗi chế độ 3 lần, cùng model; dev review mù chế độ; lưu dữ liệu thô đã ẩn danh; 3–5 endpoint chậm cho `gofl perf` với đo trước/sau; biên bản xác nhận của trưởng nhóm kỹ thuật."));
 C.push(P("[[NHÓM ĐIỀN sau pilot: bảng số liệu; ý kiến dev; trả lời RQ4. Nếu không được chạy trên mã thật: ghi rõ \"đánh giá trên benchmark, mô phỏng quy trình của công ty Z\"]]"));
 
 // 6. Discussion and threats
@@ -264,9 +264,9 @@ C.push(table([
   ["Đức Anh (Team E)", "Software", "Bước paths (đường gọi)"],
   ["Hiếu (Team E)", "Software", "Bước report"],
 ], [2200, 2600, 4226]));
-C.push(CAP("Chốt ngày 14/12/2026 (DECISIONS #7); chi tiết theo gói mã trong `docs/PHAN_CONG.md`."));
+C.push(CAP("Chốt ngày 14/12/2026 (DECISIONS #7); chi tiết theo gói mã trong `CONTRIBUTIONS.md`."));
 C.push(H1("Phụ lục B. Khảo sát hiện trạng và phiếu sau pilot"));
-C.push(P("Bộ câu hỏi phỏng vấn bán cấu trúc 12 câu (vai trò; crash hiện nay; lỗi chậm; agent và niềm tin; dữ liệu và bảo mật), bảng số liệu hiện trạng 3 tháng và phiếu Likert 5 mức sau pilot nằm trong `docs/khao_sat_cong_ty_Z.md`."));
+C.push(P("Bộ câu hỏi phỏng vấn bán cấu trúc 12 câu (vai trò; crash hiện nay; lỗi chậm; agent và niềm tin; dữ liệu và bảo mật), bảng số liệu hiện trạng 3 tháng và phiếu Likert 5 mức sau pilot nằm trong `Industrial_Evaluation/Survey/khao_sat_cong_ty_Z.md`."));
 C.push(H1("Phụ lục C. Giao thức pilot"));
 C.push(N("Phạm vi: panic trong log staging/production của đội LMS, có đồng ý của trưởng nhóm kỹ thuật.", "numbers2"));
 C.push(N("Thu: `gofl crash -log` hằng ngày; lưu báo cáo nhóm crash.", "numbers2"));
@@ -274,7 +274,7 @@ C.push(N("Giao: mỗi nhóm chạy cả E0 và E1 trên hai bản sao repo, mỗ
 C.push(N("Review mù chế độ; dev ghi thời gian duyệt, trạng thái merge, phiếu Likert.", "numbers2"));
 C.push(N("Lỗi chậm: 3–5 endpoint p95 cao, benchmark theo mẫu, `gofl perf` 3 lần, đo ns/op trước/sau ở hai kích thước.", "numbers2"));
 C.push(N("Ẩn danh: `-hash-names` cho báo cáo perf; bỏ đường dẫn, nội dung panic có dữ liệu người dùng; chỉ công bố số tổng hợp.", "numbers2"));
-C.push(N("Biên bản xác nhận 1 trang (mẫu trong `docs/khao_sat_cong_ty_Z.md`).", "numbers2"));
+C.push(N("Biên bản xác nhận 1 trang (mẫu trong `Industrial_Evaluation/Survey/khao_sat_cong_ty_Z.md`).", "numbers2"));
 C.push(H1("Phụ lục D. Tái lập"));
 C.push(P("`cd plan_crash/crash_repro && go vet ./... && go test ./...` (Go 1.26)."));
 C.push(P("`go build -o gofl ./cmd/gofl && go build -o goflbench ./cmd/goflbench`"));
@@ -338,4 +338,4 @@ const doc = new Document({
     children: C,
   }],
 });
-Packer.toBuffer(doc).then(b => { fs.writeFileSync("BaoCao_TieuLuan_M10_gofl.docx", b); console.log("ok", b.length); });
+Packer.toBuffer(doc).then(b => { fs.writeFileSync("../Bao_cao_tieu_luan.docx", b); console.log("ok", b.length); });

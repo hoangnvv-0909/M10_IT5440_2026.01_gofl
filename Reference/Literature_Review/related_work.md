@@ -35,7 +35,7 @@ Tiêu chí chọn: (a) bài định vị hoặc sửa lỗi crash/hiệu năng, 
 
 ## 2. Bốn mảng và khoảng trống
 
-> Lưu ý: ngoài ba bài trong `references/`, các mô tả dưới đây dựa trên tóm tắt và hiểu biết chung, **chưa đọc toàn văn**. Trước khi nộp, người phụ trách mỗi mảng đọc bài và sửa câu nếu cần, nhất là câu về Kochhar và cộng sự.
+> Lưu ý: ngoài ba bài trong `Reference/Literature_Review/papers/`, các mô tả dưới đây dựa trên tóm tắt và hiểu biết chung, **chưa đọc toàn văn**. Trước khi nộp, người phụ trách mỗi mảng đọc bài và sửa câu nếu cần, nhất là câu về Kochhar và cộng sự.
 
 **Khai phá crash report.** CrashLocator (Wu và cộng sự, ISSTA 2014) xếp hạng hàm nghi ngờ từ stack trace bằng các nhân tố khoảng cách tới crash point, tần suất và độ đặc trưng của tệp; đây là nguồn của IAD, IBF và FF trong `gofl crash`. ReBucket (Dang và cộng sự, ICSE 2012) và Campbell và cộng sự (MSR 2016) gom nhóm crash trùng lặp theo độ giống của call stack. Bài C (Medeiros và cộng sự, 2026) ghép gom nhóm, xếp hạng và LLM trên 38 lỗi của hai hệ thống Java doanh nghiệp. *Khoảng trống:* chưa có công cụ tương đương cho panic của Go, nơi stack trace có cấu trúc riêng (goroutine, `created by`, `[recovered]`) → **RQ1**.
 
@@ -47,7 +47,7 @@ Tiêu chí chọn: (a) bài định vị hoặc sửa lỗi crash/hiệu năng, 
 
 **Triển khai trong doanh nghiệp.** Kochhar và cộng sự (ISSTA 2016) khảo sát kỳ vọng của người làm phần mềm với công cụ định vị lỗi (phần lớn chỉ chấp nhận khi đúng chỗ trong vài kết quả đầu). SapFix (Marginean và cộng sự, ICSE-SEIP 2019) và Getafix (Bader và cộng sự, OOPSLA 2019) là hai hệ thống sửa lỗi tự động chạy thật tại Meta, với người duyệt bản vá trước khi merge. Runeson và Höst (EMSE 2009) hướng dẫn thiết kế và báo cáo case study công nghiệp. *Khoảng trống:* thiếu số liệu về chi phí, thời gian và mức chấp nhận khi đưa định vị lỗi + agent vào quy trình xử lý sự cố của một đội Go nhỏ → **RQ4**.
 
-**SemLoc (Yang và cộng sự, 2026)** có trong `references/`: định vị lỗi ngữ nghĩa bằng cách buộc suy luận của LLM vào ràng buộc kiểm tra được lúc chạy. Bài này không được tái hiện; nhóm giữ nó làm công trình liên quan cho hướng "lỗi không có stack trace" (thảo luận, hướng phát triển).
+**SemLoc (Yang và cộng sự, 2026)** có trong `Reference/Literature_Review/papers/`: định vị lỗi ngữ nghĩa bằng cách buộc suy luận của LLM vào ràng buộc kiểm tra được lúc chạy. Bài này không được tái hiện; nhóm giữ nó làm công trình liên quan cho hướng "lỗi không có stack trace" (thảo luận, hướng phát triển).
 
 ## 3. Đề tài khác gì so với công trình gần nhất
 
