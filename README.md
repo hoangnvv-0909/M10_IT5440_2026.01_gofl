@@ -8,7 +8,7 @@
 | C — crash report mining + LLM | `gofl crash` | Giang, Thế Hoàng, Việt Hoàng |
 | E — EffiHolmes, profiling vi sai | `gofl perf` | Hưng, Long, Đức Anh, Hiếu |
 
-Họ tên đầy đủ, MSSV: [NHÓM ĐIỀN]. Nhóm trưởng: [NHÓM ĐIỀN]. Phân công chi tiết: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md). Khai báo AI: [`AI_USAGE.md`](AI_USAGE.md).
+Họ tên đầy đủ, MSSV: Team E: Lê Đình Hiếu (20261089M), Vũ Minh Long (20261264M), Lê Phúc Hưng (20261095M), Quách Đức Anh (20261092M); Team C: [NHÓM ĐIỀN]. Nhóm trưởng: [NHÓM ĐIỀN]. Phân công chi tiết: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md). Khai báo AI: [`AI_USAGE.md`](AI_USAGE.md).
 
 ## Bài toán thực tế và đơn vị phối hợp
 
