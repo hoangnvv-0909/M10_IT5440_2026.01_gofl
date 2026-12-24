@@ -34,6 +34,9 @@ plan_crash/crash_repro/bin/
 plan_efficency/gofl-run/bin/
 plan_efficency/gofl-run/bin-local/
 
+# Bản scan từng trang; bản gộp là Xac_nhan_cong_ty.pdf
+Industrial_Evaluation/Confirmation/*Microsoft Lens.pdf
+
 # Go test binaries
 *.test
 

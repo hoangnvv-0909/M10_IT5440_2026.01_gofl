@@ -50,10 +50,11 @@ Commit có tác giả `M10 (with Claude)` hoặc `Augment Agent` là commit do t
 
 | Sản phẩm | Vị trí | Người chịu trách nhiệm |
 |---|---|---|
-| Báo cáo tiểu luận | `Report/Bao_cao_tieu_luan.docx`, `.pdf` | Cả nhóm; Thế Hoàng ghép |
+| Báo cáo tiểu luận | `Report/Bao_cao_tieu_luan.tex`, `.pdf` | Cả nhóm; Thế Hoàng ghép |
 | Bài báo | `Report/Paper/` | Cả nhóm; Thế Hoàng ghép |
 | Công cụ `gofl` V1.0 | `plan_crash/crash_repro/`, `extension/` (bản đồ: `Code/README.md`) | Theo bảng gói ở trên |
 | Gói tái lập | `REPRODUCE.md`, `Experiments/` | Thế Hoàng (Team C), [NHÓM ĐIỀN] (Team E) |
+| Thực nghiệm tại công ty Z (28 lỗi, 56 lần chạy agent) | `plan_crash/crash_repro/results/companyz/` | Việt Hoàng (nhóm trưởng) |
 | Hồ sơ doanh nghiệp | `Industrial_Evaluation/` | Thành viên làm ở công ty Z [NHÓM ĐIỀN tên] |
 | Slide | `Presentation/` | [NHÓM ĐIỀN] |
 | Tái cấu trúc repo theo thông báo IT5440 (21/12/2026) | `INSTALL.md`, `USAGE.md`, `REPRODUCE.md`, `REVIEW_RESPONSE.md`, `Research/Research_Blueprint.md`, README các thư mục | Trợ lý AI soạn theo yêu cầu của [NHÓM ĐIỀN: người yêu cầu]; [NHÓM ĐIỀN: người đọc lại] |
