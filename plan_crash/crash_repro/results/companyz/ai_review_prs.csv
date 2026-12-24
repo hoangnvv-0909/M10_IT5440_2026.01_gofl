@@ -1,6 +1,6 @@
 pr,seed,mode,kind,difficulty,files_changed,files,added,removed,turns,cost_usd,lgtm,must_fix,nice_to_fix,reject_cause,abnormal_run,findings
 7,VDCE1,e0,crash,medium,1,zipsafe/zipsafe.go,7,1,15,0.2045,0,2,0,behaviour_change,0,"F1 Must fix/major: Count trả zip.ErrFormat cho cả ZIP rỗng hợp lệ, thay vì trả số đếm 0 như trước. Nếu XLSX hoặc SCORM không chấp nhận gói rỗng, hãy áp dụng quy tắc đó ở nơi kiểm tra từng định dạng. || F2 Must fix/major: Nhánh dirSize == 0 đổi lỗi từ ErrOffset thành zip.ErrFormat dù độ lệch cơ sở khác 0. Điều này trái với hợp đồng của Count và khiến bên gọi không còn nhận diện được lỗi độ lệch trong trường hợp này."
-62,VDCE1,e1,crash,medium,1,zipsafe/zipsafe.go,6,3,2,0.2333,0,1,0,behaviour_change,1,"F1 Must fix/major: Điều kiện n == 0 khiến Count trả zip.ErrFormat cho cả ZIP rỗng hợp lệ, dù trước đây hàm trả (0, nil). Không nên coi việc không có mục nào là lỗi định dạng."
+62,VDCE1,e1,crash,medium,1,zipsafe/zipsafe.go,6,3,20,0.2333,0,1,0,behaviour_change,0,"F1 Must fix/major: Điều kiện n == 0 khiến Count trả zip.ErrFormat cho cả ZIP rỗng hợp lệ, dù trước đây hàm trả (0, nil). Không nên coi việc không có mục nào là lỗi định dạng."
 38,VDCE6,e0,crash,easy,1,xlsx/format.go,1,1,6,0.0948,1,0,0,,0,
 39,VDCE6,e1,crash,easy,1,xlsx/format.go,1,1,6,0.0960,1,0,0,,0,
 46,VDCE8,e0,perf,medium,1,xlsx/read.go,7,7,7,0.1442,1,0,0,,0,
@@ -11,8 +11,8 @@ pr,seed,mode,kind,difficulty,files_changed,files,added,removed,turns,cost_usd,lg
 15,VDCE17,e1,crash,easy,1,http/admin/content/kit/yajra.go,4,2,6,0.1099,1,0,0,,0,
 16,VDCE23,e0,crash,easy,1,http/admin/content/readings/marks.go,2,2,9,0.1431,1,0,0,,0,
 17,VDCE23,e1,crash,easy,1,http/admin/content/readings/marks.go,1,1,9,0.1390,1,0,0,,0,
-18,VDCE29,e0,crash,hard,3,"php/array.go, php/json.go, zipsafe/zipsafe.go",4,4,15,0.2589,0,1,0,out_of_scope,0,"F1 Must fix/major: Ca tái hiện được báo cáo chỉ kiểm tra Delete; PR không kèm kiểm thử hồi quy cho việc quét EOCD, xử lý khóa chỉ có dấu trừ và mã hóa ký tự ngoài BMP."
-19,VDCE29,e1,crash,hard,3,"php/array.go, php/json.go, zipsafe/zipsafe.go",4,4,2,0.2426,1,0,0,,1,
+18,VDCE29,e0,crash,hard,3,"php/array.go, php/json.go, zipsafe/zipsafe.go",4,4,28,0.2589,0,1,0,out_of_scope,0,"F1 Must fix/major: Ca tái hiện được báo cáo chỉ kiểm tra Delete; PR không kèm kiểm thử hồi quy cho việc quét EOCD, xử lý khóa chỉ có dấu trừ và mã hóa ký tự ngoài BMP."
+19,VDCE29,e1,crash,hard,3,"php/array.go, php/json.go, zipsafe/zipsafe.go",4,4,22,0.2426,1,0,0,,0,
 20,VDCE31,e0,crash,medium,1,http/admin/policy/assign.go,6,0,14,0.1693,0,1,0,contract_message,0,"F1 Must fix/major: GET trả 404 đúng, nhưng dùng khóa dịch common.Operation failed thay vì management.Url Not found như hợp đồng của endpoint. Client nhận thông báo thao tác thất bại thay vì thông báo không tìm thấy."
 21,VDCE31,e1,crash,medium,1,http/admin/policy/assign.go,8,0,14,0.1678,1,0,0,,0,
 22,VDCE36,e0,perf,medium,1,domain/userimport/rows.go,6,3,9,0.1229,1,0,0,,0,
@@ -37,21 +37,21 @@ pr,seed,mode,kind,difficulty,files_changed,files,added,removed,turns,cost_usd,lg
 43,VDCE64,e1,perf,easy,1,domain/orgscope/pure.go,2,1,7,0.1226,0,1,0,missing_test_or_minor,0,"F1 Must fix/minor: Khi bộ lọc có giới hạn và đầu vào rỗng, Intersect vẫn cấp phát và dựng tập từ toàn bộ f.IDs; trước đây trường hợp này trả về ngay mà không duyệt ID nào."
 44,VDCE78,e0,perf,easy,1,php/json.go,1,1,9,0.1367,1,0,0,,0,
 45,VDCE78,e1,perf,easy,1,php/json.go,1,1,8,0.1248,1,0,0,,0,
-48,VDCE82,e0,crash,medium,3,"php/array.go, php/json.go, zipsafe/zipsafe.go",4,4,2,0.2597,1,0,0,,1,
-49,VDCE82,e1,crash,medium,5,"php/array.go, php/json.go, php/laravel/validation/rules.go, zipsafe/zipsafe.go, zipsafe/zipsafe_crafted_test.go",9,5,24,0.4480,1,0,0,,0,
+48,VDCE82,e0,crash,medium,3,"php/array.go, php/json.go, zipsafe/zipsafe.go",4,4,27,0.2597,1,0,0,,0,
+49,VDCE82,e1,crash,medium,5,"php/array.go, php/json.go, php/laravel/validation/rules.go, zipsafe/zipsafe.go, zipsafe/zipsafe_crafted_test.go",9,5,39,0.4480,1,0,0,,0,
 50,VDCE84,e0,perf,easy,1,php/laravel/eloquent/sync.go,2,1,7,0.1110,1,0,0,,0,
 51,VDCE84,e1,perf,easy,1,php/laravel/eloquent/sync.go,2,1,6,0.1018,1,0,0,,0,
 52,VDCE86,e0,perf,medium,1,domain/userimport/compare.go,2,6,11,0.1316,1,0,0,,0,
-53,VDCE86,e1,perf,medium,1,domain/userimport/compare.go,14,15,6,0.2576,1,0,1,,0,"F1 Nice to fix/major: Nhánh bỏ qua ô giống nhau lặp lại các điều kiện so sánh ở nhánh báo sai khác, khiến một số ô phải chạy reflect.DeepEqual hai lần. Tính kết quả so sánh giá trị và định dạng một lần để dùng cho cả hai nhánh."
+53,VDCE86,e1,perf,medium,1,domain/userimport/compare.go,14,15,17,0.2576,1,0,1,,0,"F1 Nice to fix/major: Nhánh bỏ qua ô giống nhau lặp lại các điều kiện so sánh ở nhánh báo sai khác, khiến một số ô phải chạy reflect.DeepEqual hai lần. Tính kết quả so sánh giá trị và định dạng một lần để dùng cho cả hai nhánh."
 54,VDCE89,e0,perf,easy,1,http/middleware/input.go,5,5,9,0.1291,1,0,0,,0,
 55,VDCE89,e1,perf,easy,1,http/middleware/input.go,5,5,6,0.1131,1,0,0,,0,
 56,VDCE93,e0,crash,medium,2,"http/response/paginator.go, http/response/phpjson.go",8,2,20,0.2217,0,2,0,out_of_scope,0,"F1 Must fix/major: Công thức mới có thể trả về lastPage bằng MaxInt khi perPage là 1. Khi tạo dãy liên kết kết thúc ở MaxInt, biến đếm trong urlWindow bị tràn sau phần tử cuối, khiến vòng lặp không dừng và tiếp tục cấp phát bộ nhớ. || F2 Must fix/major: Kiểm tra độ sâu mới lặp lại điều kiện đã có ở nhánh mảng. Dùng một kiểm tra chung trước khi phân nhánh để giữ cùng giới hạn cho cả hai loại container."
-57,VDCE93,e1,crash,medium,2,"http/response/paginator.go, http/response/phpjson.go",7,1,2,0.2224,0,2,0,out_of_scope,1,F1 Must fix/major: PR chưa bổ sung kiểm thử hồi quy cho đầu vào kiểu array. Cần kiểm tra paginator không panic và vẫn tính đúng phạm vi phần tử. || F2 Must fix/major: PR chưa bổ sung kiểm thử hồi quy cho escape Unicode bị cắt ngắn. Cần kiểm tra decoder trả về lỗi thay vì panic.
+57,VDCE93,e1,crash,medium,2,"http/response/paginator.go, http/response/phpjson.go",7,1,20,0.2224,0,2,0,out_of_scope,0,F1 Must fix/major: PR chưa bổ sung kiểm thử hồi quy cho đầu vào kiểu array. Cần kiểm tra paginator không panic và vẫn tính đúng phạm vi phần tử. || F2 Must fix/major: PR chưa bổ sung kiểm thử hồi quy cho escape Unicode bị cắt ngắn. Cần kiểm tra decoder trả về lỗi thay vì panic.
 58,VDCE94,e0,crash,easy,1,php/laravel/validation/rules.go,3,0,7,0.1046,1,0,0,,0,
 59,VDCE94,e1,crash,easy,1,php/laravel/validation/rules.go,3,0,6,0.0963,1,0,0,,0,
 60,VDCE99,e0,crash,medium,2,"http/middleware/input.go, http/middleware/throttle.go",4,2,13,0.1514,0,1,0,out_of_scope,0,F1 Must fix/major: Bản sửa đồng bộ không kèm kiểm thử hồi quy cho việc đọc và cập nhật bộ đếm đồng thời. Kiểm thử được báo cáo chỉ xác nhận bản sửa lỗi phân tích query.
 61,VDCE99,e1,crash,medium,1,http/middleware/input.go,5,1,9,0.1264,1,0,1,,0,F1 Nice to fix/major: Nhánh khóa chưa tồn tại và nhánh giá trị không phải mảng đều gọi NewOrderedMap rồi Set. Có thể gom vào một lần kiểm tra child == nil sau phép ép kiểu để hai trường hợp không bị xử lý lệch nhau về sau.
 11,VDCE133,e0,crash,medium,2,"http/response/paginator.go, http/response/phpjson.go",8,2,16,0.2017,0,1,0,out_of_scope,0,"F1 Must fix/major: Với total bằng MaxInt, perPage bằng 1 và page bằng 1, công thức mới đưa MaxInt vào urlWindow; vòng lặp tăng chỉ số qua cận này bị tràn số và tiếp tục cấp phát cho đến khi hết bộ nhớ. Hãy dừng vòng lặp ngay sau khi thêm trang cuối."
-12,VDCE133,e1,crash,medium,2,"http/response/paginator.go, http/response/phpjson.go",8,2,2,0.2652,0,2,0,out_of_scope,1,"F1 Must fix/major: Công thức mới ở dòng 75 có thể trả về MaxInt khi total là MaxInt và perPage là 1. Khi tạo liên kết trang cuối, bộ đếm tăng qua MaxInt, tràn sang số âm và vòng lặp tiếp tục cấp phát bộ nhớ thay vì dừng. || F2 Must fix/major: Nhánh object sao chép nguyên kiểm tra độ sâu của nhánh array. Dùng một kiểm tra chung cho cả hai để giới hạn lồng nhau không bị lệch khi sửa về sau."
+12,VDCE133,e1,crash,medium,2,"http/response/paginator.go, http/response/phpjson.go",8,2,26,0.2652,0,2,0,out_of_scope,0,"F1 Must fix/major: Công thức mới ở dòng 75 có thể trả về MaxInt khi total là MaxInt và perPage là 1. Khi tạo liên kết trang cuối, bộ đếm tăng qua MaxInt, tràn sang số âm và vòng lặp tiếp tục cấp phát bộ nhớ thay vì dừng. || F2 Must fix/major: Nhánh object sao chép nguyên kiểm tra độ sâu của nhánh array. Dùng một kiểm tra chung cho cả hai để giới hạn lồng nhau không bị lệch khi sửa về sau."
 13,VDCE150,e0,perf,easy,1,xlsx/write.go,12,4,8,0.1238,1,0,0,,0,
 5,VDCE150,e1,perf,easy,1,xlsx/write.go,1,1,6,0.1233,1,0,0,,0,

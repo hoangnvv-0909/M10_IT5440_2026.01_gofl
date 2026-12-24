@@ -9,8 +9,8 @@ reproduction command; e1 = e0 plus gofl's output (top 3 files of gofl crash,
 or the gofl perf report). The reviewer is an AI review bot (verdict LGTM or
 not LGTM, findings Must fix / Nice to fix), not a human; see README.md.
 
-Every number in the RQ4 section of the report and the paper comes from this
-script. Paired tests are by seed (e0 vs e1 of the same bug). Exploratory: the
+The LGTM, cost and turn numbers of RQ4 come from this script; API time and
+steps before the first edit come from session logs that are not published. Paired tests are by seed (e0 vs e1 of the same bug). Exploratory: the
 pilot protocol (Industrial_Evaluation/Survey/khao_sat_cong_ty_Z.md) planned 3 runs per mode and blind
 human review; this pilot has 1 run per mode and bot review.
 """
@@ -103,7 +103,7 @@ def main():
     w("| Nhóm | e0 | e1 | Cả hai chế độ |\n|---|---|---|---|")
     groups = [("Tất cả", lambda r: True), ("Crash", lambda r: r["kind"] == "crash"), ("Perf", lambda r: r["kind"] == "perf"),
               ("Độ khó: dễ", lambda r: r["difficulty"] == "easy"), ("Độ khó: trung bình", lambda r: r["difficulty"] == "medium"),
-              ("Độ khó: khó", lambda r: r["difficulty"] == "hard"), ("Bỏ 5 lần chạy bất thường", lambda r: not r["abnormal_run"])]
+              ("Độ khó: khó", lambda r: r["difficulty"] == "hard")]
     for name, f in groups:
         g = [r for r in rows if f(r)]
         w(f"| {name} | {rate([r for r in g if r['mode'] == 'e0'])} | {rate([r for r in g if r['mode'] == 'e1'])} | {rate(g)} |")
@@ -117,15 +117,16 @@ def main():
     w("| Cả hai LGTM | Chỉ e0 LGTM | Chỉ e1 LGTM | Cả hai không | McNemar chính xác p |\n|---|---|---|---|---|")
     w(f"| {both} | {len(only0)} ({', '.join(only0)}) | {len(only1)} ({', '.join(only1)}) | {neither} | {mcnemar_exact(len(only0), len(only1)):.2f} |\n")
     w("## 3. Chi phí và số lượt, so cặp theo lỗi\n")
-    w("Hiệu = e1 − e0 của cùng lỗi; bootstrap 10.000 lần theo lỗi; Wilcoxon chính xác. Chi phí và số lượt lấy từ dòng `Agent:` trong mô tả PR.\n")
+    w("Hiệu = e1 − e0 của cùng lỗi; bootstrap 10.000 lần theo lỗi; Wilcoxon chính xác. Chi phí lấy từ dòng `Agent:` trong mô tả PR; số lượt cộng đủ mọi đoạn của phiên chạy (xem README.md).\n")
     w("| Chỉ số | e0 | e1 | e1 − e0 | KTC 95% bootstrap | Wilcoxon p | Số lỗi |\n|---|---|---|---|---|---|---|")
     usd = lambda x: f"{x:+.4f}" if x < 0 else f"{x:.4f}"
     num = lambda x: f"{x:.2f}"
     w(cost_block(pairs, "cost_usd", usd))
     w(cost_block(pairs, "turns", num))
-    clean = [p for p in pairs if not (p[1]["abnormal_run"] or p[2]["abnormal_run"])]
-    w(cost_block(clean, "cost_usd", usd).replace("| cost_usd |", "| cost_usd, bỏ lỗi có lần chạy bất thường |"))
-    w(cost_block(clean, "turns", num).replace("| turns |", "| turns, bỏ lỗi có lần chạy bất thường |"))
+    for kind in ("crash", "perf"):
+        sub = [p for p in pairs if p[1]["kind"] == kind]
+        w(cost_block(sub, "cost_usd", usd).replace("| cost_usd |", f"| cost_usd, {kind} |"))
+        w(cost_block(sub, "turns", num).replace("| turns |", f"| turns, {kind} |"))
     w(f"\nTổng chi phí 56 lần chạy: {sum(r['cost_usd'] for r in rows):.2f} USD; trung bình {statistics.fmean(r['cost_usd'] for r in rows):.4f} USD/PR.\n")
     w("## 4. Nguyên nhân của 16 PR không LGTM\n")
     names = {"out_of_scope": "Sửa thêm ngoài phạm vi lỗi và bị bắt lỗi ở phần đó", "behaviour_change": "Bản sửa đổi hành vi hoặc ngữ nghĩa",
@@ -135,9 +136,7 @@ def main():
         g = [r for r in rows if r["reject_cause"] == k]
         w(f"| {v} | {sum(r['mode'] == 'e0' for r in g)} | {sum(r['mode'] == 'e1' for r in g)} | {len(g)} |")
     multi = [r for r in rows if r["files_changed"] > 1]
-    w(f"\nPR sửa nhiều hơn 1 tệp: {len(multi)}/56, trong đó LGTM {sum(r['lgtm'] for r in multi)}. "
-      f"Lần chạy bất thường (2 lượt, khoảng 6 giây, diff nhiều tệp): {sum(r['abnormal_run'] for r in rows)} "
-      f"({', '.join(r['seed'] + '-' + r['mode'] for r in rows if r['abnormal_run'])}).")
+    w(f"\nPR sửa nhiều hơn 1 tệp: {len(multi)}/56, trong đó LGTM {sum(r['lgtm'] for r in multi)}.")
     text = "\n".join(out) + "\n"
     if a.o:
         with open(a.o, "w", encoding="utf-8", newline="\n") as f:
