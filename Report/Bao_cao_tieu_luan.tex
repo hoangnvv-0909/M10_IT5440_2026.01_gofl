@@ -1,0 +1,464 @@
+% Bao_cao_tieu_luan.tex: ban LaTeX cua bao cao tieu luan, ban moi nhat (24/12/2026).
+% Day la ban goc; bien dich lai roi thay Bao_cao_tieu_luan.pdf khi sua.
+% Bien dich: pdflatex Bao_cao_tieu_luan && pdflatex Bao_cao_tieu_luan  (TeX Live/Overleaf, goi vntex)
+% Hinh lay tu Tai_lieu_bo_sung/ (xem \graphicspath).
+\documentclass[12pt,a4paper]{article}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{Tai_lieu_bo_sung/}{Paper/LaTeX/}}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+\sloppy
+
+\begin{document}
+
+% ---------------------------------------------------------------- Trang bia
+\begin{titlepage}
+\centering
+{\large\textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}\par}
+\vspace{4pt}
+Học phần IT5440 --- Nguyên lý và kỹ thuật phân tích chương trình, lớp 2026.01\par
+\vspace{2.5cm}
+{\Large\textbf{BÁO CÁO TIỂU LUẬN}\par}
+\vspace{1cm}
+{\LARGE\textbf{gofl: định vị lỗi crash và lỗi hiệu năng cho chương trình Go}\par}
+\vspace{0.6cm}
+{\emph{Tái hiện bài báo về khai phá crash report + LLM và bài EffiHolmes, mở rộng cho coding agent.}\par}
+\vspace{1.5cm}
+{\large\textbf{Nhóm M10}\par}
+\vspace{0.4cm}
+\begin{tabular}{clcc}\toprule
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Team}\\\midrule
+1 & Nguyễn Vũ Việt Hoàng & 20252091M & C\\
+2 & Lê Đình Hiếu & 20261089M & E\\
+3 & Nguyễn Thế Hoàng & 20251228M & C\\
+4 & Trần Nhật Giang & 20251046M & C\\
+5 & Vũ Minh Long & 20261264M & E\\
+6 & Lê Phúc Hưng & 20261095M & E\\
+7 & Quách Đức Anh & 20261092M & E\\\bottomrule
+\end{tabular}\par
+\vspace{1cm}
+Giảng viên: PGS.TS. Huỳnh Quyết Thắng\par
+\vfill
+Hà Nội, tháng 12/2026
+\end{titlepage}
+
+% ---------------------------------------------------------------- Tom tat
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+Nhóm xây dựng \textbf{gofl}, một công cụ dòng lệnh mã nguồn mở cho Go với hai lệnh: \code{gofl crash} tái hiện bài báo của Medeiros và cộng sự (2026) về gom nhóm crash report, xếp hạng tệp nghi ngờ và dùng LLM để định vị, sửa lỗi; \code{gofl perf} tái hiện phần profiling vi sai của EffiHolmes (Yang và cộng sự, 2026) trên pprof. Một extension VS Code sinh prompt cho coding agent và tô màu chỗ công cụ nghi ngờ, chỗ agent nêu và chỗ agent sửa. Mục tiêu thực tiễn của công cụ là giảm thời gian và công sức coder bỏ ra để lội stack trace, log và profile, khoanh vùng lỗi và tìm hàm cần sửa.
+
+Trên 9 lỗi crash cài sẵn vào một ứng dụng Go nhiều tầng (RealWorld), \code{gofl crash} đạt file@3 78\% (7/9; KTC 95\% Wilson 45--94\%) so với 67\% của baseline đọc frame người dùng đầu tiên; chênh lệch đến từ đúng một ca (McNemar chính xác $p = 1{,}00$). Trong thí nghiệm có kiểm soát với agent đọc được toàn bộ mã (9 ca $\times$ 3 lần $\times$ 2 chế độ = 54 lần chạy, một model), thêm top 3 tệp của crash mining (E1) so với chỉ đưa stack (E0) không đổi tỷ lệ sửa đúng (27/27 cả hai) và không đổi chi phí (chênh cặp $-0{,}0009$ USD/lần, KTC 95\% bootstrap $[-0{,}0057;\ +0{,}0032]$), nhưng nhanh hơn ở 7/9 ca ($-3{,}1$ giây/lần, thăm dò). Với \code{gofl perf} trên 8 lỗi hiệu năng, hàm cần sửa không nằm trong 5 hotspot đầu ở ca nào (0/8; KTC 95\% Wilson 0--32\%, dưới ngưỡng 50\% đặt trước), vì hotspot rơi vào thư viện chuẩn, thư viện ngoài hoặc runtime; một ca (WP7) không ổn định theo lần chạy và máy đo. Tại công ty Z, trên 28 lỗi tập hợp từ các nhánh cũ của đội LMS (56 lần chạy agent ở hai chế độ), thêm đầu ra của gofl (E1) chưa tạo khác biệt rõ về số lượt (11,6 so với 11,7 lượt mỗi ca, Wilcoxon $p = 0{,}52$) và chi phí (0,167 so với 0,151 USD mỗi ca, $p = 0{,}54$); tín hiệu có lợi duy nhất là ở 13 lỗi hiệu năng, agent cần ít thao tác hơn trước lần sửa đầu tiên (2,3 so với 3,8; $p = 0{,}002$, thăm dò). 71\% PR được bot AI review chấp nhận ngay lượt đầu, so với khoảng 43\% ở các lần dev sửa trước đây không dùng gofl, do cùng bot duyệt (đối chiếu mô tả). Thời gian của lập trình viên chưa được đo.
+
+\textbf{Từ khóa:} định vị lỗi, khai phá crash report, profiling vi sai, coding agent, Go, nghiên cứu tái hiện.
+
+\subsection*{Khai báo sử dụng AI}
+Agent sửa lỗi trong thí nghiệm E0/E1 là Claude Code (model \code{claude-sonnet-5-5}). Trợ lý AI (Claude) đã được dùng để: viết và sửa một phần mã, hợp nhất hai module, viết và mở rộng các script phân tích (\code{scripts/tables.py}, \code{scripts/perf\_realworld.py}, \code{scripts/kappa.py}, \code{scripts/companyz.py}), chạy lại thống kê và soạn bản nháp báo cáo này. Các con số của RQ1--RQ3 trên RealWorld, cùng chi phí, số lượt, số dòng sửa và LGTM của agent ở RQ4, được tính lại từ tệp dữ liệu trong repo. Thời gian API và số thao tác trước lần sửa đầu ở RQ4, cùng phần đối chiếu RQ3 trên mã công ty Z, được tính từ log phiên chạy; log này chứa mã nguồn nội bộ nên không công bố. Ngoại lệ là mức LGTM khoảng 43\% của các lần dev sửa trước đây không dùng gofl ở công ty Z (Bảng~\ref{tab:rq4review}), do nhóm tổng hợp từ lịch sử review nội bộ và chưa có danh sách kèm theo.
+
+\clearpage
+\renewcommand{\contentsname}{Mục lục}
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------- 1
+\section{Giới thiệu}
+\subsection{Bối cảnh tại công ty Z}
+Công ty Z đang viết lại một nền tảng đọc và học tập (LMS) bằng Go và Vue 3. Học sinh, giáo viên và cán bộ quản lý đọc sách, học liệu trên ứng dụng di động; đội vận hành quản lý nội dung và theo dõi kết quả qua trang quản trị. Hệ thống gồm bốn phần: API cho ứng dụng di động (đăng nhập, đọc sách, khảo sát, báo cáo, game hoá, thông báo), trang quản trị, web phụ trợ phục vụ tệp và media, và worker chạy việc định kỳ. Ứng dụng di động phải giữ nguyên hành vi so với bản cũ, nên mỗi lỗi cần được sửa gọn và có kiểm chứng.
+
+Hai loại sự cố được nhắm tới: \textbf{panic} (crash) xuất hiện trong log server, và \textbf{lỗi chậm} của endpoint khi dữ liệu lớn lên. Với cả hai loại, nhóm nhắm vào phần việc trước khi sửa: lội stack trace, log và profile để khoanh vùng lỗi, tìm tệp và hàm cần sửa. Công cụ cần giảm thời gian và công sức của coder ở bước này mà không làm giảm chất lượng bản vá.
+
+\subsection{Vấn đề và khoảng trống}
+Bài báo C (Medeiros và cộng sự, 2026) cho thấy gom nhóm crash report, xếp hạng tệp nghi ngờ theo kiểu CrashLocator rồi đưa 3 tệp đầu cho LLM giúp định vị 71\% (27/38) và sửa đúng 52\% (20/38) lỗi crash của hai hệ thống Java doanh nghiệp. EffiHolmes (Yang và cộng sự, 2026) so hai trace ở hai mức tải để tìm hotspot, trích đường gọi tới hotspot và cho LLM chọn chỗ sửa, vượt baseline tốt nhất 4,29 điểm file Acc@3 với GPT-5.1 trên 140 lỗi Python. Hai khoảng trống: (1) chưa có công cụ tương đương cho Go; (2) cả hai bài giả định LLM chỉ thấy một phần mã, trong khi coding agent hiện nay đọc được toàn bộ kho mã, nên chưa rõ tín hiệu của crash mining còn giá trị gì.
+
+\subsection{Câu hỏi nghiên cứu}
+Từ hai khoảng trống trên, đề tài đặt một câu hỏi chung: \emph{thông tin định vị lỗi lấy từ crash report và profile có giúp tìm và sửa lỗi trong chương trình Go tốt hơn không, khi người sửa là một coding agent đã đọc được toàn bộ kho mã?} Câu hỏi này được tách thành bốn câu hỏi nghiên cứu (Bảng~\ref{tab:rq}), đi từ độ chính xác của công cụ đến giá trị khi dùng thật:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{RQ1 và RQ3 đánh giá riêng công cụ}, không có LLM hay agent. RQ1 hỏi \code{gofl crash} định vị lỗi crash chính xác đến đâu và có hơn việc chỉ đọc frame đầu của stack trace không. RQ3 hỏi \code{gofl perf} có chỉ ra được hàm cần sửa của lỗi hiệu năng không. Hai câu này ứng với khoảng trống (1): phương pháp gốc được xây dựng cho Java và Python, còn stack trace và profile của Go có cấu trúc khác.
+\item \textbf{RQ2 đánh giá giá trị của công cụ đối với agent}, ứng với khoảng trống (2). Cùng một lỗi được giao cho agent ở hai chế độ: \textbf{E0} chỉ có thông tin lỗi, \textbf{E1} có thêm đầu ra của gofl. Chênh lệch E1 $-$ E0 cho biết thông tin định vị đóng góp thêm bao nhiêu.
+\item \textbf{RQ4 đưa so sánh E0/E1 sang mã của một doanh nghiệp}, để xem kết quả trên benchmark có còn đúng với kho mã thật và quy trình review thật không.
+\end{itemize}
+
+RQ1 và RQ3 có ngưỡng đạt/không đạt đặt trước khi đo: file@3 $\geq$ 60\% và hơn baseline ít nhất 10 điểm cho RQ1, func Acc@5 $\geq$ 50\% cho RQ3. RQ4 mới được trả lời một phần: nhóm đã đo phía agent và bot review, còn thời gian tới merge và mức chấp nhận của dev trên bản vá thật chưa được đo.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm}YYY}\toprule
+\textbf{RQ} & \textbf{Câu hỏi} & \textbf{Chỉ số} & \textbf{Dữ liệu}\\\midrule
+RQ1\newline Chuyển giao bài C sang Go & Gom nhóm 4 mức và xếp hạng IAD$\times$IBF$\times$FF định vị lỗi crash Go chính xác đến đâu so với đọc frame người dùng đầu tiên, và khi nào thì hơn? & file/func/line Acc@1/3/5; chênh lệch so với baseline, so cặp & Lớp 2 (W1--W9, đã chạy); log của công ty Z (chưa chạy)\\
+RQ2\newline Giá trị cho agent & Khi coding agent đọc được toàn bộ repo, thêm top 3 tệp (E1) so với chỉ stack (E0), và so với LLM không agent theo bài C (B1), thay đổi tỷ lệ sửa đúng, độ chính xác định vị và chi phí ra sao? & Tỷ lệ sửa đúng, func@1, USD, số lượt, giây & E0, E1 (đã chạy), B1 (chưa chạy) trên lớp 2\\
+RQ3\newline Chuyển giao EffiHolmes sang Go & Profiling vi sai trên pprof, chuẩn hoá theo thao tác, định vị hàm cần sửa của lỗi hiệu năng Go chính xác đến đâu, và mẫu lỗi nào nằm ngoài tầm? & func Acc@1/5 của hotspot; hàm cần sửa có trên đường gọi; tỷ lệ pipeline; độ ổn định & WP1--WP8 (8 ca đã chạy); 13 lỗi hiệu năng ở công ty Z (đối chiếu thăm dò)\\
+RQ4\newline Triển khai tại công ty Z & Khi đưa gofl và extension vào quy trình xử lý sự cố của đội LMS, thời gian tới bản vá được merge, chi phí agent và mức chấp nhận của dev thay đổi thế nào so với quy trình hiện tại? & Số lượt, chi phí và thời gian API của agent/ca, tỷ lệ LGTM ngay lượt đầu; thời gian tới merge, số vòng review, Likert (chưa đo) & 28 lỗi $\times$ 2 chế độ = 56 PR (đã chạy); khảo sát 4 dev (tham khảo); pilot với dev 2--3 tuần (chưa chạy)\\\bottomrule
+\end{tabularx}
+\caption{Bốn câu hỏi nghiên cứu, dùng thống nhất trong báo cáo, README và slide.}\label{tab:rq}
+\end{table}
+
+\subsection{Đóng góp của đề tài}
+Đề tài có bốn đóng góp, tóm tắt trong Bảng~\ref{tab:contrib} cùng bằng chứng tương ứng.
+
+\textbf{Về công cụ (C1).} gofl đưa hai hướng định vị lỗi vốn tách rời, khai phá crash report và profiling vi sai, vào cùng một công cụ dòng lệnh cho Go. Extension VS Code nối đầu ra đó với coding agent và cho dev thấy trên editor chỗ công cụ nghi ngờ, chỗ agent nêu và chỗ agent sửa.
+
+\textbf{Về tái hiện (C2).} Nhóm chuyển phương pháp của bài C và EffiHolmes sang Go, ghi rõ từng điểm lệch so với bài gốc và xây dựng benchmark có đáp án. Kết quả không đạt cũng được báo cáo: hotspot của \code{gofl perf} trúng hàm cần sửa ở 0/8 ca, vì thời gian tăng ở thư viện hoặc runtime chứ không ở hàm gây lỗi. Kết quả này cho thấy bước ánh xạ từ hotspot về hàm của dự án là cần thiết khi áp dụng phương pháp cho Go.
+
+\textbf{Về thực nghiệm với agent (C3).} Thí nghiệm có lặp trên 54 lần chạy tách riêng phần đóng góp của thông tin định vị khi agent đã thấy toàn bộ mã. Tỷ lệ sửa đúng và chi phí không đổi, còn thời gian chạy ngắn hơn ở 7/9 ca (thăm dò). Điều này gợi ý rằng với agent, lợi ích của crash mining nằm ở việc giảm công dò tìm hơn là ở khả năng sửa được lỗi.
+
+\textbf{Về thực tiễn (C4).} Thử nghiệm với 28 lỗi trong kho mã Go của công ty Z cung cấp số liệu ban đầu về chi phí, số lượt và tỷ lệ bản vá được chấp nhận trong quy trình review của doanh nghiệp. Mỗi chế độ chỉ chạy một lần và người duyệt là bot, nên đóng góp này ở mức thăm dò.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{lXl>{\raggedright\arraybackslash}p{4cm}}\toprule
+\textbf{Mã} & \textbf{Đóng góp} & \textbf{RQ} & \textbf{Bằng chứng}\\\midrule
+C1 & gofl: công cụ mã nguồn mở cho Go gộp crash mining và profiling vi sai trong một binary, kèm extension VS Code hiển thị chỗ công cụ nghi ngờ, chỗ agent nêu và chỗ agent sửa & RQ1, RQ3 & Mã; 25 gói Go có test đều đạt; 50 test extension; \code{docs/CONTRACT.md}\\
+C2 & Tái hiện bài C và EffiHolmes trên Go, với benchmark có đáp án (13 + 9 lỗi crash, 8 lỗi hiệu năng), workspace chống lộ đáp án và ngưỡng đặt trước khi đo & RQ1, RQ3 & Bảng~\ref{tab:dev}, Bảng~\ref{tab:rq1}, Bảng~\ref{tab:rq3}; \code{THRESHOLDS.md}\\
+C3 & Bằng chứng có lặp rằng khi agent đọc được toàn repo, top 3 tệp của crash mining giữ nguyên tỷ lệ sửa đúng và chi phí, đồng thời rút ngắn thời gian chạy (nhanh hơn ở 7/9 ca, thăm dò) & RQ2 & 54 lần chạy E0/E1; Bảng~\ref{tab:rq2}\\
+C4 & Bằng chứng thăm dò tại một hệ thống LMS viết bằng Go: 71\% PR của agent được bot AI review chấp nhận ngay lượt đầu; đầu ra của gofl chưa tạo khác biệt rõ về số lượt, chi phí và tỷ lệ LGTM, nhưng giúp agent dò ít bước hơn trước khi sửa lỗi hiệu năng & RQ4 & 56 PR; Bảng~\ref{tab:rq4}, Bảng~\ref{tab:rq4review}, Bảng~\ref{tab:rq4diff}\\\bottomrule
+\end{tabularx}
+\caption{Đóng góp và bằng chứng. C4 dựa trên 56 PR tại công ty Z; số đo với dev (thời gian tới merge, Likert) chờ pilot.}\label{tab:contrib}
+\end{table}
+
+% ---------------------------------------------------------------- 2
+\section{Công trình liên quan}
+\subsection{Cách tìm tài liệu}
+Bộ từ khóa chia theo năm mảng: crash (crash report mining, crash deduplication, stack trace clustering), định vị (fault localization, LLM-based fault localization), sửa lỗi (automated program repair, LLM agent, SWE-bench), hiệu năng (performance bug, differential profiling, pprof) và bối cảnh (Go, Golang, panic, industrial case study). Chuỗi truy vấn chính:
+\begin{quote}\small\ttfamily
+("crash report" OR "stack trace" OR "performance bug" OR inefficien*) AND ("fault localization" OR "bug localization" OR "program repair") AND (LLM OR "large language model" OR agent)
+\end{quote}
+cộng thêm \code{AND (Go OR Golang)} cho truy vấn về Go và một truy vấn riêng về triển khai công nghiệp. Từ khóa và chuỗi truy vấn đầy đủ nằm trong \code{Reference/Literature\_Review/related\_work.md}; số kết quả theo từng cơ sở dữ liệu chưa được ghi lại, nên đây không phải tổng quan hệ thống. Tiêu chí chọn: bài định vị hoặc sửa lỗi crash/hiệu năng, hoặc dùng LLM/agent cho việc đó, có đánh giá thực nghiệm. Danh mục 21 mục trong \code{Reference/references.bib} đã được đối chiếu với Crossref (tên, tác giả, năm, trang, không bài nào bị rút); hai bài bổ sung sau đó (AutoCrashFL, Loc2Repair) được đối chiếu với trang arXiv, và nhóm mới đọc phần tóm tắt.
+
+\subsection{Bốn mảng}
+\textbf{Khai phá crash report.} CrashLocator (Wu và cộng sự, ISSTA 2014) xếp hạng hàm nghi ngờ từ stack trace theo khoảng cách tới crash point, tần suất và độ đặc trưng; đây là nguồn của IAD, IBF và FF. ReBucket (Dang và cộng sự, ICSE 2012) và Campbell và cộng sự (MSR 2016) gom nhóm crash trùng lặp theo độ giống call stack. Bài C ghép các bước này với LLM. AutoCrashFL (Kang và cộng sự, 2025) dùng LLM agent định vị crash của SAP HANA chỉ từ crash dump và kho mã, xếp đúng vị trí đầu cho 30\% crash so với 17\% của baseline. \emph{Khoảng trống:} chưa có công cụ cho panic của Go $\to$ RQ1.
+
+\textbf{Định vị và sửa lỗi bằng LLM và agent.} AutoFL (Kang và cộng sự, FSE 2024) để LLM tự duyệt mã và giải thích vị trí lỗi; Agentless (Xia và cộng sự, 2024) và AutoCodeRover (Zhang và cộng sự, ISSTA 2024) định vị rồi sửa ở cấp kho mã; SWE-bench (Jimenez và cộng sự, ICLR 2024) là bộ đánh giá chuẩn. Gần RQ2 nhất là Loc2Repair (Awad và Ivanov, 2026): trên SWE-bench Verified, cung cấp trước tệp cần sửa giúp tăng tỷ lệ sửa được từ 44,7\% lên 48,9--49,1\% (52,4\% với đáp án đúng) và giảm thời gian chạy. Bài đó định vị từ mô tả issue; nhóm xét panic của Go, nơi stack trace đã chỉ ra một phần vị trí lỗi. \emph{Khoảng trống:} chưa rõ crash mining còn giúp gì khi agent đã có stack và thấy toàn bộ mã $\to$ RQ2.
+
+\textbf{Lỗi hiệu năng và profiling.} Jin và cộng sự (PLDI 2012) phân loại lỗi hiệu năng thực tế; Song và Lu (OOPSLA 2014) dùng statistical debugging cho lỗi hiệu năng. EffiHolmes dùng trace vi sai, đường gọi và LLM. PerfInsights của Uber (blog kỹ thuật, 2025) lọc hàm nóng từ CPU profile, bỏ hàm của thư viện mã nguồn mở và runtime, rồi cho LLM tìm mẫu chống hiệu năng trong Go. \emph{Khoảng trống:} chưa có bản profiling vi sai công khai cho Go trên pprof $\to$ RQ3.
+
+\textbf{Lỗi trong Go và triển khai trong doanh nghiệp.} Tu và cộng sự (ASPLOS 2019) và GoBench (Yuan và cộng sự, CGO 2021) là nguồn lỗi Go thật cho lớp đánh giá tiếp theo. Kochhar và cộng sự (ISSTA 2016) khảo sát kỳ vọng của người làm phần mềm với công cụ định vị lỗi; SapFix (Marginean và cộng sự, ICSE-SEIP 2019) và Getafix (Bader và cộng sự, OOPSLA 2019) là hai hệ thống sửa lỗi tự động chạy tại Meta, có người duyệt trước khi merge; Runeson và H\"ost (EMSE 2009) hướng dẫn case study công nghiệp. \emph{Khoảng trống:} thiếu số liệu triển khai cho một đội Go nhỏ $\to$ RQ4. Bài SemLoc (Yang và cộng sự, 2026) trong \code{Reference/Literature\_Review/papers/} không được tái hiện; nhóm giữ làm hướng cho lỗi không có stack trace.
+
+Bảng~\ref{tab:related} so sánh gofl với các công trình gần nhất.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{1.4cm}YYY}\toprule
+\textbf{Công trình} & \textbf{Ngôn ngữ} & \textbf{Đầu vào} & \textbf{LLM thấy gì} & \textbf{Khác biệt của gofl}\\\midrule
+CrashLocator & Java & Stack trace & Không dùng LLM & Chuyển sang panic của Go, thêm gom nhóm 4 mức\\
+Bài C & Java & Nhóm crash & 3 tệp top + stack & Agent đọc toàn repo; chấm tự động; đo E1 $-$ E0\\
+EffiHolmes & Python & Hai trace & Đường gọi tới hotspot & Dùng pprof, chuẩn hoá theo thao tác; chưa có bước LLM chọn chỗ sửa\\
+PerfInsights & Go & Profile production & Hàm nóng sau khi lọc & Mã công khai, benchmark có đáp án\\
+Agentless, AutoCodeRover & Python & Issue & Cả kho mã & Đo giá trị của tín hiệu crash mining đưa thêm cho agent\\\bottomrule
+\end{tabularx}
+\caption{So sánh gofl với các công trình gần nhất.}\label{tab:related}
+\end{table}
+
+% ---------------------------------------------------------------- 3
+\section{Phương pháp luận nghiên cứu}
+\subsection{Triết lý khoa học}
+\textbf{Hậu thực chứng (post-positivism) cho RQ1--RQ3.} Kết quả đo được nhưng có sai số và thiên lệch, nên mỗi kết luận đi kèm cỡ mẫu, khoảng tin cậy, độ dao động giữa các lần chạy và điều kiện áp dụng. Với 9 ca, một ca bằng 11 điểm phần trăm; nhóm gọi mọi so sánh trên lớp 2 là bằng chứng sơ bộ.
+
+\textbf{Khoa học tái hiện.} Nhóm phân biệt \emph{reproduction} (cùng phương pháp, dữ liệu và ngôn ngữ khác: chuyển bài C và EffiHolmes từ Java/Python sang Go) với \emph{mở rộng} (thí nghiệm E0/E1). Mỗi điểm lệch có chủ đích so với bài gốc được ghi và giải thích (mục~\ref{sec:dev}).
+
+\textbf{Kiểm chứng và bác bỏ được (Popper), đăng ký trước.} \code{docs/THRESHOLDS.md} ghi ngưỡng go/no-go và quy tắc quyết định trước khi đo, kèm điều khoản ``không đạt thì vẫn phát hành, ghi nhãn experimental, không làm tròn''. Với \code{gofl perf}, giao thức đo và chỉ số chính được viết vào \code{results/perf\_realworld\_round0/PROTOCOL.md} trước khi chạy. Phân tích nghĩ ra sau khi xem số được gắn nhãn \textbf{thăm dò} và không dùng cho ngưỡng.
+
+\textbf{Design Science Research (Hevner và cộng sự, 2004) cho công cụ.} Vấn đề (dev mất nhiều thời gian và công sức lội stack trace, profile để định vị crash và lỗi chậm) $\to$ thiết kế (gofl, extension) $\to$ trình diễn trên benchmark có đáp án $\to$ đánh giá tại công ty Z $\to$ truyền đạt (báo cáo, bản thảo arXiv, repo).
+
+\textbf{Thực dụng và tam giác hoá cho RQ4.} Thiết kế dự kiến giải thích số đo định lượng (thời gian, chi phí, tỷ lệ chấp nhận) bằng đọc tay bản vá và ý kiến của dev. Hiện mới có một khảo sát trực tuyến với 4 dev (mục 5.4); đọc tay bản vá và phỏng vấn sâu chưa thực hiện. Dữ liệu định tính giải thích số chứ không thay số.
+
+\subsection{Thiết kế nghiên cứu}
+Benchmark có hai lớp: \textbf{lớp 1} \code{goflsample} gồm 13 lỗi crash cài sẵn ở mức đơn vị, chỉ dùng khi phát triển; \textbf{lớp 2} \code{goflrealworld} là ứng dụng RealWorld (Conduit API) nhiều tầng (router $\to$ middleware JWT $\to$ handler $\to$ service $\to$ repository $\to$ SQLite) với 9 lỗi crash W1--W9 và 8 lỗi hiệu năng WP1--WP8, mỗi lỗi ghi điều làm nó khó (lỗi ngoài stack, nhiều entry point, goroutine nền, hotspot trong thư viện). Lưu ý: W1--W9 là \textbf{lỗi cài sẵn vào ứng dụng thật}, không phải lỗi thật; THRESHOLDS yêu cầu 10--20 lỗi thật từ commit sửa lỗi, nên đây là một lệch so với kế hoạch.
+
+Bốn nhánh so sánh cho crash: \textbf{B0} baseline đọc frame người dùng đầu tiên; \textbf{B1} tái hiện bài C (xếp hạng $\to$ LLM, 4 cấu hình prompt $\times$ 5 lần, đúng khi $\geq 3/5$); \textbf{E0} agent nhận crash, stack và lệnh tái hiện; \textbf{E1} như E0 cộng top 3 tệp của xếp hạng. E0 và E1 dùng cùng một template, E0 chỉ bỏ mục top 3, nên E1 $-$ E0 đo đúng giá trị của top 3.
+
+\subsection{Ma trận đo lường}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm}Yl>{\raggedright\arraybackslash}p{4.6cm}}\toprule
+\textbf{Chỉ số} & \textbf{Định nghĩa} & \textbf{RQ} & \textbf{Phân tích}\\\midrule
+file/func/line Acc@k & Đáp án nằm trong k kết quả đầu & RQ1, RQ3 & Tỷ lệ kèm KTC Wilson; so cặp với baseline bằng McNemar chính xác\\
+Tỷ lệ pipeline & Ca chạy tới kết quả xếp hạng & RQ1, RQ3 & So ngưỡng 70\%\\
+Tỷ lệ sửa đúng & Hết crash, test khác pass, không sửa test, sửa đúng hàm gốc; cộng đọc tay (chưa thực hiện) & RQ2 & $\geq 2/3$ lần mỗi ca; $\kappa$ giữa 2 người đọc\\
+Chi phí agent & USD, số lượt, giây, token mỗi lần & RQ2, RQ4 & So cặp theo ca (Wilcoxon, bootstrap theo ca); độ lệch chuẩn trong cùng ca làm mốc nhiễu\\
+Hàm cần sửa trên đường gọi & Đáp án là một khung của đường gọi tới hotspot & RQ3 & Chỉ số phụ, đặt trước; không mang thông tin trên benchmark này (xem RQ3)\\
+Hiệu quả tại công ty Z & Số lượt, chi phí, thời gian API và số thao tác trước lần sửa đầu của agent, tỷ lệ LGTM ngay lượt đầu; thời gian tới merge, số vòng review, tỷ lệ merge không sửa, Likert (chưa đo) & RQ4 & So cặp E0/E1 theo lỗi (Wilcoxon, McNemar); so với lịch sử chỉ mô tả\\\bottomrule
+\end{tabularx}
+\caption{Ma trận đo lường hai tầng (benchmark và công ty Z).}\label{tab:metrics}
+\end{table}
+
+% ---------------------------------------------------------------- 4
+\section{Công cụ gofl}
+\subsection{Kiến trúc}
+Từ bản này, \code{gofl} là \textbf{một module Go (Go 1.26), một binary} trong \code{plan\_crash/crash\_repro}: \code{gofl crash} cho bài C, \code{gofl perf} (cùng các bước \code{preflight}, \code{profile}, \code{compute}, \code{diagnostics}) cho bài E, mã của nhóm E nằm trong \code{internal/perfcli}, \code{internal/perfreport} và các gói \code{diffprof}, \code{pprofread}, \code{benchrun}\dots{} Mỗi lệnh có mã thoát, mã lỗi và hợp đồng đầu ra (\code{docs/CONTRACT.md}). Extension VS Code gọi cùng binary, sinh prompt E0/E1 cho agent và tô màu: cam là hàm gofl nghi ngờ, xanh dương là chỗ agent nêu trong \code{gofl-localize.json}, xanh lá và đỏ là dòng agent thêm và xoá.
+
+\subsection{gofl crash (bài C)}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Thu crash:} chạy \code{go test -json}, đọc \code{-log} hoặc stdin; cắt từng khối từ \code{panic:}/\code{fatal error:} tới hết stack.
+\item \textbf{Parse và chuẩn hoá:} tách exception và frame; bỏ frame của cơ chế panic; bỏ địa chỉ, đối số, số goroutine, hậu tố generic; đường dẫn tương đối.
+\item \textbf{Gom nhóm 4 mức} bằng union-find: L1 stack y hệt, L2 giống sau chuẩn hoá, L3 stack này chứa liên tiếp stack kia, L4 cùng tệp ở crash point.
+\item \textbf{Xếp hạng:} điểm tệp = IAD $\times$ IBF $\times$ FF (theo CrashLocator); trong tệp, hàm xếp theo trọng số share/(1+khoảng cách).
+\item \textbf{LLM} (mặc định tắt), \textbf{xuất} Markdown/JSON/SARIF, \textbf{kiểm chứng} bằng \code{goflbench}.
+\end{itemize}
+
+\subsection{gofl perf (bài E)}
+Chạy benchmark ở hai kích thước (hoặc nhận hai pprof có sẵn) $\to$ tính $\Delta$self và NDC cho từng hàm, chọn top-k hotspot $\to$ tìm đường gọi từ điểm vào tới hotspot $\to$ báo cáo; \code{diagnostics.json} không chứa tên hàm nên luôn an toàn để gửi ra ngoài. Ở chế độ benchmark, xếp hạng mặc định theo \textbf{giây mỗi thao tác} (perop), vì Go chạy mỗi kích thước khoảng một giây nên tổng giây thô của hai profile gần bằng nhau và $\Delta$ thô chủ yếu là nhiễu.
+
+\subsection{Lệch có chủ đích so với bài gốc}\label{sec:dev}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}YYY}\toprule
+\textbf{Điểm} & \textbf{Bài gốc} & \textbf{gofl} & \textbf{Lý do}\\\midrule
+Thứ tự hàm trong tệp & Theo tần suất (bài C) & share/(1+khoảng cách) & Hoãn sửa (DECISIONS \#9); số B1 phải ghi chú\\
+LLM nhận gì & 3 tệp top + stack, viết patch & Agent full scope, tự đọc mã & Điều kiện thực tế của công ty Z\\
+Chấm sửa lỗi & Chấm tay & Tự động 3 điều kiện + sửa đúng hàm & Có test; tái lập được\\
+Ngôn ngữ, trace & Python, VizTracer (EffiHolmes) & Go, pprof (lấy mẫu CPU) & pprof đã có stack từ gốc tới lá\\
+Xếp hạng hotspot & Giây thô & Giây mỗi thao tác (perop) & $\Delta$ thô không ổn định ở chế độ benchmark\\
+Bộ lọc & Bỏ khung của công cụ đo & Bỏ \code{runtime.*}, \code{testing.*} & Hệ quả: chi phí cấp phát và GC không vào $\Delta$ (xem RQ3)\\\bottomrule
+\end{tabularx}
+\caption{Các điểm lệch so với bài C và EffiHolmes.}\label{tab:dev}
+\end{table}
+
+\subsection{Kiểm thử và sửa lỗi trong lần hoàn thiện này}
+\begin{itemize}[leftmargin=*]
+\item Hợp nhất hai module \code{gofl} (PR \#4; trước đó \code{gofl perf} trong \code{crash\_repro} vẫn trả \code{not implemented}, còn \code{gofl-run} là module riêng với Go 1.26). Sau hợp nhất và các bản sửa dưới đây: \code{go vet} và \code{gofmt} sạch, \textbf{25 gói có test đều đạt}, 50 test của extension đạt.
+\item \textbf{CI chưa từng chạy:} tệp workflow nằm trong \code{plan\_crash/crash\_repro/.github/}, nơi GitHub không đọc. Đã chuyển lên \code{.github/workflows/ci.yml} ở gốc repo, Go 1.26, thêm test extension.
+\item \textbf{Lỗi C9 của lớp 1 đã bị sửa mất trong mã được commit:} \code{testdata/goflsample/crash/hard.go} dòng 57 mang đúng bản vá mà agent viết ở lần chạy thử, mất thẻ \code{BUG:C9}, nên C9 không còn crash và test \code{benchcheck} thất bại. Đã khôi phục; chạy lại \code{goflbench} trên lớp 1 cho bảng Acc@k khớp từng số với \code{results/goflsample\_nollm.txt}.
+\item \code{agentrun} không nhận dấu \code{\textbackslash} trong \code{gofl-localize.json} khi chạy trên Linux (test \code{TestReadLocalize} thất bại); đã sửa để chấm đúng bất kể hệ điều hành.
+\end{itemize}
+
+% ---------------------------------------------------------------- 5
+\section{Kết quả}
+Các bảng của RQ1--RQ3 được dựng lại bằng \code{python scripts/tables.py} từ \code{results/}, không gọi model (đầu ra: \code{results/tables.md}). Nguồn số của RQ4 ghi ở mục 5.4.
+
+\subsection{RQ1 --- Xếp hạng crash trên Go}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{Yccccc}\toprule
+\textbf{Cấu hình} & \textbf{file@1} & \textbf{file@3} & \textbf{func@1} & \textbf{func@3} & \textbf{line@1}\\\midrule
+gofl crash (không LLM) & \shortstack{6/9 = 67\%\\{}[35--88]} & \shortstack{7/9 = 78\%\\{}[45--94]} & \shortstack{5/9 = 56\%\\{}[27--81]} & \shortstack{6/9 = 67\%\\{}[35--88]} & 4/9 = 44\%\\
+Baseline: frame người dùng đầu tiên & 6/9 = 67\% & \shortstack{6/9 = 67\%\\{}[35--88]} & 5/9 = 56\% & 5/9 = 56\% & 4/9 = 44\%\\\bottomrule
+\end{tabularx}
+\caption{Lớp 2, 9 lỗi cài sẵn W1--W9, pipeline 9/9. Trong ngoặc: KTC 95\% Wilson. Lớp 1 (13 ca, chỉ dùng khi phát triển): file@3 13/13 cả hai, func@3 11/13 so với 10/13.}\label{tab:rq1}
+\end{table}
+
+So với ngưỡng đặt trước: file@3 $\geq$ 60\% \textbf{đạt} (78\%); hơn baseline $\geq$ 10 điểm \textbf{đạt về số} (+11 điểm) nhưng chỉ nhờ một ca: xếp hạng đúng mà baseline sai ở 1 ca, ngược lại 0 ca, McNemar chính xác $p = 1{,}00$. Khoảng tin cậy của hai cấu hình chồng nhau gần như hoàn toàn.
+
+\textbf{Phân tích thăm dò (sau khi xem số).} Ca duy nhất tạo ra chênh lệch là \textbf{W7}, không phải W2 hay W8 như các tài liệu trước ghi. W7 chỉ có một stack; frame đầu là hàm trợ giúp chung \code{utils.Must}, còn lỗi ở hàm gọi nó (\code{CommentHandler.DeleteComment}, frame thứ hai). Với một stack đơn, thứ tự xếp hạng trùng thứ tự frame, nên lợi thế đến từ việc xếp hạng trả về 3 tệp trong khi baseline chỉ trả về 1 tệp, không đến từ gom nhóm. Một baseline công bằng hơn, ``3 tệp dự án đầu tiên theo thứ tự frame'' đọc thẳng từ stack đại diện, đạt file@3 \textbf{7/9, bằng đúng xếp hạng} (\code{results/tables.md}). W8 (4 stack, một nguyên nhân) là ca duy nhất gom nhóm có tác dụng, nhưng lỗi nằm ngoài mọi stack nên cả hai cấu hình đều sai. Cần thu thêm ca có nhiều crash cùng nguyên nhân để kiểm tra giá trị của gom nhóm.
+
+\textbf{Trả lời RQ1.} Trên 9 lỗi cài sẵn, xếp hạng của gofl đạt file@3 78\% so với 67\% của baseline một tệp; chênh lệch là một ca và có thể giải thích bằng việc trả về nhiều tệp hơn. Chưa có bằng chứng rằng gom nhóm và xếp hạng giúp hơn việc đọc vài frame đầu với panic của Go; cần ca có nhiều stack cùng nguyên nhân để kiểm tra. Về thực tiễn, gofl làm thay bước đọc stack và trả về ngay danh sách tệp, hàm nghi ngờ, nên coder không phải tự dò từng frame.
+
+\subsection{RQ2 --- Giá trị của top 3 tệp cho agent}
+Thiết lập: lớp 2, 9 ca $\times$ 3 lần $\times$ 2 chế độ = 54 lần chạy, model \code{claude-sonnet-5-5} cố định, workspace đã xoá thẻ \code{BUG:} và \code{bugs.json}, trần 2 USD mỗi lần.
+
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}\toprule
+\textbf{Chỉ số} & \textbf{E0 (stack)} & \textbf{E1 (+ top 3)} & \textbf{E1 $-$ E0, cặp theo ca} & \textbf{KTC 95\% bootstrap} & \textbf{Wilcoxon $p$} & \textbf{Nhiễu (SD gộp trong ca)}\\\midrule
+Sửa đúng (lần) & 27/27 & 27/27 & 0 & --- & --- & ---\\
+func@1 đúng (lần) & 26/27 & 27/27 & +1 lần & --- & --- & ---\\
+Chi phí (USD/lần) & 0,0972 & 0,0963 & $-0{,}0009$ & $[-0{,}0057;\ +0{,}0032]$ & 1,00 & 0,0067\\
+Số lượt & 8,19 & 8,00 & $-0{,}19$ & $[-0{,}85;\ +0{,}37]$ & 0,81 & 1,04\\
+Thời gian (giây) & 33,7 & 30,5 & $-3{,}1$ & $[-5{,}2;\ -1{,}2]$ & 0,02 & 4,4\\\bottomrule
+\end{tabular}}
+\caption{E0 và E1 (nguồn: \code{results/tables.md}). Chênh cặp: trung bình 3 lần mỗi ca, rồi trung bình 9 hiệu theo ca. Bootstrap 10.000 lần lấy lại theo ca. Nhiễu: độ lệch chuẩn gộp giữa các lần chạy của cùng ca và chế độ.}\label{tab:rq2}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{e0e1_paired.png}
+\caption{Chi phí (a) và thời gian (b) của từng lần chạy agent theo ca. Điểm nhỏ: từng lần; điểm lớn: trung bình 3 lần; đường xám nối E0 và E1 của cùng ca. E1 rẻ hơn ở 3/9 ca, đắt hơn ở 6/9 ca; nhanh hơn ở 7/9 ca.}\label{fig:e0e1}
+\end{figure}
+
+Chi phí: chênh lệch trung bình bằng khoảng 1/7 mức nhiễu giữa các lần chạy trong cùng ca (tỷ số 0,14), và khoảng tin cậy chứa 0. Thời gian: E1 nhanh hơn ở 7/9 ca (Wilcoxon $p = 0{,}02$); năm chỉ số được kiểm định (ba chỉ số trong bảng, cộng token vào và token ra) nên ngưỡng Bonferroni là $p < 0{,}01$, và kết quả này không đạt. Các kiểm định này không được đăng ký trước nên là thăm dò.
+
+\textbf{Hiệu ứng trần.} Cả hai chế độ đều sửa đúng mọi ca, nên thí nghiệm không phân biệt được hai chế độ về độ chính xác. Cần ca khó hơn (lỗi từ GoBench hoặc nguồn khác).
+
+\textbf{Trả lời RQ2.} Với agent đọc được toàn repo, E0 và E1 đều sửa đúng 27/27 lần; chi phí trung bình 0,097 và 0,096 USD/lần, chênh cặp $-0{,}0009$ USD với khoảng tin cậy chứa 0. Lợi ích của top 3 tệp vì vậy nằm ở thời gian hơn là độ chính xác: E1 nhanh hơn ở 7/9 ca (trung bình $-3{,}1$ giây/lần; thăm dò, chưa đạt ngưỡng Bonferroni), vì công cụ đã làm sẵn một phần việc dò stack mà agent, hay coder khi sửa tay, phải tự làm.
+
+\subsection{RQ3 --- Profiling vi sai trên Go}
+Giao thức: mỗi ca 3 lần, mặc định \code{-rank-by perop -topk 5}; chỉ số chính là \textbf{hotspot func Acc@k} (hàm cần sửa trong k hotspot đầu), chỉ số phụ là \textbf{hàm cần sửa nằm trên đường gọi}; một ca tính đúng khi đúng ở $\geq 2/3$ lần. Số chính lấy từ vòng 2 (19/12/2026), đủ 8 ca, lệnh \code{python scripts/perf\_realworld.py -runs 3}, trên Windows 11 amd64, 12 luồng CPU, Go 1.27.5 cho cả gofl và benchmark. Người chạy là trợ lý AI (Claude Code) trên máy của nhóm, theo yêu cầu của nhóm (\code{AI\_USAGE.md}). Điều kiện đo và các vòng trước ghi ở \code{results/perf\_realworld/NOTE.md}.
+
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcllcc}\toprule
+\textbf{Ca} & \textbf{Hàm cần sửa} & \textbf{Chạy được} & \textbf{Hotspot hạng 1 phổ biến nhất} & \textbf{Ổn định} & \textbf{Hot@5} & \textbf{Path@5}\\\midrule
+WP1 & \code{NormalizeTags} & 3/3 & \code{slices.Index} (thư viện chuẩn) & 67\% & không & có\\
+WP2 & \code{GenerateSlug} & 3/3 & \code{regexp/syntax.ranges.Less} (thư viện chuẩn) & 100\% & không & có\\
+WP3 & \code{ArticleService.GetArticles} & 3/3 & \code{regexp/syntax.ranges.Less} (thư viện chuẩn) & 33\% & không & có\\
+WP4 & \code{UserRepository.GetByUsername} & 3/3 & \code{sqlite/lib.\_sqlite3VdbeExec} (thư viện ngoài) & 100\% & không & có\\
+WP5 & \code{TagRepository.GetPopularTags} & 3/3 & \code{sqlite/lib.\_sqlite3VdbeExec} (thư viện ngoài) & 67\% & không & có\\
+WP6 & \code{ArticleService.GetArticlesFeed} & 3/3 & \code{sqlite/lib.\_sqlite3VdbeExec} (thư viện ngoài) & 67\% & không & có\\
+WP7 & \code{StripTags} & 0/3 & không có (\code{NO\_POSITIVE\_DELTA}) & --- & không & không\\
+WP8 & \code{HashPassword} & 3/3 & \code{blowfish.encryptBlock} (x/crypto) & 100\% & không & có\\\midrule
+\multicolumn{5}{l}{Tổng (Acc@1 = Acc@3 = Acc@5 ở cả hai chỉ số)} & 0/8 & 7/8\\\bottomrule
+\end{tabular}}
+\caption{gofl perf trên lớp 2, vòng 2 (nguồn: \code{results/tables.md}, mục 3). ``Chạy được'': số lần ra kết quả xếp hạng; Hot@5 và Path@5 tính một ca là trúng khi $\geq 2/3$ lần trúng. WP2 và WP3 là điểm kém hiệu quả có sẵn ở mã gốc, các ca còn lại do nhóm cài. WP8 không tăng theo kích thước nên dùng chế độ 2 pprof: base = \code{BenchmarkHashPasswordDefaultCost}, scaled = \code{BenchmarkHashPassword}.}\label{tab:rq3}
+\end{table}
+
+Theo chỉ số chính: \textbf{0/8 ca} (KTC 95\% Wilson 0--32\%), dưới ngưỡng func Acc@5 $\geq$ 50\%; theo quy tắc của THRESHOLDS, \code{gofl perf} phát hành với nhãn \textbf{experimental}. Pipeline ra kết quả ở 21/24 lần, 7/8 ca. Chỉ số phụ đạt 7/8 nhưng \textbf{không mang thông tin} trên benchmark này: ở mọi lần chạy được, hàm cần sửa là khung thứ 2 của đường gọi, ngay sau hàm benchmark, vì benchmark gọi thẳng hàm lỗi. Vì vậy chỉ số phụ trùng với tỷ lệ pipeline và không được dùng làm bằng chứng.
+
+\textbf{WP7 không ổn định.} Qua bốn vòng đo, WP7 chạy được 4/12 lần và lỗi \code{NO\_POSITIVE\_DELTA} 8/12 lần (vòng 0: 1/3, vòng 1: 2/3, lần đo của người đánh giá: 1/3, vòng 2: 0/3). Khi đo lại độc lập trên một máy khác, WP7 đúng 3/3 lần (tổng 1/8), chạy thêm 10 lần thì đúng 5. Cả hai kết quả đều dưới ngưỡng 50\%. Nguyên nhân nằm ở bộ lọc mặc định: thời gian của WP7 nằm ở \code{runtime.concatstrings}, \code{memmove} và GC, bị loại khỏi $\Delta$, nên việc có hàm nào của dự án tăng hay không phụ thuộc vào lần chạy và máy đo.
+
+Lý do chỉ số chính không đạt: hotspot vi sai là nơi thời gian \emph{tăng}, tức là trong thư viện chuẩn (WP1--WP3), thư viện ngoài (WP4--WP6 ở driver SQLite, WP8 ở \code{x/crypto}) hoặc runtime (WP7); còn hàm cần sửa là hàm của dự án \emph{gọi} vào đó. Đây đúng là lý do EffiHolmes trích đường gọi rồi để LLM chọn chỗ sửa, và lý do PerfInsights lọc bỏ hàm thư viện và runtime; bản chuyển giao của nhóm chỉ làm bước profiling và đường gọi.
+
+\textbf{Thăm dò (sau khi xem số, không đặt trước).} (1) Lấy ``khung của dự án gần lá nhất trên đường tới hotspot hạng 1'' làm câu trả lời (\code{scripts/perf\_paths.py}): đúng 4/8 ca (WP1, WP2, WP4, WP8). Sai ở WP3 và WP6, nơi khung gần lá là hàm repository hoặc hàm con trong khi chỗ sửa ở tầng service; ở WP5, nơi đường tới hotspot hạng 1 đi qua \code{seed.Fill}, phần dựng dữ liệu của benchmark; và ở WP7, ca không chạy được. (2) Ở vòng 0, chạy WP7 với \code{-attribute-runtime} (tính thời gian runtime cho hàm gọi) cho 3/3 lần ra kết quả, \code{StripTags} đứng hạng 1 cả 3 lần; cách này mới chỉ đo trên WP7 ở vòng 0. Cả hai hướng cần một giao thức mới đặt trước khi đo thì mới khẳng định được.
+
+\textbf{Đối chiếu thăm dò trên mã công ty Z.} Trên 13 lỗi hiệu năng của RQ4, mỗi lỗi chạy \code{gofl perf} một lần, hàm mà agent sửa nằm trong 5 hotspot đầu ở \textbf{6/13 ca} (46\%; KTC 95\% Wilson 23--71\%) và nằm trên đường gọi được báo cáo ở \textbf{13/13 ca}. Trong 7 ca không trúng hotspot, thời gian tăng ở tầng truy vấn cơ sở dữ liệu (3 ca), thư viện chuẩn (2 ca) hoặc một hàm con của dự án (2 ca). Ở 5/13 ca, benchmark không gọi thẳng hàm được sửa mà hàm đó vẫn có trên đường gọi; ở 8 ca còn lại, chỉ số đường gọi không mang thông tin, giống như trên RealWorld. Hai con số này \textbf{không gộp} với 0/8 và không dùng để so với ngưỡng 50\%, vì đáp án được suy ra từ bản vá của agent sau khi có kết quả, mỗi lỗi chỉ chạy một lần và các lỗi được tổng hợp vào một nhánh thực nghiệm. Chúng gợi ý rằng hotspot có thể trúng khi hàm cần sửa tự tốn CPU, còn đường gọi hữu ích hơn khi thời gian nằm ở hàm được gọi.
+
+\textbf{Trả lời RQ3.} Profiling vi sai trên pprof, chuẩn hoá theo thao tác, chưa định vị được hàm cần sửa: hotspot func Acc@5 là 0/8 trên benchmark này, dưới ngưỡng 50\%. \code{gofl perf} giúp thấy phần thư viện hoặc runtime nào đang tăng, nhưng hotspot thường là hàm được gọi, không phải hàm cần sửa. Cần thêm bước ánh xạ hotspot về hàm dự án gần nhất, hoặc bước LLM của EffiHolmes, thì công cụ mới chỉ được tới hàm cần sửa.
+
+\subsection{RQ4 --- Áp dụng tại công ty Z}
+\textbf{Quy trình AS-IS và TO-BE.} Hình~\ref{fig:asistobe} đặt quy trình xử lý panic hiện nay cạnh quy trình đề xuất với gofl. Phần AS-IS do nhóm mô tả và đã được \textbf{đại diện công ty Z xác nhận bằng văn bản} là đúng với thực tế (ngày 23/12/2026; \code{Industrial\_Evaluation/Confirmation/Xac\_nhan\_cong\_ty.pdf}). Văn bản này cũng xác nhận phạm vi, cách thực hiện và kết quả LGTM của thử nghiệm dưới đây, và nhận xét công cụ có tiềm năng ứng dụng thực tiễn. Trong khảo sát thăm dò ở cuối mục này, 4 dev của đội thấy sơ đồ đúng hoặc khá sát với cách làm hiện tại. Phần TO-BE là đề xuất, chưa được triển khai: thử nghiệm dưới đây chỉ đo bước giao lỗi cho agent (E0, E1) và bước duyệt PR bằng bot; việc gom nhóm crash từ log hằng ngày, việc dev chọn nhóm và việc dev review trên editor chưa được đánh giá tại công ty.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.55\linewidth]{tobe.png}
+\caption{Quy trình xử lý panic hiện nay (AS-IS, đại diện công ty Z đã xác nhận) và quy trình đề xuất với gofl (TO-BE). Ô vàng là điểm có người quyết định.}\label{fig:asistobe}
+\end{figure}
+
+\textbf{Thiết lập.} 28 lỗi (15 crash, 13 hiệu năng) do nhóm tập hợp từ các nhánh cũ trong kho mã của đội LMS, rồi tổng hợp vào một nhánh thực nghiệm chung. Mỗi lỗi được giao cho coding agent (\code{claude-sonnet-5-5}) ở hai chế độ E0 (chỉ thông tin lỗi và lệnh tái hiện) và E1 (như E0, thêm đầu ra của gofl: top 3 tệp của \code{gofl crash} với lỗi crash, hoặc nguyên báo cáo của \code{gofl perf} với lỗi hiệu năng), mỗi chế độ một lần chạy: 28 $\times$ 2 = 56 lần chạy. Mỗi lần chạy sinh một commit và một pull request vào nhánh thực nghiệm, sau đó được bot AI review như quy trình CI/CD của đội. Chi phí, số lượt, số dòng thêm, xoá và kết quả LGTM lấy từ \code{results/companyz/ai\_review\_prs.csv} (56 dòng, chốt ngày 19/12/2026). Thời gian API và số thao tác trước lần sửa đầu tính từ log phiên chạy của agent. Số lượt đã được sửa so với bản dữ liệu trước ở 8/56 lần chạy: khi agent chờ một lệnh chạy nền, phiên bị ghi thành nhiều đoạn và bản cũ chỉ lấy đoạn cuối; nay số lượt được cộng đủ các đoạn. $\Delta$ là (E1 $-$ E0)/E0, số âm nghĩa là E1 ít hơn.
+
+\begin{table}[htbp]\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}\toprule
+& \multicolumn{3}{c}{\textbf{Crash (15 lỗi)}} & \multicolumn{3}{c}{\textbf{Hiệu năng (13 lỗi)}} & \multicolumn{3}{c}{\textbf{Cả 28 lỗi}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Chỉ số} & \textbf{E0} & \textbf{E1} & \textbf{$\Delta$} & \textbf{E0} & \textbf{E1} & \textbf{$\Delta$} & \textbf{E0} & \textbf{E1} & \textbf{$\Delta$}\\\midrule
+Số lượt TB của agent & 13,7 & 14,6 & +6,8\% & 9,4 & 8,2 & $-$12,3\% & 11,7 & 11,6 & $-$0,3\%\\
+Chi phí TB (USD/ca) & 0,1659 & 0,1819 & +9,6\% & 0,1345 & 0,1492 & +10,9\% & 0,1513 & 0,1667 & +10,2\%\\
+Dòng mã thêm/xoá, tổng & +74/$-$22 & +79/$-$22 & --- & +58/$-$49 & +73/$-$61 & --- & +132/$-$71 & +152/$-$83 & ---\\
+Số ca E1 ít lượt hơn / bằng / nhiều hơn & \multicolumn{3}{c}{5 / 6 / 4} & \multicolumn{3}{c}{9 / 2 / 2} & \multicolumn{3}{c}{14 / 8 / 6}\\
+Số ca E1 rẻ hơn / đắt hơn & \multicolumn{3}{c}{7 / 8} & \multicolumn{3}{c}{7 / 6} & \multicolumn{3}{c}{14 / 14}\\\bottomrule
+\end{tabular}}
+\caption{E0 và E1 trên lỗi của công ty Z, so cặp theo lỗi, mỗi chế độ một lần chạy (nguồn: \code{results/companyz/ai\_review\_prs.csv}; kiểm định: \code{scripts/companyz.py}). Kết quả là thăm dò.}\label{tab:rq4}
+\end{table}
+
+\textbf{Số lượt.} Tính trên cả 28 lỗi, số lượt của hai chế độ gần như bằng nhau: 11,7 ở E0 và 11,6 ở E1 (Wilcoxon $p = 0{,}52$; KTC 95\% bootstrap của hiệu trung bình $[-1{,}46;\ +1{,}61]$). Nhóm hiệu năng giảm từ 9,4 xuống 8,2 lượt ($p = 0{,}09$), nhóm crash tăng từ 13,7 lên 14,6 ($p = 0{,}65$); cả hai đều chưa đủ để kết luận.
+
+\textbf{Số thao tác trước lần sửa đầu (thăm dò).} Đây là số lần agent gọi công cụ (đọc, tìm, chạy lệnh) trước khi sửa tệp lần đầu, cho biết agent phải dò bao nhiêu bước. Ở 13 lỗi hiệu năng, con số này giảm từ 3,8 xuống 2,3 khi có báo cáo của \code{gofl perf} (Wilcoxon $p = 0{,}002$); một đợt chạy riêng trên cùng 13 lỗi cũng cho kết quả tương tự (4,1 xuống 2,1; $p = 0{,}001$). Ở 15 lỗi crash chưa thấy khác biệt (3,6 và 3,4; $p = 0{,}25$). Chỉ số này được chọn sau khi xem dữ liệu, và E0 luôn chạy trước E1, nên cần đo lại theo giao thức đặt trước.
+
+\textbf{Chi phí và kích thước bản vá.} Đầu ra của gofl không làm agent rẻ hơn: chi phí trung bình của E1 cao hơn 0,0154 USD mỗi ca (KTC 95\% bootstrap $[0{,}0010;\ 0{,}0344]$), nhưng E1 rẻ hơn ở 14 ca và đắt hơn ở 14 ca, và kiểm định theo hạng không thấy khác biệt (Wilcoxon $p = 0{,}54$); mức tăng trung bình chủ yếu do một số ít ca tăng mạnh như VDCE82 và VDCE86. Bản vá của E1 không gọn hơn: tổng số dòng thêm và xoá là 101 so với 96 ở nhóm crash, 134 so với 107 ở nhóm hiệu năng.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{0.8\linewidth}{Yrr}\toprule
+\textbf{Nhóm} & \textbf{LGTM ngay lượt đầu} & \textbf{Tỷ lệ}\\\midrule
+Tất cả PR của agent & 40/56 & 71\%\\
+Crash (15 lỗi, 30 PR) & 19/30 & 63\%\\
+Hiệu năng (13 lỗi, 26 PR) & 21/26 & 81\%\\
+Chế độ E0 & 19/28 & 68\%\\
+Chế độ E1 & 21/28 & 75\%\\
+Lịch sử: dev sửa cùng 28 lỗi, không dùng gofl & $\sim$12/28 & $\sim$43\%\\\bottomrule
+\end{tabularx}
+\caption{Kết quả bot AI review 56 PR của agent, so với tỷ lệ LGTM ngay lượt đầu của các lần dev sửa trước đây không dùng gofl, do cùng bot duyệt theo cùng cơ chế. Dòng lịch sử là số xấp xỉ, nhóm tổng hợp từ lịch sử review nội bộ. 5 PR LGTM có góp ý nhỏ không bắt buộc; không PR nào bị bỏ sót hoặc bot báo lỗi.}\label{tab:rq4review}
+\end{table}
+
+\textbf{Review.} Cả 56 lần chạy đều qua bước kiểm tra của chính agent (test tái hiện crash hoặc benchmark); chuẩn LGTM của bot được dùng để đánh giá bản vá có đạt chất lượng review của công ty hay không. E1 hơn E0 hai PR (75\% so với 68\%); với 28 cặp, chênh lệch này nhỏ, nên chất lượng bản vá của hai chế độ tương đương. Các lần dev sửa trước đây, khi chưa có gofl, cũng do bot này duyệt theo cùng cơ chế và đạt LGTM ngay lượt đầu khoảng 43\% ($\sim$12/28), thấp hơn agent khoảng 25--32 điểm phần trăm. Đây chỉ là \textbf{đối chiếu mô tả}, không phải so sánh có kiểm soát: dev sửa lỗi gốc trong công việc hằng ngày, còn agent sửa lỗi đã được tổng hợp vào nhánh thực nghiệm và có sẵn lệnh tái hiện; con số lịch sử là xấp xỉ và chưa có danh sách từng lần sửa trong repo; và LGTM là đánh giá của bot, không phải của kỹ sư. Vì vậy chênh lệch này không chứng minh agent sửa tốt hơn dev, và cũng không thể quy cho gofl: chế độ E0 không dùng gofl đã đạt 68\%.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{2}{c}{\textbf{Thời gian API (giây)}} & \multicolumn{2}{c}{\textbf{Chi phí (USD)}} & \multicolumn{2}{c}{\textbf{LGTM lượt đầu}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Độ khó} & \textbf{E0} & \textbf{E1} & \textbf{E0} & \textbf{E1} & \textbf{E0} & \textbf{E1}\\\midrule
+Dễ & 19,5 & 15,3 & 0,141 & 0,159 & 17/19 & 16/19\\
+Trung bình & 26,3 & 22,0 & 0,165 & 0,179 & 1/6 & 3/6\\
+Khó & 51,3 & 39,0 & 0,191 & 0,189 & 1/3 & 2/3\\\bottomrule
+\end{tabular}
+\caption{E0 và E1 theo độ khó của lỗi, trung bình mỗi ca. Chi phí và LGTM lấy từ 56 lần chạy sinh PR (19/6/3 lỗi). Thời gian API lấy từ một đợt chạy riêng trên 23 lỗi (16/4/3 lỗi), cùng hai chế độ. Độ khó do nhóm chấm lại sau khi có kết quả.}\label{tab:rq4diff}
+\end{table}
+
+\textbf{Thời gian API và độ khó.} Trong 56 lần chạy sinh PR, thời gian API trung bình là 24,7 giây ở E0 và 26,7 giây ở E1, chưa khác biệt rõ ($p = 0{,}76$). Lỗi càng khó thì cả hai chế độ càng tốn thời gian và chi phí (Bảng~\ref{tab:rq4diff}). Ở đợt chạy riêng, E1 nhanh hơn ở cả ba mức, nhiều nhất ở mức Khó, nhưng mức chênh này chủ yếu do một lỗi (VDCE55). Trong 56 lần chạy sinh PR, E1 chỉ nhanh hơn rõ ở mức Khó (37,5 xuống 32,5 giây), còn chậm hơn ở mức Dễ (21,3 lên 25,2 giây); chênh lệch thời gian không tương quan có ý nghĩa với độ khó (Spearman $\rho = -0{,}22$; $p \approx 0{,}25$). Hai đợt cho kết quả khác nhau và mức Khó chỉ có 3 lỗi, nên chưa thể kết luận gofl làm agent nhanh hơn; kết quả này là \textbf{thăm dò}.
+
+\textbf{Khảo sát ý kiến dev (chỉ để tham khảo).} Ngày 24/12/2026, nhóm thu được 4 phản hồi trực tuyến, đều từ lập trình viên của đội LMS. Phản hồi ban đầu tích cực: cả bốn cho rằng gofl giúp giảm thời gian và công sức debug, và đều chọn khoảng tự ước lượng 10--30\%. Lợi ích được nhắc nhiều nhất là khoanh vùng nhanh vị trí cần xem. Vai trò của dev có xu hướng chuyển từ dò lỗi sang kiểm chứng, nhưng cả bốn vẫn review bản vá của agent ít nhất chặt như bản vá của đồng nghiệp. Các hạn chế được nêu gồm: với lỗi concurrency, hàm nghi ngờ có thể chỉ là nơi panic chứ không phải gốc lỗi; báo cáo hiệu năng chưa làm nổi bật điểm nghẽn do I/O hoặc cơ sở dữ liệu; và đường gọi còn lẫn hàm của thư viện chuẩn. Mẫu chỉ có 4 người cùng vai trò, câu trả lời là tự đánh giá, và khảo sát không ghi lại người trả lời đã tự dùng gofl hay chưa. Vì vậy kết quả này \textbf{chỉ có giá trị tham khảo}: khoảng 10--30\% không phải số đo, và nhóm không dùng nó để kết luận về hiệu quả của gofl. Câu trả lời đã ẩn danh nằm ở \code{Industrial\_Evaluation/Survey/ket\_qua\_khao\_sat.csv}.
+
+\textbf{Ý nghĩa thực tiễn.} Công cụ nhắm vào việc giảm công sức của coder ở các bước trước khi sửa: lội từ stack trace và log, khoanh vùng lỗi, tìm tệp và hàm cần sửa. gofl tự động gom nhóm crash, xếp hạng tệp/hàm nghi ngờ và dựng structured prompt cho agent, với mục đích để coder không phải tự dò từng frame và mở từng tệp. Trên 28 lỗi này, tín hiệu có lợi cho công cụ là agent dò ít bước hơn trước khi sửa lỗi hiệu năng; tổng số lượt và chi phí không giảm rõ. Thời gian của coder chưa được đo. Chất lượng bản vá tương đối ổn định so với chuẩn review của công ty: 71\% PR được LGTM ngay lượt đầu, E0 và E1 gần nhau (68\% và 75\%), so với khoảng 43\% của các lần dev sửa trước đây không dùng gofl, do cùng bot duyệt.
+
+\textbf{Trả lời RQ4.} Trên 28 lỗi của công ty Z, agent tạo được bản vá qua kiểm tra ở cả 56 lần chạy và 71\% PR được bot AI review chấp nhận ngay lượt đầu, so với khoảng 43\% ở các lần dev sửa trước đây không dùng gofl, do cùng bot duyệt (đối chiếu mô tả). Khi có đầu ra của gofl (E1), số lượt (11,6 so với 11,7; $p = 0{,}52$), chi phí ($p = 0{,}54$) và tỷ lệ LGTM (21/28 so với 19/28, McNemar $p = 0{,}62$) đều chưa khác biệt rõ. Tín hiệu có lợi là agent cần ít thao tác hơn trước lần sửa đầu ở lỗi hiệu năng (thăm dò). Thời gian tới merge, số vòng review và mức chấp nhận của dev trên bản vá thật chưa được đo, nên phần này của RQ4 chưa có câu trả lời.
+
+% ---------------------------------------------------------------- 6
+\section{Các mối đe dọa tính hợp lệ}\label{sec:threats}
+Mục này gom các giới hạn chung và giới hạn của RQ4, theo các nhóm đe dọa của Wohlin và cộng sự (2012); giới hạn riêng của RQ3 đã nêu ở mục 5.3.
+
+\textbf{Tính hợp lệ cấu trúc.} ``Sửa đúng hàm'' và test đạt chưa đủ để khẳng định bản vá đúng về ngữ nghĩa, và 54 bản vá của RQ2 chưa có người đọc tay. Baseline một tệp yếu hơn danh sách 3 tệp của gofl; baseline ``3 tệp đầu theo frame'' cũng đạt 7/9. Kịch bản gom nhóm 4 mức trên log nhiều sự kiện chưa có nhãn của người để đo độ đúng. Số lượt của agent chỉ là chỉ báo gián tiếp, không thay cho thời gian của lập trình viên.
+
+\textbf{Tính hợp lệ ngoại tại.} RQ1--RQ3 dùng một ứng dụng web với 9 lỗi crash và 8 lỗi hiệu năng; các thí nghiệm agent dùng một model. RealWorld là mã công khai nên có thể nằm trong dữ liệu huấn luyện của model. SQLite thuần Go đưa thời gian cơ sở dữ liệu vào CPU profile, khác với cơ sở dữ liệu truy cập qua mạng. RQ4 chỉ dựa trên một kho mã của một công ty.
+
+\textbf{Độ tin cậy.} Chi phí và thời gian dao động giữa các lần chạy, nên RQ2 lặp 3 lần và báo khoảng tin cậy; WP7 của RQ3 cho kết quả khác nhau giữa các vòng đo. Ở RQ2, 5/54 lần chạy agent bị từ chối quyền chạy lệnh nên không tự chạy được test (bước kiểm tra bên ngoài vẫn chạy). Các bảng của RQ1--RQ3 dựng lại được bằng \code{scripts/tables.py}, thống kê chi phí, số lượt và LGTM của RQ4 bằng \code{scripts/companyz.py}; các số RQ4 tính từ log nội bộ thì người ngoài nhóm chưa dựng lại được.
+
+\textbf{Giới hạn của RQ4.} Kết quả RQ4 chỉ ở mức \textbf{thăm dò}, vì:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Mỗi chế độ chạy một lần, E0 luôn trước E1.} Không tách được hiệu ứng của gofl khỏi dao động giữa các lần chạy và ảnh hưởng của thứ tự chạy; giao thức pilot ban đầu dự kiến 3 lần.
+\item \textbf{Người duyệt là bot.} LGTM là đánh giá của bot AI review, không phải của kỹ sư; chưa có dev duyệt các bản vá này.
+\item \textbf{Nguồn gốc lỗi.} 28 lỗi được tập hợp từ các nhánh cũ, không phải sự cố đang xảy ra trong log vận hành; agent còn được cho sẵn lệnh tái hiện, nên điều kiện thuận lợi hơn thực tế.
+\item \textbf{Các ca không hoàn toàn độc lập.} Các lỗi được tổng hợp vào nhánh thực nghiệm trong cùng một commit, nên agent có lúc sửa luôn lỗi khác trong cùng package. 6/16 PR không đạt LGTM là do phần sửa thêm này, không phải do bản sửa chính.
+\item \textbf{Khảo sát dev quá nhỏ.} Chỉ có 4 phản hồi tự đánh giá, đều từ lập trình viên; chưa có phỏng vấn sâu và chưa đo thời gian debug thật.
+\end{itemize}
+
+\textbf{Giấy phép.} Kho RealWorld gốc không có tệp LICENSE; muốn công bố benchmark cần xin phép tác giả hoặc đổi ứng dụng.
+
+% ---------------------------------------------------------------- 7
+\section{Kết luận và việc tiếp theo}
+\textbf{RQ1:} xếp hạng crash trên Go đạt file@3 78\% trên 9 lỗi cài sẵn, hơn baseline một ca, và lợi thế đó có thể chỉ do trả về nhiều tệp hơn. \textbf{RQ2:} với agent full scope, top 3 tệp không đổi tỷ lệ sửa đúng (27/27 cả hai) và không đổi chi phí ngoài mức nhiễu, nhưng nhanh hơn ở 7/9 ca. \textbf{RQ3:} profiling vi sai cho Go hiếm khi chỉ ra hàm cần sửa: hotspot rơi vào thư viện chuẩn, thư viện ngoài hoặc runtime, nên hotspot func Acc@5 = 0/8, dưới ngưỡng 50\%, và WP7 không ổn định; \code{gofl perf} giữ nhãn experimental. \textbf{RQ4:} trên 28 lỗi của công ty Z, 71\% PR của agent được bot AI review chấp nhận ngay lượt đầu (E0 68\%, E1 75\%), so với khoảng 43\% ở các lần dev sửa trước đây không dùng gofl, do cùng bot duyệt (đối chiếu mô tả); với đầu ra của gofl, số lượt, chi phí và tỷ lệ được bot chấp nhận chưa khác biệt rõ; riêng ở lỗi hiệu năng, agent cần ít thao tác hơn trước lần sửa đầu (2,3 so với 3,8; thăm dò).
+
+\textbf{Kết luận chung:} lợi ích quan sát được của thông tin định vị nằm ở bước dò tìm: agent chạy nhanh hơn ở 7/9 ca của RQ2 và vào chỗ sửa sớm hơn với lỗi hiệu năng ở RQ4. Cả hai đều là kết quả thăm dò, và chưa chuyển thành chi phí thấp hơn hay tỷ lệ sửa đúng cao hơn. Khảo sát 4 dev cho phản hồi tích cực nhưng chỉ để tham khảo; thời gian của lập trình viên chưa được đo.
+
+\textbf{Việc tiếp theo:} (1) pilot với dev, đo thời gian tới merge và cho dev duyệt mù bản vá; (2) lặp thử nghiệm tại công ty Z ít nhất 3 lần mỗi chế độ, đảo thứ tự E0/E1; (3) thêm bước ánh xạ hotspot về hàm của dự án cho \code{gofl perf}, với giao thức đặt trước; (4) đọc tay 54 bản vá của RQ2 và chạy B1; (5) thu ca khó hơn và ca có nhiều crash cùng nguyên nhân.
+
+% ---------------------------------------------------------------- Phu luc
+\appendix
+\section*{Phụ lục A. Phân công và đóng góp của thành viên}
+\addcontentsline{toc}{section}{Phụ lục A. Phân công và đóng góp của thành viên}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}cY>{\raggedright\arraybackslash}p{4cm}}\toprule
+\textbf{Thành viên} & \textbf{Team} & \textbf{Phần việc} & \textbf{Vai trò (CRediT)}\\\midrule
+Trần Nhật Giang & C & Parse và chuẩn hoá stack trace Go (\code{crashsig}), thu 13 stack C1--C13 và golden test; khung extension VS Code & Software, Validation, Data curation\\
+Nguyễn Thế Hoàng & C & Tích hợp: CLI \code{gofl crash}, hợp đồng giao diện, ngưỡng, benchmark hai lớp, \code{goflbench}, hợp nhất hai module, CI, script bảng số; ghép báo cáo & Conceptualization, Methodology, Software, Formal analysis, Writing\\
+Nguyễn Vũ Việt Hoàng & C & Thu crash, gom nhóm 4 mức, xếp hạng, tầng LLM; prompt và 54 lần chạy agent E0/E1; hoàn thiện extension & Software, Investigation, Formal analysis, Visualization\\
+Lê Phúc Hưng & E & Bước profile, \code{preflight}, \code{diagnostics}, gói chạy và hướng dẫn chạy & Software, Resources\\
+Vũ Minh Long & E & Bước compute: $\Delta$self, NDC, xếp hạng theo thao tác (perop) & Software, Methodology\\
+Quách Đức Anh & E & Bước paths: đường gọi từ điểm vào tới hotspot & Software\\
+Lê Đình Hiếu & E & Bước report: \code{report.md}, \code{report.json}, băm tên & Software, Writing\\\bottomrule
+\end{tabularx}
+\caption{Phân công theo thành viên. Chi tiết theo gói mã: \code{CONTRIBUTIONS.md}.}\label{tab:credit}
+\end{table}
+
+\section*{Phụ lục B. Tái lập}
+\addcontentsline{toc}{section}{Phụ lục B. Tái lập}
+\begin{itemize}[leftmargin=*]
+\item \code{cd plan\_crash/crash\_repro \&\& go vet ./... \&\& go test ./...} (Go 1.26).
+\item \code{go build -o gofl ./cmd/gofl \&\& go build -o goflbench ./cmd/goflbench}
+\item \code{./goflbench -dir testdata/goflsample} và \code{./goflbench -dir testdata/goflrealworld -layer realworld} (Bảng~\ref{tab:rq1}).
+\item \code{python scripts/perf\_realworld.py} (Bảng~\ref{tab:rq3}; cần tải được module Go, đủ 8 ca).
+\item \code{python scripts/tables.py -o results/tables.md} dựng lại mọi bảng số từ \code{results/} (Bảng~\ref{tab:rq1}--\ref{tab:rq3}, Hình~\ref{fig:e0e1}).
+\end{itemize}
+
+% ---------------------------------------------------------------- Tai lieu tham khao
+\section*{Tài liệu tham khảo}
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\itemsep}{2pt}}\small
+\item Awad, M. N. A., Ivanov, S. (2026). Loc2Repair: A framework for evaluating the impact of file-level issue localization in repo-level LLM repair. arXiv:2606.30963.
+\item Bader, J., Scott, A., Pradel, M., Chandra, S. (2019). Getafix: Learning to fix bugs automatically. Proc.\ ACM Program.\ Lang.\ 3(OOPSLA), 159. doi:10.1145/3360585
+\item Campbell, J. C., Santos, E. A., Hindle, A. (2016). The unreasonable effectiveness of traditional information retrieval in crash report deduplication. MSR 2016, 269--280. doi:10.1145/2901739.2901766
+\item Dang, Y., Wu, R., Zhang, H., Zhang, D., Nobel, P. (2012). ReBucket: A method for clustering duplicate crash reports based on call stack similarity. ICSE 2012, 1084--1093. doi:10.1109/ICSE.2012.6227111
+\item Hang, R., Whang, S., Wang, J. (2025). PerfInsights: Detecting performance optimization opportunities in Go code using generative AI. Uber Engineering Blog.
+\item Hevner, A. R., March, S. T., Park, J., Ram, S. (2004). Design science in information systems research. MIS Quarterly 28(1), 75--105.
+\item Jimenez, C. E. và cộng sự (2024). SWE-bench: Can language models resolve real-world GitHub issues? ICLR 2024.
+\item Jin, G., Song, L., Shi, X., Scherpelz, J., Lu, S. (2012). Understanding and detecting real-world performance bugs. PLDI 2012, 77--88. doi:10.1145/2254064.2254075
+\item Kang, S., An, G., Yoo, S. (2024). A quantitative and qualitative evaluation of LLM-based explainable fault localization. Proc.\ ACM Softw.\ Eng.\ 1(FSE), 1424--1446. doi:10.1145/3660771
+\item Kang, S., Yun, S., Hong, J., Yoo, S., An, G. (2025). Finding the needle in the crash stack: Industrial-scale crash root cause localization with AutoCrashFL. arXiv:2510.22530.
+\item Kochhar, P. S., Xia, X., Lo, D., Li, S. (2016). Practitioners' expectations on automated fault localization. ISSTA 2016, 165--176. doi:10.1145/2931037.2931051
+\item Marginean, A. và cộng sự (2019). SapFix: Automated end-to-end repair at scale. ICSE-SEIP 2019, 269--278. doi:10.1109/ICSE-SEIP.2019.00039
+\item Medeiros, M., Kulesza, U., Treude, C., Lucena, D., Gomes, R., Coelho, R., Adachi, E., Bonifácio, R. (2026). Integrating crash report mining and LLMs for bug localization and repair: An industrial report. arXiv:2609.04483.
+\item Runeson, P., H\"ost, M. (2009). Guidelines for conducting and reporting case study research in software engineering. Empirical Software Engineering 14(2), 131--164. doi:10.1007/s10664-008-9102-8
+\item Song, L., Lu, S. (2014). Statistical debugging for real-world performance problems. OOPSLA 2014, 561--578. doi:10.1145/2660193.2660234
+\item Tu, T., Liu, X., Song, L., Zhang, Y. (2019). Understanding real-world concurrency bugs in Go. ASPLOS 2019, 865--878. doi:10.1145/3297858.3304069
+\item Wohlin, C. và cộng sự (2012). Experimentation in Software Engineering. Springer. doi:10.1007/978-3-642-29044-2
+\item Wu, R., Zhang, H., Cheung, S.-C., Kim, S. (2014). CrashLocator: Locating crashing faults based on crash stacks. ISSTA 2014, 204--214. doi:10.1145/2610384.2610386
+\item Xia, C. S., Deng, Y., Dunn, S., Zhang, L. (2024). Agentless: Demystifying LLM-based software engineering agents. arXiv:2407.01489.
+\item Yang, H., Peng, Y., Ding, Z. (2026). EffiHolmes: Differential profiling-guided repository level time inefficiency fix localization. arXiv:2608.03558.
+\item Yang, Z., Zhu, H., Zhang, Q., Gupta, R., Kundu, A. (2026). SemLoc: Structured grounding of free-form LLM reasoning for fault localization. arXiv:2603.29109.
+\item Yuan, T., Li, G., Lu, J., Liu, C., Li, L., Xue, J. (2021). GoBench: A benchmark suite of real-world Go concurrency bugs. CGO 2021, 187--199. doi:10.1109/CGO51591.2021.9370317
+\item Zhang, Y., Ruan, H., Fan, Z., Roychoudhury, A. (2024). AutoCodeRover: Autonomous program improvement. ISSTA 2024, 1592--1604. doi:10.1145/3650212.3680384
+\end{list}
+
+\end{document}

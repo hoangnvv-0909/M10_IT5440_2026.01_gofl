@@ -12,7 +12,6 @@ Người duyệt là **bot AI review**, không phải người; mỗi lỗi ch�
 | Độ khó: dễ | 12/12 = 100% [76–100] | 11/12 = 92% [65–99] | 23/24 = 96% [80–99] |
 | Độ khó: trung bình | 6/13 = 46% [23–71] | 8/13 = 62% [36–82] | 14/26 = 54% [35–71] |
 | Độ khó: khó | 1/3 = 33% [6–79] | 2/3 = 67% [21–94] | 3/6 = 50% [19–81] |
-| Bỏ 5 lần chạy bất thường | 18/27 = 67% [48–81] | 20/24 = 83% [64–93] | 38/51 = 75% [61–84] |
 
 ## 2. So cặp e0 và e1 theo lỗi (28 lỗi)
 
@@ -22,14 +21,16 @@ Người duyệt là **bot AI review**, không phải người; mỗi lỗi ch�
 
 ## 3. Chi phí và số lượt, so cặp theo lỗi
 
-Hiệu = e1 − e0 của cùng lỗi; bootstrap 10.000 lần theo lỗi; Wilcoxon chính xác. Chi phí và số lượt lấy từ dòng `Agent:` trong mô tả PR.
+Hiệu = e1 − e0 của cùng lỗi; bootstrap 10.000 lần theo lỗi; Wilcoxon chính xác. Chi phí lấy từ dòng `Agent:` trong mô tả PR; số lượt cộng đủ mọi đoạn của phiên chạy (xem README.md).
 
 | Chỉ số | e0 | e1 | e1 − e0 | KTC 95% bootstrap | Wilcoxon p | Số lỗi |
 |---|---|---|---|---|---|---|
 | cost_usd | 0.1513 | 0.1667 | 0.0154 | [0.0010; 0.0344] | 0.541 | 28 |
-| turns | 10.32 | 7.86 | -2.46 | [-4.96; 0.21] | 0.005 | 28 |
-| cost_usd, bỏ lỗi có lần chạy bất thường | 0.1344 | 0.1416 | 0.0072 | [-0.0039; 0.0221] | 0.899 | 23 |
-| turns, bỏ lỗi có lần chạy bất thường | 9.61 | 8.17 | -1.43 | [-2.30; -0.57] | 0.006 | 23 |
+| turns | 11.68 | 11.64 | -0.04 | [-1.46; 1.61] | 0.520 | 28 |
+| cost_usd, crash | 0.1659 | 0.1819 | 0.0160 | [-0.0044; 0.0444] | 0.679 | 15 |
+| turns, crash | 13.67 | 14.60 | 0.93 | [-1.33; 3.47] | 0.648 | 15 |
+| cost_usd, perf | 0.1345 | 0.1492 | 0.0147 | [-0.0028; 0.0383] | 0.749 | 13 |
+| turns, perf | 9.38 | 8.23 | -1.15 | [-2.46; 0.38] | 0.088 | 13 |
 
 Tổng chi phí 56 lần chạy: 8.91 USD; trung bình 0.1590 USD/PR.
 
@@ -42,4 +43,4 @@ Tổng chi phí 56 lần chạy: 8.91 USD; trung bình 0.1590 USD/PR.
 | Sai thông báo so với hợp đồng Laravel | 2 | 1 | 3 |
 | Thiếu test hồi quy hoặc vấn đề nhỏ | 1 | 2 | 3 |
 
-PR sửa nhiều hơn 1 tệp: 9/56, trong đó LGTM 3. Lần chạy bất thường (2 lượt, khoảng 6 giây, diff nhiều tệp): 5 (VDCE1-e1, VDCE29-e1, VDCE82-e0, VDCE93-e1, VDCE133-e1).
+PR sửa nhiều hơn 1 tệp: 9/56, trong đó LGTM 3.

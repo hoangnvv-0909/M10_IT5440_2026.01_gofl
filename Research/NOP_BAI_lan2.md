@@ -4,7 +4,7 @@ Trạng thái ngày 19/12/2026. ✅ đã có trong repo; ⚠️ có một phần
 
 | Ưu tiên | Việc | Trạng thái | Ở đâu / còn thiếu gì |
 |---|---|---|---|
-| P0 | Pilot tại công ty Z, dữ liệu thô ẩn danh | ⚠️ | Pilot thăm dò: 28 lỗi cài sẵn × e0/e1 × 1 lần trên mã Go của công ty Z, bot AI duyệt 56 PR. Dữ liệu ẩn danh `results/companyz/`, bảng `python scripts/companyz.py`; báo cáo mục 5.4, bản thảo RQ4. Còn thiếu: dev duyệt (thời gian, merge), 3 lần mỗi chế độ, đọc log 5 lần chạy bất thường, biên bản của trưởng nhóm kỹ thuật |
+| P0 | Pilot tại công ty Z, dữ liệu thô ẩn danh | ⚠️ | Pilot thăm dò: 28 lỗi cài sẵn × e0/e1 × 1 lần trên mã Go của công ty Z, bot AI duyệt 56 PR. Dữ liệu ẩn danh `results/companyz/`, bảng `python scripts/companyz.py`; báo cáo mục 5.4, bản thảo RQ4. Còn thiếu: dev duyệt (thời gian, merge), 3 lần mỗi chế độ. Đã đọc log 5 lần chạy "bất thường" (CSV cũ ghi thiếu số lượt, đã sửa) và đã có xác nhận của công ty (`Industrial_Evaluation/Confirmation/`) |
 | P0 | Phỏng vấn 5–8 người, số liệu hiện trạng 3 tháng, xác nhận AS-IS | ❌ | Bộ câu hỏi và bảng số liệu ở `Industrial_Evaluation/Survey/khao_sat_cong_ty_Z.md`; thành viên làm ở công ty Z thực hiện |
 | P0 | Chạy `gofl perf` đủ WP1–WP8; sửa tóm tắt, kết luận; xử lý chỉ số path@5 | ✅ | Đủ 8 ca ngày 19/12: hotspot Acc@5 = 0/8 (`results/tables.md` mục 3, `results/perf_realworld/NOTE.md`). path@5 trùng tỷ lệ pipeline (`scripts/perf_paths.py`), đã bỏ khỏi tóm tắt và kết luận của báo cáo, bản thảo |
 | P0 | Hai người đọc 54 bản vá, tính κ | ❌ | Điền `results/patch_review.csv`, chạy `scripts/kappa.py` (đề xuất R1 Giang, R2 một thành viên Team E) |
