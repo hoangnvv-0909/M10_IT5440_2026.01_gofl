@@ -3,12 +3,22 @@
 **Học phần** IT5440 — Nguyên lý và kỹ thuật phân tích chương trình, lớp 2026.01, hướng triển khai thực tế (TT).
 **Nhóm** M10 — Mã đề tài: M10 • gofl.
 
-| Team | Lệnh | Thành viên |
-|---|---|---|
-| C — crash report mining + LLM | `gofl crash` | Giang, Thế Hoàng, Việt Hoàng |
-| E — EffiHolmes, profiling vi sai | `gofl perf` | Hưng, Long, Đức Anh, Hiếu |
+**Nhóm trưởng:** Nguyễn Vũ Việt Hoàng.
 
-Họ tên đầy đủ, MSSV: [NHÓM ĐIỀN]. Nhóm trưởng: [NHÓM ĐIỀN]. Phân công chi tiết: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md). Khai báo AI: [`AI_USAGE.md`](AI_USAGE.md).
+| TT | Họ và tên | MSSV | Lớp gốc | Khóa | Team |
+|---|---|---|---|---|---|
+| 1 | Nguyễn Vũ Việt Hoàng (nhóm trưởng) | 20252091M | Khoa học máy tính (KH) | CH2025B | C |
+| 2 | Lê Đình Hiếu | 20261089M | Khoa học máy tính (KH) | CH2026A | E |
+| 3 | Nguyễn Thế Hoàng | 20251228M | Khoa học máy tính (KH) | CH2025A | C |
+| 4 | Trần Nhật Giang | 20251046M | Khoa học máy tính (KH) | CH2025A | C |
+| 5 | Vũ Minh Long | 20261264M | Khoa học máy tính (KH) | CH2026A | E |
+| 6 | Lê Phúc Hưng | 20261095M | Khoa học máy tính (KH) | CH2026A | E |
+| 7 | Quách Đức Anh | 20261092M | Khoa học máy tính (KH) | CH2026A | E |
+
+- **Team C** — crash report mining + LLM: `gofl crash`.
+- **Team E** — EffiHolmes, profiling vi sai: `gofl perf`.
+
+Phân công chi tiết: [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md). Khai báo AI: [`AI_USAGE.md`](AI_USAGE.md).
 
 ## Bài toán thực tế và đơn vị phối hợp
 
@@ -73,7 +83,7 @@ python scripts/tables.py             # dựng lại mọi bảng số, không g�
 ## Trạng thái, giới hạn, hướng phát triển
 
 - **Đã xong:** công cụ V1.0 (CI Linux/Windows/macOS), RQ1–RQ3 đã đo và tái lập được, pilot thăm dò tại công ty Z, xác nhận của công ty Z (23/12/2026), khảo sát 4 dev (tham khảo), báo cáo và bài báo theo số liệu mới (RQ3 = 0/8, RQ4 theo số lượt đã sửa), hướng dẫn cài đặt/sử dụng/tái lập.
-- **Chưa xong** (chi tiết [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md)): phỏng vấn sâu và số liệu hiện trạng tại công ty Z; dev duyệt bản vá, thời gian tới merge; đọc tay 54 bản vá (κ); B1 (LLM thật theo bài C); điền họ tên/MSSV và nhóm trưởng ở README này; slide bảo vệ.
+- **Chưa xong** (chi tiết [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md)): phỏng vấn sâu và số liệu hiện trạng tại công ty Z; dev duyệt bản vá, thời gian tới merge; đọc tay 54 bản vá (κ); B1 (LLM thật theo bài C); slide bảo vệ.
 - **Giới hạn:** lỗi do chính nhóm cài; một model, một ứng dụng web; benchmark perf gọi thẳng hàm lỗi; giấy phép của ứng dụng RealWorld gốc chưa rõ (`NOTICE.md`); module path `gofl` còn là tên tạm.
 - **Hướng phát triển:** [`Research/Research_Blueprint.md`](Research/Research_Blueprint.md).
 
