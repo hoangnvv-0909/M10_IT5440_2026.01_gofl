@@ -50,7 +50,7 @@ Commit có tác giả `M10 (with Claude)` hoặc `Augment Agent` là commit do t
 
 | Sản phẩm | Vị trí | Người chịu trách nhiệm |
 |---|---|---|
-| Báo cáo tiểu luận | `Report/Bao_cao_tieu_luan.docx`, `.pdf` | Cả nhóm; Thế Hoàng ghép |
+| Báo cáo tiểu luận | `Report/Bao_cao_tieu_luan.tex`, `.pdf` | Cả nhóm; Thế Hoàng ghép |
 | Bài báo | `Report/Paper/` | Cả nhóm; Thế Hoàng ghép |
 | Công cụ `gofl` V1.0 | `plan_crash/crash_repro/`, `extension/` (bản đồ: `Code/README.md`) | Theo bảng gói ở trên |
 | Gói tái lập | `REPRODUCE.md`, `Experiments/` | Thế Hoàng (Team C), [NHÓM ĐIỀN] (Team E) |

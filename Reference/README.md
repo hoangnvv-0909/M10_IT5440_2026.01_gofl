@@ -2,7 +2,7 @@
 
 | Tệp | Nội dung |
 |---|---|
-| [`references.bib`](references.bib) | 21 mục BibTeX, đã đối chiếu tên, tác giả, năm, trang và DOI với Crossref |
+| [`references.bib`](references.bib) | 23 mục BibTeX: 21 mục đã đối chiếu tên, tác giả, năm, trang và DOI với Crossref; AutoCrashFL và Loc2Repair đối chiếu với trang arXiv |
 | [`Literature_Review/related_work.md`](Literature_Review/related_work.md) | Bộ từ khóa Anh–Việt theo 5 mảng, ba chuỗi truy vấn Q1–Q3, tiêu chí chọn/loại, bốn mảng công trình liên quan, bảng so sánh với 5 công trình gần nhất |
 | [`Literature_Review/papers/`](Literature_Review/papers) | Toàn văn ba bài gốc (arXiv): `2609.04483v1` bài C, Medeiros và cộng sự, *Integrating Crash Report Mining and LLMs for Bug Localization and Repair*; `2608.03558v1` bài E, Yang và cộng sự, *EffiHolmes*; `2603.29109v1` *SemLoc* (không tái hiện, giữ làm hướng tiếp) |
 

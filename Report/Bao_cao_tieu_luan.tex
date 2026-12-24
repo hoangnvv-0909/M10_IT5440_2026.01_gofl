@@ -1,5 +1,5 @@
 % Bao_cao_tieu_luan.tex: ban LaTeX cua bao cao tieu luan, ban moi nhat (24/12/2026).
-% Bao_cao_tieu_luan.docx (21/12/2026) cu hon; can cap nhat docx/PDF theo file nay.
+% Day la ban goc; bien dich lai roi thay Bao_cao_tieu_luan.pdf khi sua.
 % Bien dich: pdflatex Bao_cao_tieu_luan && pdflatex Bao_cao_tieu_luan  (TeX Live/Overleaf, goi vntex)
 % Hinh lay tu Tai_lieu_bo_sung/ (xem \graphicspath).
 \documentclass[12pt,a4paper]{article}
@@ -84,6 +84,16 @@ Hai loại sự cố được nhắm tới: \textbf{panic} (crash) xuất hiện
 Bài báo C (Medeiros và cộng sự, 2026) cho thấy gom nhóm crash report, xếp hạng tệp nghi ngờ theo kiểu CrashLocator rồi đưa 3 tệp đầu cho LLM giúp định vị 71\% (27/38) và sửa đúng 52\% (20/38) lỗi crash của hai hệ thống Java doanh nghiệp. EffiHolmes (Yang và cộng sự, 2026) so hai trace ở hai mức tải để tìm hotspot, trích đường gọi tới hotspot và cho LLM chọn chỗ sửa, vượt baseline tốt nhất 4,29 điểm file Acc@3 với GPT-5.1 trên 140 lỗi Python. Hai khoảng trống: (1) chưa có công cụ tương đương cho Go; (2) cả hai bài giả định LLM chỉ thấy một phần mã, trong khi coding agent hiện nay đọc được toàn bộ kho mã, nên chưa rõ tín hiệu của crash mining còn giá trị gì.
 
 \subsection{Câu hỏi nghiên cứu}
+Từ hai khoảng trống trên, đề tài đặt một câu hỏi chung: \emph{thông tin định vị lỗi lấy từ crash report và profile có giúp tìm và sửa lỗi trong chương trình Go tốt hơn không, khi người sửa là một coding agent đã đọc được toàn bộ kho mã?} Câu hỏi này được tách thành bốn câu hỏi nghiên cứu (Bảng~\ref{tab:rq}), đi từ độ chính xác của công cụ đến giá trị khi dùng thật:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{RQ1 và RQ3 đánh giá riêng công cụ}, không có LLM hay agent. RQ1 hỏi \code{gofl crash} định vị lỗi crash chính xác đến đâu và có hơn việc chỉ đọc frame đầu của stack trace không. RQ3 hỏi \code{gofl perf} có chỉ ra được hàm cần sửa của lỗi hiệu năng không. Hai câu này ứng với khoảng trống (1): phương pháp gốc được xây dựng cho Java và Python, còn stack trace và profile của Go có cấu trúc khác.
+\item \textbf{RQ2 đánh giá giá trị của công cụ đối với agent}, ứng với khoảng trống (2). Cùng một lỗi được giao cho agent ở hai chế độ: \textbf{E0} chỉ có thông tin lỗi, \textbf{E1} có thêm đầu ra của gofl. Chênh lệch E1 $-$ E0 cho biết thông tin định vị đóng góp thêm bao nhiêu.
+\item \textbf{RQ4 đưa so sánh E0/E1 sang mã của một doanh nghiệp}, để xem kết quả trên benchmark có còn đúng với kho mã thật và quy trình review thật không.
+\end{itemize}
+
+RQ1 và RQ3 có ngưỡng đạt/không đạt đặt trước khi đo: file@3 $\geq$ 60\% và hơn baseline ít nhất 10 điểm cho RQ1, func Acc@5 $\geq$ 50\% cho RQ3. RQ4 mới được trả lời một phần: nhóm đã đo phía agent và bot review, còn thời gian tới merge và mức chấp nhận của dev trên bản vá thật chưa được đo.
+
 \begin{table}[htbp]\centering\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.3cm}YYY}\toprule
 \textbf{RQ} & \textbf{Câu hỏi} & \textbf{Chỉ số} & \textbf{Dữ liệu}\\\midrule
@@ -95,12 +105,22 @@ RQ4\newline Triển khai tại công ty Z & Khi đưa gofl và extension vào qu
 \caption{Bốn câu hỏi nghiên cứu, dùng thống nhất trong báo cáo, README và slide.}\label{tab:rq}
 \end{table}
 
-\subsection{Đóng góp}
+\subsection{Đóng góp của đề tài}
+Đề tài có bốn đóng góp, tóm tắt trong Bảng~\ref{tab:contrib} cùng bằng chứng tương ứng.
+
+\textbf{Về công cụ (C1).} gofl đưa hai hướng định vị lỗi vốn tách rời, khai phá crash report và profiling vi sai, vào cùng một công cụ dòng lệnh cho Go. Extension VS Code nối đầu ra đó với coding agent và cho dev thấy trên editor chỗ công cụ nghi ngờ, chỗ agent nêu và chỗ agent sửa.
+
+\textbf{Về tái hiện (C2).} Nhóm chuyển phương pháp của bài C và EffiHolmes sang Go, ghi rõ từng điểm lệch so với bài gốc và xây dựng benchmark có đáp án. Kết quả không đạt cũng được báo cáo: hotspot của \code{gofl perf} trúng hàm cần sửa ở 0/8 ca, vì thời gian tăng ở thư viện hoặc runtime chứ không ở hàm gây lỗi. Kết quả này cho thấy bước ánh xạ từ hotspot về hàm của dự án là cần thiết khi áp dụng phương pháp cho Go.
+
+\textbf{Về thực nghiệm với agent (C3).} Thí nghiệm có lặp trên 54 lần chạy tách riêng phần đóng góp của thông tin định vị khi agent đã thấy toàn bộ mã. Tỷ lệ sửa đúng và chi phí không đổi, còn thời gian chạy ngắn hơn ở 7/9 ca (thăm dò). Điều này gợi ý rằng với agent, lợi ích của crash mining nằm ở việc giảm công dò tìm hơn là ở khả năng sửa được lỗi.
+
+\textbf{Về thực tiễn (C4).} Thử nghiệm với 28 lỗi trong kho mã Go của công ty Z cung cấp số liệu ban đầu về chi phí, số lượt và tỷ lệ bản vá được chấp nhận trong quy trình review của doanh nghiệp. Mỗi chế độ chỉ chạy một lần và người duyệt là bot, nên đóng góp này ở mức thăm dò.
+
 \begin{table}[htbp]\centering\small
 \begin{tabularx}{\linewidth}{lXl>{\raggedright\arraybackslash}p{4cm}}\toprule
 \textbf{Mã} & \textbf{Đóng góp} & \textbf{RQ} & \textbf{Bằng chứng}\\\midrule
 C1 & gofl: công cụ mã nguồn mở cho Go gộp crash mining và profiling vi sai trong một binary, kèm extension VS Code hiển thị chỗ công cụ nghi ngờ, chỗ agent nêu và chỗ agent sửa & RQ1, RQ3 & Mã; 25 gói Go có test đều đạt; 50 test extension; \code{docs/CONTRACT.md}\\
-C2 & Tái hiện bài C và EffiHolmes trên Go, với benchmark có đáp án (13 + 9 lỗi crash, 8 lỗi hiệu năng), workspace chống lộ đáp án và ngưỡng đặt trước khi đo & RQ1, RQ3 & Bảng~\ref{tab:dev}, Bảng~\ref{tab:rq3}; \code{THRESHOLDS.md}\\
+C2 & Tái hiện bài C và EffiHolmes trên Go, với benchmark có đáp án (13 + 9 lỗi crash, 8 lỗi hiệu năng), workspace chống lộ đáp án và ngưỡng đặt trước khi đo & RQ1, RQ3 & Bảng~\ref{tab:dev}, Bảng~\ref{tab:rq1}, Bảng~\ref{tab:rq3}; \code{THRESHOLDS.md}\\
 C3 & Bằng chứng có lặp rằng khi agent đọc được toàn repo, top 3 tệp của crash mining giữ nguyên tỷ lệ sửa đúng và chi phí, đồng thời rút ngắn thời gian chạy (nhanh hơn ở 7/9 ca, thăm dò) & RQ2 & 54 lần chạy E0/E1; Bảng~\ref{tab:rq2}\\
 C4 & Bằng chứng thăm dò tại một hệ thống LMS viết bằng Go: 71\% PR của agent được bot AI review chấp nhận ngay lượt đầu; đầu ra của gofl chưa tạo khác biệt rõ về số lượt, chi phí và tỷ lệ LGTM, nhưng giúp agent dò ít bước hơn trước khi sửa lỗi hiệu năng & RQ4 & 56 PR; Bảng~\ref{tab:rq4}, Bảng~\ref{tab:rq4review}, Bảng~\ref{tab:rq4diff}\\\bottomrule
 \end{tabularx}
