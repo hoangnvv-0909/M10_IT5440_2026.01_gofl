@@ -20,7 +20,7 @@ Nhóm M10, IT5440 lớp 2026.01. Đề tài: *gofl: định vị lỗi crash và
 2. **"Sửa đúng" chưa được người kiểm.** Chỉ có 3 điều kiện tự động + "sửa đúng hàm"; 54 bản vá chưa được hai người đọc độc lập (κ).
 3. **B1 chưa chạy**: tầng LLM của bài C chưa từng gọi model thật trên lớp 2, nên chưa so được với 71%/52% của bài gốc.
 4. **Gom nhóm 4 mức chưa được đo**: 9 ca lớp 2 đều chỉ có 1 nhóm; log 143 sự kiện (8 nhóm) chưa có nhãn.
-5. **RQ3 âm tính và không ổn định**: hotspot Acc@5 = 0/8; hotspot thường rơi vào thư viện (khoá `database/sql`, SQLite, regexp, bcrypt); WP7 lỗi `NO_POSITIVE_DELTA` 4/12 lần. Chỉ số "trên đường gọi" trùng tỷ lệ pipeline vì benchmark gọi thẳng hàm lỗi.
+5. **RQ3 âm tính và không ổn định**: hotspot Acc@5 = 0/8; hotspot thường rơi vào thư viện (khoá `database/sql`, SQLite, regexp, bcrypt); WP7 chạy được 4/12 lần, lỗi `NO_POSITIVE_DELTA` 8/12 lần. Chỉ số "trên đường gọi" trùng tỷ lệ pipeline vì benchmark gọi thẳng hàm lỗi.
 6. **Tính hợp lệ ngoại tại**: một model, một ứng dụng web, lỗi do chính nhóm cài; RealWorld công khai có thể nằm trong dữ liệu huấn luyện; giấy phép RealWorld chưa rõ.
 7. **Triển khai**: chưa có người dùng thật duyệt, chưa có số liệu hiện trạng, chưa có xác nhận của doanh nghiệp.
 

@@ -18,10 +18,10 @@ Theo `plan_efficency/gofl-run/BAO_CAO_VA_HUONG_DAN_GOFL.md`, mục 1.
 
 | Thành viên | Phần việc | Mã chính | CRediT |
 |---|---|---|---|
-| **Hưng** | Bước profile (chạy benchmark ở hai kích thước hoặc nhận hai pprof), `preflight`, `diagnostics`, gói chạy và RUNBOOK | `internal/benchrun`, `internal/preflight`, `internal/goenv`, `internal/diag`, `internal/proc`, `internal/perfcli` | Software, Resources |
-| **Long** | Bước compute: Δself, NDC, xếp hạng theo thao tác (perop) | `internal/diffprof/compute.go`, `hotspot.go`, `internal/pprofread` | Software, Methodology |
-| **Đức Anh** | Bước paths: đường gọi từ điểm vào tới hotspot (`paper`, `stack`) | `internal/diffprof/paths.go`, `pathtypes.go` | Software |
-| **Hiếu** | Bước report: `report.md`, `report.json`, băm tên | `internal/perfreport` | Software, Writing – review & editing |
+| **Hưng** | Bước profile (chạy benchmark ở hai kích thước hoặc nhận hai pprof), `preflight`, `diagnostics`, gói chạy | `internal/benchrun`, `internal/preflight`, `internal/goenv`, `internal/diag`, `internal/proc`, `internal/perfcli` | Software, Resources |
+| **Long** | Bước compute: Δself, NDC, xếp hạng theo thao tác (perop); khung CLI `gofl perf`; ghép bốn mô-đun, tổng hợp tài liệu và đóng gói | `internal/diffprof/compute.go`, `hotspot.go`, `internal/pprofread` | Software, Methodology |
+| **Đức Anh** | Bước paths: đường gọi từ điểm vào tới hotspot (`paper`, `stack`); phần đọc pprof (đã gộp vào `internal/pprofread` khi ghép) | `internal/diffprof/paths.go`, `pathtypes.go` | Software |
+| **Hiếu** | Bước report: `report.md`, `report.json`, băm tên; chương trình mẫu có lỗi hiệu năng, mẫu benchmark, RUNBOOK và script đóng gói | `internal/perfreport` | Software, Writing – review & editing |
 
 Tái hiện EffiHolmes bản Python trên 5 ca của RepoEffi-Bench và khảo sát 8 mẫu lỗi (`Research/survey/`): Team E. [Team E ghi rõ ai làm phần nào.]
 

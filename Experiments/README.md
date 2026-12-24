@@ -31,7 +31,7 @@ Gốc của mọi đường dẫn dưới đây: [`plan_crash/crash_repro/`](../
 | Nhãn | Kết quả |
 |---|---|
 | **Đã kiểm chứng** (tái tạo được, giảng viên đã chạy lại ở đánh giá lần 2) | RQ1 Acc@k lớp 2; RQ2 E0/E1 (54 lần chạy); bảng `tables.md`; `go test`, test extension |
-| **Đã kiểm chứng, không ổn định** | RQ3 `gofl perf` WP1–WP8: hotspot Acc@5 = 0/8; WP7 lỗi `NO_POSITIVE_DELTA` 4/12 lần qua 4 vòng đo |
+| **Đã kiểm chứng, không ổn định** | RQ3 `gofl perf` WP1–WP8: hotspot Acc@5 = 0/8; WP7 chạy được 4/12 lần, lỗi `NO_POSITIVE_DELTA` 8/12 lần qua 4 vòng đo |
 | **Thăm dò** (sau khi xem số, không có giả thuyết viết trước) | Baseline "3 tệp đầu theo frame"; heuristic "khung dự án gần lá" 4/8; pilot công ty Z (bot AI duyệt, 1 lần mỗi chế độ) |
 | **Chưa tái lập / chưa chạy** | B1 (LLM thật, bài C); đọc tay bản vá và κ; độ đúng gom nhóm trên log nhiều nhóm |
 | **Dự kiến** | Lớp 3 ca khó; benchmark perf đi qua handler; pilot có người duyệt |
